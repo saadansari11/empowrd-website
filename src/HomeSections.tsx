@@ -170,7 +170,7 @@ function CaseStudy({ item, index, onRead }: { item: (typeof cases)[number]; inde
         <h3 className="text-[clamp(26px,3.1vw,46px)] leading-[1.07] tracking-[-.03em] text-pretty">{item.title}</h3>
         <p className="text-base leading-relaxed text-sand lg:text-lg">{item.story}</p>
         <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-white/15 pt-4 sm:gap-4 lg:pt-6">
-          {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse gap-2" key={label}><dt className="text-[13px] text-sand sm:text-sm">{label}</dt><dd className="text-[clamp(22px,2.5vw,36px)] leading-none">{value}</dd></div>)}
+          {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse justify-end gap-2" key={label}><dt className="text-[13px] text-sand sm:text-sm">{label}</dt><dd className="text-[clamp(22px,2.5vw,36px)] leading-none">{value}</dd></div>)}
         </dl>
         <button className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base text-ember" type="button" onClick={() => onRead(item.title, `${item.story} ${item.metrics.map(([value, label]) => `${label}: ${value}.`).join(' ')}`)}><span data-cta-label>Read the case study</span></button>
       </div>
