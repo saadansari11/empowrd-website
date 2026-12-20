@@ -1,0 +1,11 @@
+{
+  "title": "Empowrd Website",
+  "description": "Adds engaging animations to a website, helping creators bring their pages to life and make the user experience more dynamic.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

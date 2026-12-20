@@ -1,0 +1,198 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Geist:Light'; src: url('/fonts/Geist-Light.woff2') format('woff2'); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Geist:Regular'; src: url('/fonts/Geist-Regular.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Geist:Medium'; src: url('/fonts/Geist-Medium.woff2') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Geist:SemiBold'; src: url('https://static.figma.com/font/Geist_wght__1') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Geist:Thin'; src: url('https://static.figma.com/font/Geist_wght__1') format('woff2'); font-style: normal; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Geist Mono:Light'; src: url('/fonts/Geist_Mono-Light.woff2') format('woff2'); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Geist Mono:Regular'; src: url('/fonts/Geist_Mono-Regular.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Geist Mono:Medium'; src: url('/fonts/Geist_Mono-Medium.woff2') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Gelasio:Italic'; src: url('/fonts/Gelasio-Italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Sans Math:Regular'; src: url('https://static.figma.com/font/NotoSansMath-Regular_1') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Sans Symbols2:Regular'; src: url('https://static.figma.com/font/NotoSansSymbols2-Regular_5') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Sans Symbols:Light'; src: url('https://static.figma.com/font/NotoSansSymbols-VF_2') format('woff2'); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Noto Sans:Light'; src: url('https://static.figma.com/font/NotoSans-VF_3') format('woff2'); font-style: normal; font-weight: 300; font-display: swap; }
+
+@theme {
+  --color-carbon: #171615;
+  --color-paper: #faf9f7;
+  --color-chalk: #f5f3f0;
+  --color-sand: #cfcbc2;
+  --color-ember: #f17d4e;
+  --ease-reveal: cubic-bezier(.2,.7,.2,1);
+}
+
+@utility tertiary-fill {
+  & > [data-cta-label] {
+    position: relative;
+
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: -2px;
+      border-block-end: 1px dotted currentColor;
+    }
+
+    &::after {
+      border-block-end-style: solid;
+      transform: scaleX(0);
+      transform-origin: left;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 280ms var(--ease-reveal);
+      }
+    }
+  }
+
+  &:focus-visible > [data-cta-label]::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) {
+    &:hover > [data-cta-label]::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes object-in {
+  from { opacity: .2; transform: translate(12px, 24px) scale(.94); }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes object-float {
+  from { translate: 0 0; rotate: 0deg; }
+  to { translate: -5px -20px; rotate: -1.25deg; }
+}
+
+@keyframes code-float {
+  from { translate: 0; }
+  to { translate: -12px; }
+}
+
+@keyframes type-first {
+  0% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(var(--chars)); }
+  15%, 96% { clip-path: inset(0); opacity: 1; }
+  100% { clip-path: inset(0); opacity: 0; }
+}
+
+@keyframes type-second {
+  0%, 17% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(var(--chars)); }
+  30%, 96% { clip-path: inset(0); opacity: 1; }
+  100% { clip-path: inset(0); opacity: 0; }
+}
+
+@keyframes type-third {
+  0%, 32% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(var(--chars)); }
+  45%, 96% { clip-path: inset(0); opacity: 1; }
+  100% { clip-path: inset(0); opacity: 0; }
+}
+
+@keyframes type-fourth {
+  0%, 47% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(var(--chars)); }
+  60%, 96% { clip-path: inset(0); opacity: 1; }
+  100% { clip-path: inset(0); opacity: 0; }
+}
+
+@keyframes draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes gradient-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--drift-x), var(--drift-y), 0); }
+}
+
+@keyframes cta-glow {
+  0% { background-position: 0% 50%; box-shadow: inset 0 1px 0 #ffc5a77a, 0 4px 14px #eb5b274d; }
+  50% { background-position: 50% 50%; box-shadow: inset 0 1px 0 #ffc5a7a6, 0 4px 24px #eb5b2799; }
+  100% { background-position: 100% 50%; box-shadow: inset 0 1px 0 #ffc5a77a, 0 4px 14px #eb5b274d; }
+}
+
+@keyframes selection-draw {
+  0%, 100% { clip-path: inset(-5px 100% 100% -5px); }
+  14%, 91% { clip-path: inset(-5px); }
+}
+
+@keyframes selection-cursor {
+  0%, 100% { left: -4px; top: -4px; }
+  14%, 91% { left: calc(100% + 4px); top: calc(100% + 4px); }
+}
+
+@keyframes orange-dot-pulse {
+  0%, 100% { scale: .82; }
+  50% { scale: 1.16; }
+}
+
+@keyframes venn-pulse {
+  0%, 100% { scale: 1; opacity: .8; }
+  68% { scale: 1.22; opacity: .28; }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    --regular: 'Geist:Regular', sans-serif;
+    --medium: 'Geist:Medium', sans-serif;
+    --mono: 'Geist Mono:Regular', 'Noto Sans Math:Regular', ui-monospace, monospace;
+    --mono-light: 'Geist Mono:Light', 'Noto Sans Symbols:Light', 'Noto Sans Symbols2:Regular', 'Noto Sans:Light', ui-monospace, monospace;
+    --serif: 'Gelasio:Italic', Georgia, serif;
+  }
+
+  body {
+    background: #171615;
+    font-family: 'Geist:Light', sans-serif;
+    font-weight: 300;
+  }
+
+  :where(section[id], article[id], #solutions, #case-studies, #stages, #newsletter) {
+    scroll-margin-top: 16px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    html, body, body *, dialog::backdrop {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%23f17d4e'/%3E%3C/svg%3E") 6 6, auto;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+    html[data-dot-active]:not(:has(dialog[open])),
+    html[data-dot-active]:not(:has(dialog[open])) body * {
+      cursor: none;
+    }
+  }
+
+  body:has(dialog[open]) [data-orange-dot] { visibility: hidden; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
