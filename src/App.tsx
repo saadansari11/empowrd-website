@@ -482,7 +482,7 @@ function Section({ n, children, className = '' }: { n: number; children: ReactNo
 function SectionHeading({ title, href, label, approach = false }: { title: string; href: string; label: string; approach?: boolean }) {
   return <header data-reveal className="relative mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:mb-16">
     <h2 className={`font-[family-name:'Geist:Light'] font-light leading-[1.08] tracking-[-.02em] ${approach ? 'max-w-[595px] text-[clamp(36px,3.89vw,56px)] text-[#f0eee9]' : 'max-w-[760px] text-[clamp(36px,3.47vw,49.92px)] text-chalk'}`}>{title}</h2>
-    <a href={href} className={`${medium} group inline-flex min-h-11 items-center gap-3 rounded-xl border-[1.5px] border-[#eb5b27] bg-white/8 px-[18px] py-[11px] text-sm leading-[18px] text-white backdrop-blur-[8px] hover:bg-white/16`}>{label} <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
+    <a href={href} className={`${medium} group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-[18px] py-[11px] text-sm leading-[18px] text-white backdrop-blur-[8px] hover:bg-white/16`}>{label} <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
   </header>
 }
 

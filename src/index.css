@@ -199,3 +199,42 @@
 
 /* The cursor dot is Sunset Blaze, so it switches to Cloud Dancer over Sunset Blaze fills to stay visible. Unlayered so it beats the bg-ember utility. */
 html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-color: #f0eee9; }
+
+/* Ghost button stroke: a Sunset Blaze line with a brighter sweep that travels left to right. */
+@property --stroke-x {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -40%;
+}
+
+@keyframes stroke-sweep {
+  to { --stroke-x: 140%; }
+}
+
+@utility ghost-stroke {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: var(--stroke-width, 1.5px);
+    background: linear-gradient(90deg, #eb5b2759 calc(var(--stroke-x) - 35%), #eb5b27 calc(var(--stroke-x) - 12%), #f0eee9 var(--stroke-x), #eb5b27 calc(var(--stroke-x) + 12%), #eb5b2759 calc(var(--stroke-x) + 35%));
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before { animation: stroke-sweep 3.2s linear infinite; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before { background: #eb5b27; }
+  }
+}
+
+[data-background-paused='true'] .ghost-stroke::before { animation-play-state: paused; }
+
