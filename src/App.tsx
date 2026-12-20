@@ -403,13 +403,13 @@ function HumanValueCards() {
   </div>
 }
 
-function Selection({ children, className = '', stagger = 0, drag = false }: { children: ReactNode; className?: string; stagger?: number; drag?: boolean }) {
-  return <span data-reveal={drag ? undefined : ''} style={delay(stagger)} className={`pointer-events-none ${className}`}>
-    <span className={`relative block border border-current px-3 py-[7px] font-[family-name:var(--regular)] text-[15px] font-normal tracking-[.02em] uppercase ${drag ? `motion-safe:animate-[selection-draw_9s_ease-in-out_var(--delay)_infinite_both] ${stopLoop}` : ''}`}>
+function Selection({ children, className = '', stagger = 0, drag = false, cycle = 9 }: { children: ReactNode; className?: string; stagger?: number; drag?: boolean; cycle?: number }) {
+  return <span data-reveal={drag ? undefined : ''} style={{ ...delay(stagger), '--cycle': `${cycle}s` } as CSSProperties} className={`pointer-events-none ${className}`}>
+    <span className={`relative block border border-current px-3 py-[7px] font-[family-name:var(--regular)] text-[15px] font-normal tracking-[.02em] uppercase ${drag ? `motion-safe:animate-[selection-draw_var(--cycle)_ease-in-out_var(--delay)_infinite_both] ${stopLoop}` : ''}`}>
       {children}
       {['-left-[4px] -top-[4px]', '-right-[4px] -top-[4px]', '-left-[4px] -bottom-[4px]', '-right-[4px] -bottom-[4px]'].map((position) => <span aria-hidden="true" key={position} className={`absolute size-1.5 bg-current ${position}`} />)}
     </span>
-    {drag && <svg aria-hidden="true" focusable="false" viewBox="0 0 18 22" className={`absolute top-[calc(100%+4px)] left-[calc(100%+4px)] z-10 h-[20px] w-[16px] overflow-visible drop-shadow-[0_1px_2px_#0009] motion-safe:animate-[selection-cursor_9s_ease-in-out_var(--delay)_infinite_both] ${stopLoop}`}>
+    {drag && <svg aria-hidden="true" focusable="false" viewBox="0 0 18 22" className={`absolute top-[calc(100%+4px)] left-[calc(100%+4px)] z-10 h-[20px] w-[16px] overflow-visible drop-shadow-[0_1px_2px_#0009] motion-safe:animate-[selection-cursor_var(--cycle)_ease-in-out_var(--delay)_infinite_both] ${stopLoop}`}>
       <path d="M1 1 16 12l-7 1.4L6 20 1 1Z" fill="#fff" stroke="#171615" strokeWidth="1.25" strokeLinejoin="round" />
     </svg>}
   </span>
@@ -470,6 +470,8 @@ function Hero() {
       <CodeCard enable />
       <div className="pointer-events-none absolute inset-x-[clamp(24px,5.56vw,80px)] bottom-6 z-[2] h-[160px] lg:inset-0 lg:h-auto"><CodeCard /></div>
       <div className="relative z-[3] max-w-[790px] text-white">
+        <Selection drag className="absolute -top-[49px] left-[10px] hidden lg:block" stagger={900} cycle={8}>Start with the work</Selection>
+        <Selection drag className="absolute top-[min(13.19vw,190px)] left-[min(31.94vw,460px)] z-[1] hidden lg:block" stagger={3200} cycle={11}>Human by design</Selection>
         <h1 className="grid gap-0">
           <span className="text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]">Turn AI ambition into</span>
           <span className={`${italic} text-[clamp(51px,6.67vw,96px)] leading-[.92] tracking-[-.02em] motion-safe:animate-[rise_980ms_var(--ease-reveal)_190ms_both]`}>practical business<br className="hidden sm:block" /> progress.</span>
