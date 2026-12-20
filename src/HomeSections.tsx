@@ -149,9 +149,9 @@ export function BeliefMosaic() {
 }
 
 const cases = [
-  { image: '0930871f79bf1f84.png', client: 'Northfield Mutual', sector: 'Insurance', year: '2026', title: 'Claims triage cut from four days to four hours', story: 'Adjusters sorted every claim by hand before work could start. We rebuilt triage around an AI model with clear sign-off rules, then trained 140 staff to run it.', metrics: [['4h', 'Average triage time'], ['−62%', 'Manual handling'], ['$3.4M', 'Annual savings']] },
-  { image: '119a4f29fd6f706e.png', client: 'Halden Group', sector: 'Manufacturing', year: '2026', title: 'Month-end close in three days, not nine', story: 'Finance pulled data from six plants into spreadsheets every month. We automated reconciliation and kept controllers in charge of every exception.', metrics: [['3 days', 'Month-end close'], ['85%', 'Reconciliations automated'], ['0', 'Audit findings']] },
-  { image: '278472049914e7a6.png', client: 'Carrow & Pike', sector: 'Professional services', year: '2025', title: 'Proposals out in a day, win rate up by a third', story: 'Partners spent evenings rebuilding proposals from old files. We built an assistant on the firm’s own past work and pricing, with a partner sign-off on every draft.', metrics: [['1 day', 'Proposal turnaround'], ['+34%', 'Win rate'], ['1,900', 'Partner hours back a year']] },
+  { image: '0930871f79bf1f84.png', client: 'Northfield Mutual', sector: 'Insurance', year: '2026', title: 'Claims triage cut from four days to four hours', story: 'Adjusters sorted every claim by hand before work could start. We rebuilt triage around an AI model with clear sign-off rules, then trained 140 staff to run it.', metrics: [['4h', 'Triage time'], ['−62%', 'Manual work'], ['$3.4M', 'Annual savings']] },
+  { image: '119a4f29fd6f706e.png', client: 'Halden Group', sector: 'Manufacturing', year: '2026', title: 'Month-end close in three days, not nine', story: 'Finance pulled data from six plants into spreadsheets every month. We automated reconciliation and kept controllers in charge of every exception.', metrics: [['3 days', 'Close time'], ['85%', 'Automated'], ['0', 'Audit findings']] },
+  { image: '278472049914e7a6.png', client: 'Carrow & Pike', sector: 'Professional services', year: '2025', title: 'Proposals out in a day, win rate up by a third', story: 'Partners spent evenings rebuilding proposals from old files. We built an assistant on the firm’s own past work and pricing, with a partner sign-off on every draft.', metrics: [['1 day', 'Turnaround'], ['+34%', 'Win rate'], ['1,900', 'Hours saved']] },
 ]
 
 // Each case study fills the viewport under the nav and pins; the next one slides up and stacks over it,
@@ -170,7 +170,7 @@ function CaseStudy({ item, index, onRead }: { item: (typeof cases)[number]; inde
         <h3 className="text-[clamp(26px,3.1vw,46px)] leading-[1.07] tracking-[-.03em] text-pretty">{item.title}</h3>
         <p className="text-base leading-relaxed text-sand lg:text-lg">{item.story}</p>
         <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-white/15 pt-4 sm:gap-4 lg:pt-6">
-          {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse justify-end gap-2" key={label}><dt className="text-[13px] text-sand sm:text-sm">{label}</dt><dd className="text-[clamp(22px,2.5vw,36px)] leading-none">{value}</dd></div>)}
+          {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse justify-end gap-2" key={label}><dt className="text-[12px] whitespace-nowrap text-sand sm:text-[13px] xl:text-sm">{label}</dt><dd className="text-[clamp(22px,2.5vw,36px)] leading-none">{value}</dd></div>)}
         </dl>
         <button className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base text-ember" type="button" onClick={() => onRead(item.title, `${item.story} ${item.metrics.map(([value, label]) => `${label}: ${value}.`).join(' ')}`)}><span data-cta-label>Read the case study</span></button>
       </div>
