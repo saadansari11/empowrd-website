@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import HumanByDesign from './HumanByDesign'
-import { BeliefMosaic, CaseStudies, ServiceDiagram, Testimonials, ToolStack } from './HomeSections'
+import { BeliefMosaic, CaseStudies, ServiceDiagram, ToolStack } from './HomeSections'
+import Testimonials from './Testimonials'
 
 const asset = (name: string) => `/assets/${name}`
 const sections = [
