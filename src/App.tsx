@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import HumanByDesign from './HumanByDesign'
 import { BeliefMosaic, CaseStudies, ServiceDiagram, ToolStack } from './HomeSections'
+import SharedBelief from './SharedBelief'
 import Testimonials from './Testimonials'
 
 const HeroObject = lazy(() => import('./HeroObject'))
@@ -264,77 +265,6 @@ const vennDiameter = 53.7
 const vennCenter = { x: 50.92, y: 44.5 }
 const vennDiscPosition = (left: number, top: number) => ({ left: `${left}%`, top: `${top}%` })
 
-function VennDiagram() {
-  const [hovered, setHovered] = useState<number | null>(null)
-  const [focused, setFocused] = useState<number | null>(null)
-  const [selected, setSelected] = useState<number | null>(null)
-  const active = hovered ?? focused ?? selected
-  const detail = active === null ? null : vennDiscs[active]
-
-  return <figure className="w-full max-w-[540px] justify-self-center" aria-label="Three overlapping perspectives with Empowrd at the intersection">
-    <div
-      className="relative isolate aspect-[540/480]"
-      onPointerMove={({ currentTarget, clientX, clientY, pointerType }) => {
-        if (pointerType === 'touch') return
-        const bounds = currentTarget.getBoundingClientRect()
-        const px = clientX - bounds.left
-        const py = clientY - bounds.top
-        const diameter = bounds.width * vennDiameter / 100
-        const center = { x: bounds.width * vennCenter.x / 100, y: bounds.height * vennCenter.y / 100 }
-        let nearest = diameter / 2
-        let next: number | null = null
-        if (Math.hypot(px - center.x, py - center.y) > bounds.width * .12) {
-          vennDiscs.forEach(({ left, top }, i) => {
-            const x = px - bounds.width * left / 100
-            const y = py - bounds.height * top / 100
-            const distance = Math.hypot(x - diameter / 2, y - diameter / 2)
-            if (distance > nearest) return
-            nearest = distance
-            next = i
-            currentTarget.style.setProperty(`--venn-light-${i}`, `${x / diameter * 100}% ${y / diameter * 100}%`)
-          })
-        }
-        setHovered(next)
-      }}
-      onPointerLeave={() => setHovered(null)}
-      onPointerCancel={() => setHovered(null)}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') { setHovered(null); setFocused(null); setSelected(null) }
-      }}
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {vennDiscs.map(({ left, top, title }, i) => <div key={title} data-reveal style={{ ...delay(i * 135), ...vennDiscPosition(left, top), '--venn-light': hovered === i ? `var(--venn-light-${i},50% 50%)` : '50% 50%' } as CSSProperties} className={`absolute aspect-square w-[53.7%] rounded-full bg-[#a68c78]/8 shadow-[inset_0_1px_12px_#fff2] motion-safe:transition-transform motion-safe:duration-300 ${active === i ? 'motion-safe:scale-110' : ''}`}>
-          <div className={`absolute inset-0 rounded-full bg-[radial-gradient(circle_at_var(--venn-light),#eb5b2740,#eb5b271a_36%,transparent_74%)] motion-safe:transition-opacity ${active === i ? 'opacity-100' : 'opacity-0'}`} />
-        </div>)}
-        {vennDiscs.map(({ left, top, title }, i) => <div key={title} data-reveal style={{ ...delay(i * 135), ...vennDiscPosition(left, top) }} className={`absolute aspect-square w-[53.7%] rounded-full border motion-safe:transition-[color,transform] motion-safe:duration-300 ${active === i ? 'border-[#ffc2a7] motion-safe:scale-110' : 'border-[#d6c6ba]/75'}`} />)}
-      </div>
-      {vennDiscs.map(({ labelX, labelY, title, label }, i) => <button
-        key={title}
-        type="button"
-        aria-label={title}
-        aria-controls={`venn-detail-${i}`}
-        aria-expanded={active === i}
-        style={vennDiscPosition(labelX, labelY)}
-        className={`${mono} absolute grid min-h-11 max-w-[44%] -translate-1/2 place-content-center rounded px-1 text-center text-sm leading-tight tracking-[-.045em] ${active === i ? 'text-[#ffd4c0]' : 'text-white'}`}
-        onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setFocused(i) }}
-        onBlur={() => setFocused(null)}
-        onClick={() => {
-          setHovered(null)
-          if (active === i && (selected === i || focused === i)) { setSelected(null); setFocused(null) }
-          else setSelected(i)
-        }}
-      >{label.map((line) => <span key={line}>{line}</span>)}</button>)}
-      <div style={vennDiscPosition(vennCenter.x, vennCenter.y)} className="pointer-events-none absolute z-10 grid -translate-1/2 justify-items-center gap-1 text-center text-[#ffc2a7]">
-        <Art name="31e11c267ad2de52.svg" className={`w-8 sm:w-11 motion-safe:animate-[venn-pulse_3.2s_ease-out_infinite] ${stopLoop}`} />
-        <span className={`${mono} text-sm leading-none`}>empowrd</span>
-      </div>
-    </div>
-    <figcaption className="grid min-h-[6rem] place-content-start justify-center border-t border-white/15 px-2 pt-3 text-center text-sm leading-relaxed text-sand">
-      {detail === null && <p>Explore how each perspective contributes.</p>}
-      {vennDiscs.map(({ title, detail: copy }, i) => <p id={`venn-detail-${i}`} key={title} hidden={active !== i}><strong className="font-medium text-white">{title}.</strong> {copy}</p>)}
-    </figcaption>
-  </figure>
-}
 
 const humanValues = [
   ['Judgement', 'Give people the context and time to make decisions that need experience and care.'],
@@ -619,13 +549,7 @@ export default function App() {
         <div aria-hidden="true" className="motion-safe:h-[85svh]" />
       </section>
 
-      <Section n={3} className="bg-[#171615]">
-        <Art name="c41ba15851b1f000.png" className="absolute top-[57%] left-1/2 -z-10 w-[max(110%,1200px)] -translate-1/2 opacity-35" />
-        <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_1fr] lg:gap-[6.67vw]">
-          <div data-reveal className="grid gap-6"><h2 className="max-w-[556px] text-[clamp(36px,3.47vw,49.92px)] leading-[1.08] tracking-[-.02em]">Intelligent systems. Different perspectives. One shared belief.</h2><p className="max-w-[445px] text-xl leading-8 text-sand">We combine expertise in people, operations, and AI to help businesses thrive.</p><a href="#belief" className="tertiary-fill inline-flex min-h-11 w-fit items-center text-base text-ember"><span data-cta-label>About Empowrd</span></a></div>
-          <VennDiagram />
-        </div>
-      </Section>
+      <SharedBelief />
 
       <section
         id="belief"
