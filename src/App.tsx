@@ -41,8 +41,8 @@ const mono = 'font-[family-name:var(--mono)] font-normal'
 const medium = 'font-[family-name:var(--medium)] font-medium'
 const grid = 'grid gap-6 md:grid-cols-3'
 const ctaBase = `group inline-flex min-h-11 items-center justify-center gap-3 rounded px-6 py-3.5 text-base text-white ${medium}`
-const cta = `${ctaBase} bg-[#eb5b27] shadow-[inset_0_1px_#ffffff40,0_8px_16px_#eb5b273d] transition-[filter,box-shadow] hover:brightness-105 hover:shadow-[inset_0_1px_#ffffff40,0_10px_22px_#eb5b2766]`
-const glowingCta = `${ctaBase} bg-[#eb5b27] shadow-[inset_0_1px_0_#ffffff40,0_4px_18px_#eb5b2759] transition-[filter] hover:drop-shadow-[0_0_10px_#eb5b2780] focus-visible:drop-shadow-[0_0_10px_#eb5b2780] motion-safe:animate-[cta-glow_4s_ease-in-out_infinite_alternate] group-data-[background-paused=true]/site:[animation-play-state:paused]`
+const cta = `${ctaBase} cta-flow bg-[#eb5b27] shadow-[inset_0_1px_#ffffff40,0_8px_16px_#eb5b273d] transition-[filter,box-shadow] hover:brightness-105 hover:shadow-[inset_0_1px_#ffffff40,0_10px_22px_#eb5b2766]`
+const glowingCta = `${ctaBase} cta-flow bg-[#eb5b27] shadow-[inset_0_1px_0_#ffffff40,0_4px_18px_#eb5b2759] transition-[filter] hover:drop-shadow-[0_0_10px_#eb5b2780] focus-visible:drop-shadow-[0_0_10px_#eb5b2780] group-data-[background-paused=true]/site:[animation-play-state:paused]`
 // Primary and secondary (ghost) buttons: the arrow points up-right and turns to point right on hover or keyboard focus.
 const primaryArrow = 'inline-block motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[var(--ease-reveal)] group-hover:rotate-45 group-focus-visible:rotate-45'
 const arrow = 'inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1'

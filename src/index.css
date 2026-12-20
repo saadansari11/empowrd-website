@@ -111,12 +111,6 @@
   to { transform: translate3d(var(--drift-x), var(--drift-y), 0); }
 }
 
-@keyframes cta-glow {
-  0% { background-position: 0% 50%; box-shadow: inset 0 1px 0 #ffffff40, 0 4px 14px #eb5b274d; }
-  50% { background-position: 50% 50%; box-shadow: inset 0 1px 0 #ffffff59, 0 4px 24px #eb5b2799; }
-  100% { background-position: 100% 50%; box-shadow: inset 0 1px 0 #ffffff40, 0 4px 14px #eb5b274d; }
-}
-
 @keyframes selection-draw {
   0%, 100% { clip-path: inset(-5px 100% 100% -5px); }
   14%, 91% { clip-path: inset(-5px); }
@@ -237,4 +231,25 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
 }
 
 [data-background-paused='true'] .ghost-stroke::before { animation-play-state: paused; }
+
+/* Primary CTAs: a Sunset Blaze gradient that flows left to right. The darker and lighter stops are
+   Sunset Blaze mixed with Obsidian and Cloud Dancer, so the button stays in the brand palette.
+   The pattern repeats every half tile, so moving the tile by one width loops seamlessly. */
+@keyframes cta-flow {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+
+@utility cta-flow {
+  --blaze-deep: color-mix(in srgb, #eb5b27 80%, #242424);
+  --blaze-light: color-mix(in srgb, #eb5b27 78%, #f0eee9);
+  background-color: #eb5b27;
+  background-image: linear-gradient(90deg, #eb5b27 0%, var(--blaze-deep) 12.5%, #eb5b27 25%, var(--blaze-light) 37.5%, #eb5b27 50%, var(--blaze-deep) 62.5%, #eb5b27 75%, var(--blaze-light) 87.5%, #eb5b27 100%);
+  background-size: 200% 100%;
+  background-position: 100% 50%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cta-flow 3.6s linear infinite;
+  }
+}
 
