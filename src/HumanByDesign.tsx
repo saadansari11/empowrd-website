@@ -11,7 +11,7 @@ const italic = 'font-[family-name:var(--serif)] font-normal italic'
 
 const values = [
   { title: 'Judgement', clip: 'judgment', detail: 'AI brings the insight, so your people can make sharper, faster calls.' },
-  { title: 'Creativity', clip: 'creativity', detail: 'More room to explore ideas, try new approaches and solve unfamiliar problems.' },
+  { title: 'Creativity', clip: 'creativity', detail: 'Less time on tasks means more time for the conversations that build trust.' },
   { title: 'Relationships', clip: 'relationships', detail: 'Time back to listen, collaborate and build trust with colleagues and clients.' },
   { title: 'Meaningful contribution', clip: 'meaningful-contribution', detail: 'Less repetitive work, more of the work that makes a difference.' },
 ]
