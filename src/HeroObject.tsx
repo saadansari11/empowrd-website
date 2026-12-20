@@ -3,8 +3,8 @@ import * as THREE from 'three'
 
 // The hero's abstract object in 3D, drawn from the original render so it always matches it exactly.
 // The render sits on one plane: hovering tilts it in perspective, and inside the glass bar only
-// (a soft mask keeps its edges still) the image ripples like liquid glass while a Cloud Dancer
-// highlight follows the pointer along it. Falls back to the flat render without WebGL.
+// (a soft mask) light shimmers through it like liquid glass and a Cloud Dancer highlight follows
+// the pointer along it. The image itself is never warped, so the bar's edges stay crisp. Falls back to the flat render without WebGL.
 
 const vertex = /* glsl */ `
   varying vec2 vUv;
@@ -23,19 +23,17 @@ const fragment = /* glsl */ `
   varying vec2 vUv;
   void main() {
     float glass = texture2D(mask, vUv).r;
-    // Liquid ripple inside the glass only, a little stronger while hovered.
-    float amp = (.0012 + liquid * .0026) * glass;
-    vec2 wave = vec2(
-      sin(vUv.y * 38.0 + time * 1.9) + sin((vUv.x + vUv.y) * 21.0 - time * 1.3) * .6,
-      cos(vUv.x * 34.0 - time * 1.6) + cos((vUv.x - vUv.y) * 26.0 + time * 1.1) * .6
-    );
-    vec4 c = texture2D(map, vUv + wave * amp);
+    // The image is never displaced, so every edge stays exactly where the render has it.
+    vec4 c = texture2D(map, vUv);
+    // Liquid feel as light only: slow caustic shimmer moving through the inside of the glass.
+    float flow = sin(vUv.y * 30.0 + vUv.x * 12.0 + time * 1.4) * sin(vUv.x * 24.0 - vUv.y * 9.0 - time * 1.1);
+    float caustic = smoothstep(.25, 1.0, flow) * (.05 + liquid * .1);
     // A Cloud Dancer highlight that runs across the bar and follows the pointer.
     vec2 axis = normalize(vec2(.62, .78));
     float along = dot(vUv - vec2(.5), axis) - dot(pointer * .22, axis);
     float band = exp(-pow(along * 9.0, 2.0)) * liquid;
     float sheen = (sin(time * .7 + vUv.y * 6.0) * .5 + .5) * .05 * liquid;
-    c.rgb = mix(c.rgb, vec3(.941, .933, .914), (band * .3 + sheen) * glass);
+    c.rgb = mix(c.rgb, vec3(.941, .933, .914), (band * .3 + sheen + caustic) * glass);
     gl_FragColor = c;
   }
 `
