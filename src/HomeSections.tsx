@@ -167,7 +167,7 @@ function CaseStudy({ item, onRead }: { item: (typeof cases)[number]; onRead: (ti
       <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-3">
         {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse gap-2" key={label}><dt className="text-sm text-sand">{label}</dt><dd className="text-[clamp(24px,2.5vw,36px)] leading-none">{value}</dd></div>)}
       </dl>
-      <button className="tertiary-fill inline-flex min-h-11 items-center gap-2 self-start text-base text-ember" type="button" onClick={() => onRead(item.title, `${item.story} ${item.metrics.map(([value, label]) => `${label}: ${value}.`).join(' ')}`)}><span data-cta-label>Read the case study</span> <span aria-hidden="true">→</span></button>
+      <button className="tertiary-fill inline-flex min-h-11 items-center gap-2 self-start text-base text-ember" type="button" onClick={() => onRead(item.title, `${item.story} ${item.metrics.map(([value, label]) => `${label}: ${value}.`).join(' ')}`)}><span data-cta-label>Read the case study</span></button>
     </div>
   </article>
 }
@@ -176,7 +176,7 @@ export function CaseStudies({ onRead }: { onRead: (title: string, copy: string) 
   return <>
     <header data-reveal className="mb-12 grid items-end gap-8 lg:mb-[72px] lg:grid-cols-[1fr_minmax(230px,28%)]">
       <h2 className="text-[clamp(47px,6.67vw,96px)] leading-none tracking-[-.03em]">Outcomes, measured<br className="hidden xl:block" /> in your numbers.</h2>
-      <div className="grid justify-items-start gap-5"><p className="text-lg leading-relaxed text-sand">Three recent engagements. Each one tied to a number the client already reported to their board.</p><a href="#case-studies" className="inline-flex min-h-11 items-center gap-3 rounded-xl border border-[#f7a47f] bg-white/8 px-[18px] text-sm text-white hover:bg-white/15">All case studies <Artwork name="309911382fa3807c.svg" className="w-[18px]" /></a></div>
+      <div className="grid justify-items-start gap-5"><p className="text-lg leading-relaxed text-sand">Three recent engagements. Each one tied to a number the client already reported to their board.</p><a href="#case-studies" className="inline-flex min-h-11 items-center gap-3 rounded-xl border border-[#eb5b27] bg-white/8 px-[18px] text-sm text-white hover:bg-white/15">All case studies <Artwork name="309911382fa3807c.svg" className="w-[18px]" /></a></div>
     </header>
     <div id="case-studies" className="grid gap-6">{cases.map((item) => <CaseStudy key={item.client} item={item} onRead={onRead} />)}</div>
   </>
@@ -185,7 +185,7 @@ export function CaseStudies({ onRead }: { onRead: (title: string, copy: string) 
 const reviews = [
   ['PR', 'Priya Raman', 'COO, Halden Logistics', 'We cut 40 approval steps to 9. Nobody lost their job. Everyone got their Fridays back.', 'bg-[radial-gradient(at_bottom_left,#a64624,#242424_60%)] text-chalk lg:-rotate-7 lg:col-span-6'],
   ['SL', 'Sofia Lindqvist', 'COO, Tarn Manufacturing', 'They talked to our floor managers before our board. It showed.', 'bg-transparent text-carbon lg:col-span-5 lg:col-start-8'],
-  ['MF', 'Marcus Feld', 'CFO, Norland Foods Group', 'Month-end close went from eleven days to six. The agents do the matching. My team does the judgement.', 'bg-linear-to-br from-[#aa3610] to-carbon text-white lg:rotate-6 lg:col-span-5 lg:col-start-5 lg:-mt-16'],
+  ['MF', 'Marcus Feld', 'CFO, Norland Foods Group', 'Month-end close went from eleven days to six. The agents do the matching. My team does the judgement.', 'bg-linear-to-br from-[#eb5b27] to-carbon text-white lg:rotate-6 lg:col-span-5 lg:col-start-5 lg:-mt-16'],
   ['AK', 'Aisha Karim', 'CHRO, Meridian Health Partners', 'They spent the first two weeks with our recruiters, not our data. That is why adoption stuck.', 'bg-[#f5f3f0] text-carbon lg:-rotate-4 lg:col-span-3'],
   ['TI', 'Tomás Ibarra', 'Head of IT, Castell Insurance', 'Clear scope, clear guardrails, no black boxes. Security signed off in one meeting.', 'bg-linear-to-br from-[#242424] to-[#4a423e] text-white lg:rotate-3 lg:col-span-4 lg:-mt-16'],
   ['DO', 'Daniel Osei', 'MD Commercial Banking, Brightwater Bank', 'One workflow, live in nine weeks, measured in hours saved. Then we funded the next three.', 'bg-linear-to-br from-[#242424] to-[#3b3937] text-chalk lg:-rotate-3 lg:col-span-5'],
@@ -203,7 +203,7 @@ export function Testimonials() {
         <div data-reveal className="grid justify-items-start lg:justify-items-end">
           <p className="font-[family-name:'Geist:Thin'] text-[clamp(112px,16.67vw,240px)] leading-none font-thin tracking-[-.04em]">4.9</p>
           <p className="text-lg">Average across 18 client reviews</p>
-          <a href="#contact" className="tertiary-fill inline-flex min-h-11 items-center text-base text-[#a82b00]"><span data-cta-label>Discuss your priority workflow</span></a>
+          <a href="#contact" className="tertiary-fill inline-flex min-h-11 items-center text-base text-[#eb5b27]"><span data-cta-label>Discuss your priority workflow</span></a>
         </div>
       </div>
       <div className="mt-12 grid gap-5 md:grid-cols-2 lg:mt-28 lg:grid-cols-12 lg:items-start lg:gap-x-4 lg:gap-y-14 xl:gap-y-20">
