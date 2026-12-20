@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import HumanByDesign from './HumanByDesign'
 import { BeliefMosaic, CaseStudies, ServiceDiagram, ToolStack } from './HomeSections'
 import Testimonials from './Testimonials'
+
+const HeroObject = lazy(() => import('./HeroObject'))
 
 const asset = (name: string) => `/assets/${name}`
 const sections = [
@@ -461,7 +463,9 @@ function Hero() {
     </div>
     <div className={`${container} min-h-[830px] pt-[clamp(142px,15.97vw,230px)] pb-[350px] lg:h-[900px] lg:pb-0`}>
       <div aria-hidden="true" className="pointer-events-none absolute right-[-6%] bottom-[22px] w-[min(84vw,580px)] scale-95 lg:top-[9.2%] lg:right-[-2%] lg:bottom-auto lg:w-[51%]">
-        <Art name="747e784af33c3003.png" className="w-full motion-safe:animate-[object-in_1300ms_var(--ease-reveal)_100ms_both,object-float_5s_ease-in-out_1400ms_infinite_alternate] group-data-[background-paused=true]/site:[animation-play-state:running,paused]" />
+        <div className="motion-safe:animate-[object-in_1300ms_var(--ease-reveal)_100ms_both]">
+          <Suspense fallback={<Art name="747e784af33c3003.png" className="w-full" />}><HeroObject fallback={asset('747e784af33c3003.png')} /></Suspense>
+        </div>
       </div>
       <CodeCard enable />
       <div className="pointer-events-none absolute inset-x-[clamp(24px,5.56vw,80px)] bottom-6 z-[2] h-[160px] lg:inset-0 lg:h-auto"><CodeCard /></div>
