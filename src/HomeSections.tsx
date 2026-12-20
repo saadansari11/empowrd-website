@@ -154,30 +154,72 @@ const cases = [
   { image: '278472049914e7a6.png', client: 'Carrow & Pike', sector: 'Professional services', year: '2025', title: 'Proposals out in a day, win rate up by a third', story: 'Partners spent evenings rebuilding proposals from old files. We built an assistant on the firm’s own past work and pricing, with a partner sign-off on every draft.', metrics: [['1 day', 'Proposal turnaround'], ['+34%', 'Win rate'], ['1,900', 'Partner hours back a year']] },
 ]
 
-function CaseStudy({ item, onRead }: { item: (typeof cases)[number]; onRead: (title: string, copy: string) => void }) {
-  return <article data-reveal className="group grid overflow-hidden rounded-[28px] border border-white/12 bg-white/[.04] lg:min-h-[560px] lg:grid-cols-[1.37fr_1fr] xl:min-h-[640px]">
-    <div className="relative isolate aspect-[4/3] overflow-hidden bg-carbon lg:aspect-auto">
-      <Artwork name={item.image} className="absolute inset-0 -z-10 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.04]" />
-      <p className={`${mono} relative m-6 w-fit rounded-[10px] bg-carbon/90 px-4 py-2.5 text-sm`}>{item.client}</p>
-    </div>
-    <div className="flex min-w-0 flex-col gap-6 p-[clamp(24px,3.4vw,48px)]">
-      <p className={`${mono} text-sm text-ember uppercase`}>{item.sector} <span aria-hidden="true">/</span> {item.year}</p>
-      <h3 className="text-[clamp(30px,3.1vw,46px)] leading-[1.07] tracking-[-.03em]">{item.title}</h3>
-      <p className="text-lg leading-relaxed text-sand">{item.story}</p>
-      <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-3">
-        {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse gap-2" key={label}><dt className="text-sm text-sand">{label}</dt><dd className="text-[clamp(24px,2.5vw,36px)] leading-none">{value}</dd></div>)}
-      </dl>
-      <button className="tertiary-fill inline-flex min-h-11 items-center gap-2 self-start text-base text-ember" type="button" onClick={() => onRead(item.title, `${item.story} ${item.metrics.map(([value, label]) => `${label}: ${value}.`).join(' ')}`)}><span data-cta-label>Read the case study</span></button>
-    </div>
-  </article>
+// Each case study fills the viewport under the nav and pins; the next one slides up and stacks over it,
+// while the one underneath settles back a little.
+const stackTop = 'clamp(84px, 11svh, 104px)'
+const stackStep = 14
+
+function CaseStudy({ item, index, onRead }: { item: (typeof cases)[number]; index: number; onRead: (title: string, copy: string) => void }) {
+  return <div data-stack-card className="sticky" style={{ top: `calc(${stackTop} + ${index * stackStep}px)` }}>
+    <article style={{ height: `calc(100svh - ${stackTop} - ${(cases.length - 1) * stackStep + 24}px)` }} className="group relative flex max-h-[760px] min-h-[540px] origin-top flex-col overflow-hidden rounded-[28px] border border-white/12 bg-[#242424] shadow-[0_-24px_48px_#0006] [transform:scale(var(--settle,1))] lg:grid lg:min-h-[500px] lg:grid-cols-[1.37fr_1fr]">
+      <div className="relative isolate min-h-0 shrink-0 basis-[36%] overflow-hidden bg-carbon lg:basis-auto">
+        <Artwork name={item.image} className="absolute inset-0 -z-10 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.04]" />
+        <p className={`${mono} relative m-4 w-fit rounded-[10px] bg-carbon/90 px-4 py-2.5 text-sm sm:m-6`}>{item.client}</p>
+      </div>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 p-[clamp(20px,3.4vw,48px)] lg:gap-6">
+        <h3 className="text-[clamp(26px,3.1vw,46px)] leading-[1.07] tracking-[-.03em] text-pretty">{item.title}</h3>
+        <p className="text-base leading-relaxed text-sand lg:text-lg">{item.story}</p>
+        <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-white/15 pt-4 sm:gap-4 lg:pt-6">
+          {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse gap-2" key={label}><dt className="text-[13px] text-sand sm:text-sm">{label}</dt><dd className="text-[clamp(22px,2.5vw,36px)] leading-none">{value}</dd></div>)}
+        </dl>
+        <button className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base text-ember" type="button" onClick={() => onRead(item.title, `${item.story} ${item.metrics.map(([value, label]) => `${label}: ${value}.`).join(' ')}`)}><span data-cta-label>Read the case study</span></button>
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] bg-[#000] opacity-[var(--dim,0)]" />
+    </article>
+  </div>
 }
 
 export function CaseStudies({ onRead }: { onRead: (title: string, copy: string) => void }) {
+  const stack = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = stack.current
+    if (!el) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const cards = [...el.querySelectorAll<HTMLElement>('[data-stack-card]')]
+    let frame = 0
+    const update = () => {
+      frame = 0
+      cards.forEach((card, i) => {
+        const article = card.firstElementChild as HTMLElement
+        const next = cards[i + 1]
+        let p = 0
+        if (next && !reduce.matches) {
+          const pinned = parseFloat(getComputedStyle(next).top)
+          p = Math.min(1, Math.max(0, 1 - (next.getBoundingClientRect().top - pinned) / article.offsetHeight))
+        }
+        article.style.setProperty('--settle', String(1 - p * .05))
+        article.style.setProperty('--dim', String(p * .45))
+      })
+    }
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update) }
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    reduce.addEventListener('change', queue)
+    update()
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+      reduce.removeEventListener('change', queue)
+    }
+  }, [])
+
   return <>
     <header data-reveal className="mb-12 grid items-end gap-8 lg:mb-[72px] lg:grid-cols-[1fr_minmax(230px,28%)]">
       <h2 className="text-[clamp(47px,6.67vw,96px)] leading-none tracking-[-.03em]">Outcomes, measured<br className="hidden xl:block" /> in your numbers.</h2>
       <div className="grid justify-items-start gap-5"><p className="text-lg leading-relaxed text-pretty text-sand">Three recent engagements. Each one tied to a number the client already reported to their&nbsp;board.</p><a href="#case-studies" className="group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">All case studies <Artwork name="309911382fa3807c.svg" className="w-[18px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[var(--ease-reveal)] group-hover:rotate-45 group-focus-visible:rotate-45" /></a></div>
     </header>
-    <div id="case-studies" className="grid gap-6">{cases.map((item) => <CaseStudy key={item.client} item={item} onRead={onRead} />)}</div>
+    <div ref={stack} id="case-studies" className="grid gap-[12svh]">{cases.map((item, i) => <CaseStudy key={item.client} item={item} index={i} onRead={onRead} />)}</div>
   </>
 }
