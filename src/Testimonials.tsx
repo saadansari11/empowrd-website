@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, RefObject } from 'react'
 
 // "In their words." testimonials, rebuilt from the Figma layer "testimonial" (1440 x 1840) on the Home page.
 // Desktop places the tilted cards exactly as in Figma, scaled with the section width.
-// The 4.9 rolls in like an odometer and each card rises in when it scrolls into view.
+// The 4.9 rolls in like an odometer. On desktop the cards start as one stack that rides in the middle of the
+// screen and fan out to their places as you scroll; on smaller screens each card rises in when it scrolls into view.
 // All names, companies and the rating are placeholders.
 
 type Tone = 'glow' | 'blazeFade' | 'cloud' | 'obsidianFade' | 'sheen' | 'cloudGlow' | 'plain'
@@ -67,14 +68,15 @@ function Odometer({ value }: { value: string }) {
 }
 
 function Review({ review, index, placed }: { review: (typeof reviews)[number]; index: number; placed: boolean }) {
-  const [ref, seen] = useInView<HTMLElement>(.15)
+  const [ref, inView] = useInView<HTMLElement>(.15)
+  const seen = placed || inView
   const tone = tones[review.tone]
   const plain = review.tone === 'plain'
   const style: CSSProperties = placed
     ? { left: cqw(review.x), top: cqw(review.y), width: cqw(review.w), minHeight: plain ? undefined : cqw(review.h), padding: plain ? `${cqw(33)} 0 0` : cqw(40), ['--tilt' as string]: `${review.tilt}deg`, zIndex: index + 1 }
     : { ['--tilt' as string]: `${review.tilt * .4}deg` }
-  return <figure ref={ref} style={{ ...style, transitionDelay: seen ? `${(index % 3) * 90}ms` : '0ms' }}
-    className={`group/review flex flex-col justify-between ${plain ? '' : 'rounded-3xl'} ${placed ? 'absolute' : 'relative p-7'} ${tone.card} ${tone.text} ${plain ? '' : 'shadow-[0_18px_40px_#24242426]'}
+  return <figure ref={ref} data-review={placed ? index : undefined} style={{ ...style, transitionDelay: !placed && seen ? `${(index % 3) * 90}ms` : '0ms' }}
+    className={`group/review flex flex-col ${placed ? '[transform:translate(var(--dx,0px),var(--dy,0px))_rotate(var(--dr,0deg))]' : ''} justify-between ${plain ? '' : 'rounded-3xl'} ${placed ? 'absolute' : 'relative p-7'} ${tone.card} ${tone.text} ${plain ? '' : 'shadow-[0_18px_40px_#24242426]'}
       [rotate:var(--r)] motion-safe:transition-[opacity,translate,rotate,scale,box-shadow] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]
       ${seen ? 'opacity-100 translate-y-0 [--r:var(--tilt)]' : 'opacity-0 motion-safe:translate-y-16 [--r:calc(var(--tilt)*2.2)] motion-reduce:[--r:var(--tilt)]'}
       ${plain ? '' : 'hover:z-50! hover:-translate-y-2 hover:scale-[1.025] hover:[--r:calc(var(--tilt)*.35)] hover:shadow-[0_32px_64px_#24242440] hover:duration-300 hover:delay-0!'}`}>
@@ -89,6 +91,56 @@ function Review({ review, index, placed }: { review: (typeof reviews)[number]; i
   </figure>
 }
 
+// Scroll-driven fan-out: 0 = all cards stacked at the middle of the screen, 1 = every card in its Figma spot.
+function useFanOut(field: RefObject<HTMLDivElement | null>, active: boolean) {
+  useEffect(() => {
+    const el = field.current
+    if (!active || !el) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const cards = [...el.querySelectorAll<HTMLElement>('[data-review]')]
+    const n = cards.length
+    let frame = 0
+    const ease = (t: number) => 1 - Math.pow(1 - t, 3)
+    const update = () => {
+      frame = 0
+      const box = el.getBoundingClientRect()
+      const wrap = (el.parentElement as HTMLElement).getBoundingClientRect()
+      const vh = window.innerHeight
+      const unit = box.width / 1440
+      // The field pins with its middle at the middle of the screen; the cards fan out over that pinned stretch.
+      const pinAt = vh / 2 - box.height / 2
+      const travel = wrap.height - box.height
+      const raw = travel > 0 ? (pinAt - wrap.top) / travel : 1
+      const p = reduce.matches ? 1 : Math.min(1, Math.max(0, (raw - .08) / .84))
+      // The stack sits at the middle of the screen, kept inside the field.
+      const pileX = box.width / 2
+      const pileY = Math.min(box.height - 330 * unit, Math.max(330 * unit, vh / 2 - box.top))
+      cards.forEach((card) => {
+        const i = Number(card.dataset.review)
+        const r = reviews[i]
+        const order = n - 1 - i // the top card of the stack leaves first
+        const t = ease(Math.min(1, Math.max(0, (p - order * .07) / (1 - (n - 1) * .07))))
+        const cx = (r.x + r.w / 2) * unit, cy = (r.y + r.h / 2) * unit
+        const ox = (i - (n - 1) / 2) * 7 * unit, oy = (i - (n - 1) / 2) * -6 * unit
+        card.style.setProperty('--dx', `${((pileX + ox - cx) * (1 - t)).toFixed(1)}px`)
+        card.style.setProperty('--dy', `${((pileY + oy - cy) * (1 - t)).toFixed(1)}px`)
+        card.style.setProperty('--dr', `${(((i % 2 ? 1 : -1) * (2 + i * .8) - r.tilt) * (1 - t)).toFixed(2)}deg`)
+      })
+    }
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update) }
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    reduce.addEventListener('change', queue)
+    update()
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+      reduce.removeEventListener('change', queue)
+    }
+  }, [field, active])
+}
+
 export default function Testimonials() {
   const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
   useEffect(() => {
@@ -97,6 +149,8 @@ export default function Testimonials() {
     query.addEventListener('change', onChange)
     return () => query.removeEventListener('change', onChange)
   }, [])
+  const field = useRef<HTMLDivElement>(null)
+  useFanOut(field, wide)
 
   return <section aria-labelledby="reviews-heading" className="overflow-clip bg-[#f0eee9] text-[#242424]">
     <div className="mx-auto w-full max-w-[1440px] px-[clamp(24px,5.56vw,80px)] pt-[clamp(64px,8.3vw,120px)]">
@@ -114,8 +168,10 @@ export default function Testimonials() {
     </div>
     {wide
       ? <div className="relative mx-auto w-full max-w-[1440px] [container-type:inline-size]">
-        <div className="relative" style={{ height: cqw(1340) }}>
+        <div style={{ height: `calc(${cqw(1340)} + 90svh)` }} className="motion-reduce:h-auto!">
+        <div ref={field} className="sticky motion-reduce:static" style={{ height: cqw(1340), top: `calc(50svh - ${cqw(670)})` }}>
           {reviews.map((review, i) => <Review key={review.name} review={review} index={i} placed />)}
+        </div>
         </div>
       </div>
       : <div className="mx-auto grid w-full max-w-[1440px] gap-6 px-[clamp(24px,5.56vw,80px)] pt-14 pb-[clamp(64px,8.3vw,120px)] text-[22px] md:grid-cols-2">
