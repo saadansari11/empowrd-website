@@ -41,7 +41,7 @@ const grid = 'grid gap-6 md:grid-cols-3'
 const ctaBase = `group inline-flex min-h-11 items-center justify-center gap-3 rounded px-6 py-3.5 text-base text-white ${medium}`
 const cta = `${ctaBase} bg-[#eb5b27] shadow-[inset_0_1px_#ffffff40,0_8px_16px_#eb5b273d] transition-[filter,box-shadow] hover:brightness-105 hover:shadow-[inset_0_1px_#ffffff40,0_10px_22px_#eb5b2766]`
 const glowingCta = `${ctaBase} bg-[#eb5b27] shadow-[inset_0_1px_0_#ffffff40,0_4px_18px_#eb5b2759] transition-[filter] hover:drop-shadow-[0_0_10px_#eb5b2780] focus-visible:drop-shadow-[0_0_10px_#eb5b2780] motion-safe:animate-[cta-glow_4s_ease-in-out_infinite_alternate] group-data-[background-paused=true]/site:[animation-play-state:paused]`
-// Primary buttons: the pixel arrow points up-right and turns to point right on hover or keyboard focus.
+// Primary and secondary (ghost) buttons: the arrow points up-right and turns to point right on hover or keyboard focus.
 const primaryArrow = 'inline-block motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[var(--ease-reveal)] group-hover:rotate-45 group-focus-visible:rotate-45'
 const arrow = 'inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1'
 const gradientDrift = 'motion-safe:animate-[gradient-drift_var(--drift-duration)_ease-in-out_var(--drift-delay,0s)_infinite_alternate] group-data-[background-paused=true]/site:[animation-play-state:paused]'
@@ -442,7 +442,7 @@ function SiteHeader({ onCareers }: { onCareers: () => void }) {
           {nav.map(([label, href]) => href
             ? <a key={label} href={href} onClick={() => setMenu(false)} className="flex min-h-11 items-center rounded-xl px-4 transition-colors hover:bg-white/10">{label}</a>
             : <button key={label} type="button" onClick={() => { if (menu) menuToggle.current?.focus(); setMenu(false); onCareers() }} className="flex min-h-11 items-center rounded-xl px-4 transition-colors hover:bg-white/10">{label}</button>)}
-          <a href="#contact" onClick={() => setMenu(false)} className="group flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 transition-colors hover:bg-white/16 lg:ml-5 lg:whitespace-nowrap">Start a conversation <span aria-hidden="true" className={`text-ember ${arrow}`}>↗</span></a>
+          <a href="#contact" onClick={() => setMenu(false)} className="group flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 transition-colors hover:bg-white/16 lg:ml-5 lg:whitespace-nowrap">Start a conversation <span aria-hidden="true" className={`text-ember ${primaryArrow}`}>↗</span></a>
         </div>
       </nav>
   </header>
@@ -482,7 +482,7 @@ function Section({ n, children, className = '' }: { n: number; children: ReactNo
 function SectionHeading({ title, href, label, approach = false }: { title: string; href: string; label: string; approach?: boolean }) {
   return <header data-reveal className="relative mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:mb-16">
     <h2 className={`font-[family-name:'Geist:Light'] font-light leading-[1.08] tracking-[-.02em] ${approach ? 'max-w-[595px] text-[clamp(36px,3.89vw,56px)] text-[#f0eee9]' : 'max-w-[760px] text-[clamp(36px,3.47vw,49.92px)] text-chalk'}`}>{title}</h2>
-    <a href={href} className={`${medium} group inline-flex min-h-11 items-center gap-3 rounded-xl border-[1.5px] border-[#eb5b27] bg-white/8 px-[18px] py-[11px] text-sm leading-[18px] text-white backdrop-blur-[8px] hover:bg-white/16`}>{label} <Art name="a5ee6cc14e604adc.svg" className={arrow} /></a>
+    <a href={href} className={`${medium} group inline-flex min-h-11 items-center gap-3 rounded-xl border-[1.5px] border-[#eb5b27] bg-white/8 px-[18px] py-[11px] text-sm leading-[18px] text-white backdrop-blur-[8px] hover:bg-white/16`}>{label} <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
   </header>
 }
 
