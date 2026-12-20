@@ -4,3 +4,4 @@ favicon.png -filter -diff -merge -text
 assets/*.png -filter -diff -merge -text
 fonts/*.woff2 -filter -diff -merge -text
 assets/human-by-design/* -filter -diff -merge -text
+assets/hero-object/* -filter -diff -merge -text

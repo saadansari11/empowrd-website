@@ -464,7 +464,7 @@ function Hero() {
     <div className={`${container} min-h-[830px] pt-[clamp(142px,15.97vw,230px)] pb-[350px] lg:h-[900px] lg:pb-0`}>
       <div aria-hidden="true" className="pointer-events-none absolute right-[-6%] bottom-[22px] w-[min(84vw,580px)] scale-95 lg:top-[9.2%] lg:right-[-2%] lg:bottom-auto lg:w-[51%]">
         <div className="motion-safe:animate-[object-in_1300ms_var(--ease-reveal)_100ms_both]">
-          <Suspense fallback={<Art name="747e784af33c3003.png" className="w-full" />}><HeroObject fallback={asset('747e784af33c3003.png')} /></Suspense>
+          <Suspense fallback={<Art name="747e784af33c3003.png" className="w-full" />}><HeroObject layers={asset('hero-object')} fallback={asset('747e784af33c3003.png')} /></Suspense>
         </div>
       </div>
       <CodeCard enable />

@@ -1,16 +1,53 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
-// The hero's abstract object as a real 3D scene: two Sunset Blaze slabs, a sphere and a frosted glass bar.
-// Hovering tilts the object toward the pointer and turns the glass clearer and slightly liquid.
-// Falls back to the original render (PNG) when WebGL is not available.
+// The hero's abstract object in 3D, built from the original render so it matches it exactly at rest.
+// The render is split into three depth layers (the two slabs at the back, the sphere, the glass bar in front).
+// Hovering tilts the stack in perspective, so the layers shift against each other, and the glass
+// turns liquid: it ripples slightly and a Cloud Dancer highlight follows the pointer along it.
+// Falls back to the flat render without WebGL.
 
-const BLAZE = '#eb5b27'
-const CLOUD = '#f0eee9'
+const vertex = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`
 
-export default function HeroObject({ fallback }: { fallback: string }) {
+const layerFragment = /* glsl */ `
+  uniform sampler2D map;
+  varying vec2 vUv;
+  void main() {
+    gl_FragColor = texture2D(map, vUv);
+  }
+`
+
+const glassFragment = /* glsl */ `
+  uniform sampler2D map;
+  uniform float time;
+  uniform float liquid;
+  uniform vec2 pointer;
+  varying vec2 vUv;
+  void main() {
+    // Liquid ripple: a slow, soft displacement that grows while hovered.
+    float amp = .0007 + liquid * .003;
+    vec2 wave = vec2(
+      sin(vUv.y * 38.0 + time * 1.9) + sin((vUv.x + vUv.y) * 21.0 - time * 1.3) * .6,
+      cos(vUv.x * 34.0 - time * 1.6) + cos((vUv.x - vUv.y) * 26.0 + time * 1.1) * .6
+    );
+    vec4 c = texture2D(map, vUv + wave * amp);
+    // A Cloud Dancer highlight that runs across the bar and follows the pointer.
+    vec2 axis = normalize(vec2(.62, .78));
+    float along = dot(vUv - vec2(.5), axis) - dot(pointer * .22, axis);
+    float band = exp(-pow(along * 9.0, 2.0)) * liquid;
+    float sheen = (sin(time * .7 + vUv.y * 6.0) * .5 + .5) * .06 * liquid;
+    c.rgb = mix(c.rgb, vec3(.941, .933, .914), (band * .34 + sheen) * c.a);
+    gl_FragColor = c;
+  }
+`
+
+export default function HeroObject({ layers, fallback }: { layers: string; fallback: string }) {
   const host = useRef<HTMLDivElement>(null)
   const [failed, setFailed] = useState(false)
 
@@ -19,76 +56,53 @@ export default function HeroObject({ fallback }: { fallback: string }) {
     if (!el) return
     let renderer: THREE.WebGLRenderer
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' })
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: false, powerPreference: 'low-power' })
     } catch {
       setFailed(true)
       return
     }
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    renderer.outputColorSpace = THREE.SRGBColorSpace
-    renderer.toneMapping = THREE.NeutralToneMapping
-    renderer.toneMappingExposure = 1
+    renderer.setClearColor(0x000000, 0)
     renderer.domElement.style.width = '100%'
     renderer.domElement.style.height = '100%'
     renderer.domElement.setAttribute('aria-hidden', 'true')
     el.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
-    const pmrem = new THREE.PMREMGenerator(renderer)
-    const room = new RoomEnvironment()
-    scene.environment = pmrem.fromScene(room, .04).texture
-    scene.environmentIntensity = .35
-    room.dispose()
+    const distance = 2.6
+    const camera = new THREE.PerspectiveCamera(THREE.MathUtils.radToDeg(2 * Math.atan(.5 / distance)), 1, .1, 10)
+    camera.position.z = distance
 
-    const camera = new THREE.PerspectiveCamera(28, 1, .1, 50)
-    camera.position.set(0, 0, 14.5)
-
-    const key = new THREE.DirectionalLight('#fff3ea', 1.7)
-    key.position.set(-2, 4, 7)
-    const rim = new THREE.DirectionalLight(BLAZE, 1.2)
-    rim.position.set(4, -2, -3)
-    scene.add(key, rim, new THREE.AmbientLight('#ffffff', .12))
-
-    const clay = new THREE.MeshStandardMaterial({ color: BLAZE, roughness: .72 })
-
-    // Frosted glass that turns clearer and ripples like liquid as `liquid` goes from 0 to 1.
-    const glass = new THREE.MeshPhysicalMaterial({ color: CLOUD, transmission: .92, thickness: 1.1, roughness: .55, ior: 1.42, clearcoat: 1, clearcoatRoughness: .2, attenuationColor: new THREE.Color(CLOUD), attenuationDistance: 4, envMapIntensity: 2.2, emissive: new THREE.Color(CLOUD), emissiveIntensity: .06 })
-    const ripple = { time: { value: 0 }, liquid: { value: 0 } }
-    glass.onBeforeCompile = (shader) => {
-      shader.uniforms.uTime = ripple.time
-      shader.uniforms.uLiquid = ripple.liquid
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nuniform float uTime;\nuniform float uLiquid;')
-        .replace('#include <begin_vertex>', `#include <begin_vertex>
-          float wave = sin(position.x * 3.2 + uTime * 2.4) * cos(position.y * 5.0 - uTime * 1.7) + sin(position.x * 7.0 - uTime * 3.1) * .35;
-          transformed += normal * wave * .014 * uLiquid;`)
+    let frameId = 0
+    const loader = new THREE.TextureLoader()
+    const load = (name: string) => {
+      const texture = loader.load(`${layers}/${name}`, () => start())
+      texture.colorSpace = THREE.NoColorSpace
+      texture.anisotropy = 4
+      return texture
     }
 
-    const object = new THREE.Group()
-    const frame = new THREE.Group()
-    frame.rotation.z = THREE.MathUtils.degToRad(52)
-    object.add(frame)
+    const stack = new THREE.Group()
+    scene.add(stack)
+    const plane = new THREE.PlaneGeometry(1, 1)
+    const glassUniforms = { map: { value: load('glass.png') }, time: { value: 0 }, liquid: { value: 0 }, pointer: { value: new THREE.Vector2() } }
+    const materials = [
+      new THREE.ShaderMaterial({ uniforms: { map: { value: load('back.png') } }, vertexShader: vertex, fragmentShader: layerFragment, transparent: true, depthWrite: false }),
+      new THREE.ShaderMaterial({ uniforms: { map: { value: load('sphere.png') } }, vertexShader: vertex, fragmentShader: layerFragment, transparent: true, depthWrite: false }),
+      new THREE.ShaderMaterial({ uniforms: glassUniforms, vertexShader: vertex, fragmentShader: glassFragment, transparent: true, depthWrite: false }),
+    ]
+    // Depth of each layer. Each plane is scaled so the stack lines up exactly with the render when facing the camera.
+    ;[0, .07, .15].forEach((z, i) => {
+      const mesh = new THREE.Mesh(plane, materials[i])
+      mesh.position.z = z
+      mesh.scale.setScalar((distance - z) / distance)
+      mesh.renderOrder = i
+      stack.add(mesh)
+    })
 
-    const slab = new RoundedBoxGeometry(3.9, 1.5, .55, 4, .08)
-    const upper = new THREE.Mesh(slab, clay)
-    upper.position.set(.62, 1.14, -.2)
-    const lower = new THREE.Mesh(slab, clay)
-    lower.position.set(-.86, -1.58, -.2)
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(3.8, .78, .7, 96, 16, 16), glass)
-    bar.position.set(.12, 0, .3)
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(.62, 64, 48), clay)
-    ball.position.set(.7, -1.1, .55)
-    frame.add(upper, lower, bar, ball)
-
-    object.rotation.set(-.42, .32, 0)
-    frame.position.set(.25, .55, 0)
-    scene.add(object)
-
-    const base = { x: -.42, y: .32 }
     const pointer = { x: 0, y: 0, inside: false }
-    const state = { tx: 0, ty: 0, liquid: 0 }
-    let frameId = 0
+    const state = { rx: 0, ry: 0, px: 0, py: 0, liquid: 0 }
     let visible = true
     let last = performance.now()
 
@@ -104,24 +118,24 @@ export default function HeroObject({ fallback }: { fallback: string }) {
       const dt = Math.min(.05, (now - last) / 1000)
       last = now
       const still = reduce.matches
-      const ease = 1 - Math.exp(-dt * 5)
-      state.tx += ((pointer.inside && !still ? pointer.y * -.22 : 0) - state.tx) * ease
-      state.ty += ((pointer.inside && !still ? pointer.x * .32 : 0) - state.ty) * ease
-      state.liquid += ((pointer.inside && !still ? 1 : 0) - state.liquid) * ease
+      const active = pointer.inside && !still
+      const ease = 1 - Math.exp(-dt * 4.5)
+      state.rx += ((active ? pointer.y * .16 : 0) - state.rx) * ease
+      state.ry += ((active ? pointer.x * .22 : 0) - state.ry) * ease
+      state.px += ((active ? pointer.x : 0) - state.px) * ease
+      state.py += ((active ? -pointer.y : 0) - state.py) * ease
+      state.liquid += ((active ? 1 : 0) - state.liquid) * ease
       const t = now / 1000
       const bob = still ? 0 : Math.sin(t * .63)
-      object.rotation.x = base.x + state.tx + bob * .02
-      object.rotation.y = base.y + state.ty
-      object.position.y = bob * .1
-      ripple.time.value = t
-      ripple.liquid.value = state.liquid
-      glass.roughness = .55 - state.liquid * .32
-      glass.thickness = 1.1 + state.liquid * .5
+      stack.rotation.set(state.rx + bob * .012, state.ry + bob * .02, bob * -.012)
+      stack.position.y = bob * .012
+      glassUniforms.time.value = still ? 0 : t
+      glassUniforms.liquid.value = state.liquid
+      glassUniforms.pointer.value.set(state.px, state.py)
       renderer.render(scene, camera)
-      if (visible && !still) frameId = requestAnimationFrame(draw)
-      else frameId = 0
+      frameId = visible && !still ? requestAnimationFrame(draw) : 0
     }
-    const start = () => { if (!frameId) { last = performance.now(); frameId = requestAnimationFrame(draw) } }
+    function start() { if (!frameId) { last = performance.now(); frameId = requestAnimationFrame(draw) } }
 
     const onMove = (event: PointerEvent) => {
       const r = el.getBoundingClientRect()
@@ -149,14 +163,12 @@ export default function HeroObject({ fallback }: { fallback: string }) {
       el.removeEventListener('pointermove', onMove)
       el.removeEventListener('pointerleave', onLeave)
       reduce.removeEventListener('change', start)
-      scene.traverse((node) => { if (node instanceof THREE.Mesh) node.geometry.dispose() })
-      clay.dispose()
-      glass.dispose()
-      pmrem.dispose()
+      materials.forEach((m) => { m.uniforms.map.value.dispose(); m.dispose() })
+      plane.dispose()
       renderer.dispose()
       renderer.domElement.remove()
     }
-  }, [])
+  }, [layers])
 
   if (failed) return <img alt="" draggable={false} src={fallback} className="w-full" />
   return <div ref={host} className="pointer-events-auto aspect-square w-full" />
