@@ -705,7 +705,7 @@ export default function App() {
             <button type="button" className={`${glowingCta} rounded-xl`} onClick={() => show('Start a conversation', 'Use this space to draft what you’d like to discuss. Nothing is sent from this preview.', true)}>Start a conversation <Art name="309911382fa3807c.svg" className={`w-[18px] ${primaryArrow}`} /></button>
             <Link href="#services">Explore what we do</Link>
           </div>
-          <Selection drag className="absolute top-[12%] left-[9%] hidden lg:block" stagger={190}>Capacity</Selection>
+          <Selection drag className="absolute -top-8 left-[9%] hidden lg:block" stagger={190}>Capacity</Selection>
           <Selection drag className="absolute top-[63%] right-[8%] hidden lg:block" stagger={270}>Practical progress</Selection>
         </div>
       </Section>
