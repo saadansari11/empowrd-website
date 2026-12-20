@@ -3,7 +3,7 @@ import type { CSSProperties, RefObject } from 'react'
 
 // "In their words." testimonials, rebuilt from the Figma layer "testimonial" (1440 x 1840) on the Home page.
 // Desktop places the tilted cards exactly as in Figma, scaled with the section width.
-// The 4.9 rolls in like an odometer. On desktop the cards start as one stack that rides in the middle of the
+// No hover effect on the cards (Saad, 2026-12-20). The 4.9 rolls in like an odometer. On desktop the cards start as one stack that rides in the middle of the
 // screen and fan out to their places as you scroll; on smaller screens each card rises in when it scrolls into view.
 // All names, companies and the rating are placeholders.
 
@@ -27,8 +27,8 @@ const tones: Record<Tone, { card: string; text: string; role: string; mark: stri
   cloud: { card: 'bg-[#f0eee9] border border-[#242424]/10', text: 'text-[#242424]', role: 'text-[#242424]/65', mark: 'bg-[#242424] text-[#eb5b27]' },
   obsidianFade: { card: 'bg-[linear-gradient(180deg,#242424_0%,#242424_42%,#f0eee9_100%)]', text: 'text-[#f0eee9]', role: 'text-[#242424]/65', mark: 'bg-[#eb5b27] text-[#f0eee9]' },
   sheen: { card: 'bg-[linear-gradient(200deg,#f0eee92e,#f0eee900_45%),linear-gradient(#242424,#242424)]', text: 'text-[#f0eee9]', role: 'text-[#f0eee9]/70', mark: 'bg-[#f0eee9] text-[#242424]' },
-  cloudGlow: { card: 'bg-[radial-gradient(110%_120%_at_100%_100%,#eb5b2773,#eb5b2726_40%,#f0eee9_75%)]', text: 'text-[#242424]', role: 'text-[#242424]/65', mark: 'bg-[#242424] text-[#f0eee9]' },
-  plain: { card: 'border-t border-[#242424]/15', text: 'text-[#242424]', role: 'text-[#242424]/65', mark: 'bg-[#242424] text-[#f0eee9]' },
+  cloudGlow: { card: 'bg-[radial-gradient(110%_120%_at_100%_100%,#eb5b2773,#eb5b2726_40%,#f0eee9_75%),linear-gradient(#f0eee9,#f0eee9)]', text: 'text-[#242424]', role: 'text-[#242424]/65', mark: 'bg-[#242424] text-[#f0eee9]' },
+  plain: { card: 'border-t border-[#242424]/15 bg-[#f0eee9]', text: 'text-[#242424]', role: 'text-[#242424]/65', mark: 'bg-[#242424] text-[#f0eee9]' },
 }
 
 const cqw = (px: number) => `${(px / 14.4).toFixed(3)}cqw`
@@ -76,15 +76,14 @@ function Review({ review, index, placed }: { review: (typeof reviews)[number]; i
     ? { left: cqw(review.x), top: cqw(review.y), width: cqw(review.w), minHeight: plain ? undefined : cqw(review.h), padding: plain ? `${cqw(33)} 0 0` : cqw(40), ['--tilt' as string]: `${review.tilt}deg`, zIndex: index + 1 }
     : { ['--tilt' as string]: `${review.tilt * .4}deg` }
   return <figure ref={ref} data-review={placed ? index : undefined} style={{ ...style, transitionDelay: !placed && seen ? `${(index % 3) * 90}ms` : '0ms' }}
-    className={`group/review flex flex-col ${placed ? '[transform:translate(var(--dx,0px),var(--dy,0px))_rotate(var(--dr,0deg))]' : ''} justify-between ${plain ? '' : 'rounded-3xl'} ${placed ? 'absolute' : 'relative p-7'} ${tone.card} ${tone.text} ${plain ? '' : 'shadow-[0_18px_40px_#24242426]'}
+    className={`flex flex-col ${placed ? '[transform:translate(var(--dx,0px),var(--dy,0px))_rotate(var(--dr,0deg))]' : ''} justify-between ${plain ? '' : 'rounded-3xl'} ${placed ? 'absolute' : 'relative p-7'} ${tone.card} ${tone.text} ${plain ? '' : 'shadow-[0_18px_40px_#24242426]'}
       [rotate:var(--r)] motion-safe:transition-[opacity,translate,rotate,scale,box-shadow] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]
-      ${seen ? 'opacity-100 translate-y-0 [--r:var(--tilt)]' : 'opacity-0 motion-safe:translate-y-16 [--r:calc(var(--tilt)*2.2)] motion-reduce:[--r:var(--tilt)]'}
-      ${plain ? '' : 'hover:z-50! hover:-translate-y-2 hover:scale-[1.025] hover:[--r:calc(var(--tilt)*.35)] hover:shadow-[0_32px_64px_#24242440] hover:duration-300 hover:delay-0!'}`}>
+      ${seen ? 'opacity-100 translate-y-0 [--r:var(--tilt)]' : 'opacity-0 motion-safe:translate-y-16 [--r:calc(var(--tilt)*2.2)] motion-reduce:[--r:var(--tilt)]'}`}>
     <blockquote className="leading-[1.18] tracking-[-.02em]" style={{ fontSize: placed ? cqw(review.size) : undefined }}>
       <span aria-hidden="true" className="text-[#eb5b27]">“</span>{review.quote}
     </blockquote>
     <figcaption className="mt-8 flex items-center gap-3 leading-snug" style={{ fontSize: placed ? cqw(16) : undefined, gap: placed ? cqw(12) : undefined }}>
-      <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-lg font-medium motion-safe:transition-transform motion-safe:duration-300 group-hover/review:-rotate-6 ${tone.mark}`}
+      <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-lg font-medium ${tone.mark}`}
         style={{ width: placed ? cqw(50) : 44, height: placed ? cqw(50) : 44 }}>{review.initials}</span>
       <span><strong className="block font-medium">{review.name}</strong><span className={tone.role} style={{ fontSize: placed ? cqw(14) : undefined }}>{review.role}</span></span>
     </figcaption>
