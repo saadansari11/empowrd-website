@@ -2,22 +2,23 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, RefObject } from 'react'
 
 // "In their words." testimonials, rebuilt from the Figma layer "testimonial" (1440 x 1840) on the Home page.
-// Desktop places the tilted cards exactly as in Figma, scaled with the section width.
 // No hover effect on the cards (Saad, 2026-12-20). The 4.9 rolls in like an odometer. On desktop the cards start as one stack that rides in the middle of the
 // screen and fan out to their places as you scroll; on smaller screens each card rises in when it scrolls into view.
 // All names, companies and the rating are placeholders.
 
-type Tone = 'glow' | 'blazeFade' | 'cloud' | 'obsidianFade' | 'sheen' | 'cloudGlow' | 'plain'
+type Tone = 'glow' | 'blazeFade' | 'cloud' | 'obsidianFade' | 'sheen' | 'cloudGlow'
 
-// Positions are the unrotated card boxes in Figma, measured from x = 0 and y = 500 of the frame.
-const reviews: { initials: string; name: string; role: string; quote: string; tone: Tone; x: number; y: number; w: number; h: number; tilt: number; size: number }[] = [
-  { initials: 'PR', name: 'Priya Raman', role: 'COO, Halden Logistics', quote: 'We cut 40 approval steps to 9. Nobody lost their job. Everyone got their Fridays back.', tone: 'glow', x: 89, y: 43, w: 621, h: 431, tilt: -2.4, size: 38 },
-  { initials: 'SL', name: 'Sofia Lindqvist', role: 'COO, Tarn Manufacturing', quote: 'They talked to our floor managers before our board. It showed.', tone: 'plain', x: 800, y: 60, w: 560, h: 244, tilt: 0, size: 40 },
-  { initials: 'TI', name: 'Tomás Ibarra', role: 'Head of IT, Castell Insurance', quote: 'Clear scope, clear guardrails, no black boxes. Security signed off in one meeting.', tone: 'obsidianFade', x: 101, y: 510, w: 431, h: 441, tilt: 2.8, size: 28 },
-  { initials: 'AK', name: 'Aisha Karim', role: 'CHRO, Meridian Health Partners', quote: 'They spent the first two weeks with our recruiters, not our data. That is why adoption stuck.', tone: 'cloud', x: 1011, y: 391, w: 383, h: 383, tilt: -3.5, size: 28 },
-  { initials: 'MF', name: 'Marcus Feld', role: 'CFO, Norland Foods Group', quote: 'Month-end close went from eleven days to six. The agents do the matching. My team does the judgement.', tone: 'blazeFade', x: 574, y: 446, w: 445, h: 405, tilt: 4.2, size: 28 },
-  { initials: 'DO', name: 'Daniel Osei', role: 'MD Commercial Banking, Brightwater Bank', quote: 'One workflow, live in nine weeks, measured in hours saved. Then we funded the next three.', tone: 'sheen', x: 366, y: 960, w: 478, h: 297, tilt: -2.4, size: 24 },
-  { initials: 'EV', name: 'Elena Varga', role: 'Head of Professional Services, Kestrel Advisory', quote: 'Proposal turnaround dropped from five days to two. Our partners noticed before the numbers did.', tone: 'cloudGlow', x: 877, y: 899, w: 464, h: 335, tilt: 2.3, size: 26 },
+// Every card is the same size. Positions are on a 1440 x 900 board that scales to fit one screen,
+// so the whole fanned-out set is visible at once on desktop.
+const card = { w: 320, h: 310 }
+const reviews: { initials: string; name: string; role: string; quote: string; tone: Tone; x: number; y: number; tilt: number }[] = [
+  { initials: 'PR', name: 'Priya Raman', role: 'COO, Halden Logistics', quote: 'We cut 40 approval steps to 9. Nobody lost their job. Everyone got their Fridays back.', tone: 'glow', x: 100, y: 135, tilt: -3 },
+  { initials: 'SL', name: 'Sofia Lindqvist', role: 'COO, Tarn Manufacturing', quote: 'They talked to our floor managers before our board. It showed.', tone: 'cloud', x: 430, y: 165, tilt: 2 },
+  { initials: 'TI', name: 'Tomás Ibarra', role: 'Head of IT, Castell Insurance', quote: 'Clear scope, clear guardrails, no black boxes. Security signed off in one meeting.', tone: 'obsidianFade', x: 760, y: 125, tilt: -2.2 },
+  { initials: 'AK', name: 'Aisha Karim', role: 'CHRO, Meridian Health Partners', quote: 'They spent the first two weeks with our recruiters, not our data. That is why adoption stuck.', tone: 'cloud', x: 1080, y: 160, tilt: 3.4 },
+  { initials: 'MF', name: 'Marcus Feld', role: 'CFO, Norland Foods Group', quote: 'Month-end close went from eleven days to six. The agents do the matching. My team does the judgement.', tone: 'blazeFade', x: 265, y: 500, tilt: 2.6 },
+  { initials: 'DO', name: 'Daniel Osei', role: 'MD Commercial Banking, Brightwater Bank', quote: 'One workflow, live in nine weeks, measured in hours saved. Then we funded the next three.', tone: 'sheen', x: 595, y: 530, tilt: -2.4 },
+  { initials: 'EV', name: 'Elena Varga', role: 'Head of Professional Services, Kestrel Advisory', quote: 'Proposal turnaround dropped from five days to two. Our partners noticed before the numbers did.', tone: 'cloudGlow', x: 925, y: 500, tilt: 2.1 },
 ]
 
 // Brand colours only: Sunset Blaze #EB5B27, Obsidian #242424, Cloud Dancer #F0EEE9.
@@ -28,10 +29,9 @@ const tones: Record<Tone, { card: string; text: string; role: string; mark: stri
   obsidianFade: { card: 'bg-[linear-gradient(180deg,#242424_0%,#242424_42%,#f0eee9_100%)]', text: 'text-[#f0eee9]', role: 'text-[#242424]/65', mark: 'bg-[#eb5b27] text-[#f0eee9]' },
   sheen: { card: 'bg-[linear-gradient(200deg,#f0eee92e,#f0eee900_45%),linear-gradient(#242424,#242424)]', text: 'text-[#f0eee9]', role: 'text-[#f0eee9]/70', mark: 'bg-[#f0eee9] text-[#242424]' },
   cloudGlow: { card: 'bg-[radial-gradient(110%_120%_at_100%_100%,#eb5b2773,#eb5b2726_40%,#f0eee9_75%),linear-gradient(#f0eee9,#f0eee9)]', text: 'text-[#242424]', role: 'text-[#242424]/65', mark: 'bg-[#242424] text-[#f0eee9]' },
-  plain: { card: 'border-t border-[#242424]/15 bg-[#f0eee9]', text: 'text-[#242424]', role: 'text-[#242424]/65', mark: 'bg-[#242424] text-[#f0eee9]' },
 }
 
-const cqw = (px: number) => `${(px / 14.4).toFixed(3)}cqw`
+const u = (px: number) => `calc(var(--u) * ${px})`
 
 function useInView<T extends Element>(threshold = .2) {
   const ref = useRef<T>(null)
@@ -71,59 +71,57 @@ function Review({ review, index, placed }: { review: (typeof reviews)[number]; i
   const [ref, inView] = useInView<HTMLElement>(.15)
   const seen = placed || inView
   const tone = tones[review.tone]
-  const plain = review.tone === 'plain'
   const style: CSSProperties = placed
-    ? { left: cqw(review.x), top: cqw(review.y), width: cqw(review.w), minHeight: plain ? undefined : cqw(review.h), padding: plain ? `${cqw(33)} 0 0` : cqw(40), ['--tilt' as string]: `${review.tilt}deg`, zIndex: index + 1 }
+    ? { left: u(review.x), top: u(review.y), width: u(card.w), height: u(card.h), padding: u(28), ['--tilt' as string]: `${review.tilt}deg`, zIndex: index + 1 }
     : { ['--tilt' as string]: `${review.tilt * .4}deg` }
   return <figure ref={ref} data-review={placed ? index : undefined} style={{ ...style, transitionDelay: !placed && seen ? `${(index % 3) * 90}ms` : '0ms' }}
-    className={`flex flex-col ${placed ? '[transform:translate(var(--dx,0px),var(--dy,0px))_rotate(var(--dr,0deg))]' : ''} justify-between ${plain ? '' : 'rounded-3xl'} ${placed ? 'absolute' : 'relative p-7'} ${tone.card} ${tone.text} ${plain ? '' : 'shadow-[0_18px_40px_#24242426]'}
+    className={`flex flex-col ${placed ? '[transform:translate(var(--dx,0px),var(--dy,0px))_rotate(var(--dr,0deg))]' : ''} justify-between rounded-3xl ${placed ? 'absolute' : 'relative p-7'} ${tone.card} ${tone.text} shadow-[0_18px_40px_#24242426]
       [rotate:var(--r)] motion-safe:transition-[opacity,translate,rotate,scale,box-shadow] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]
       ${seen ? 'opacity-100 translate-y-0 [--r:var(--tilt)]' : 'opacity-0 motion-safe:translate-y-16 [--r:calc(var(--tilt)*2.2)] motion-reduce:[--r:var(--tilt)]'}`}>
-    <blockquote className="leading-[1.18] tracking-[-.02em]" style={{ fontSize: placed ? cqw(review.size) : undefined }}>
+    <blockquote className="leading-[1.18] tracking-[-.02em]" style={{ fontSize: placed ? u(21) : undefined }}>
       <span aria-hidden="true" className="text-[#eb5b27]">“</span>{review.quote}
     </blockquote>
-    <figcaption className="mt-8 flex items-center gap-3 leading-snug" style={{ fontSize: placed ? cqw(16) : undefined, gap: placed ? cqw(12) : undefined }}>
+    <figcaption className="mt-6 flex items-center gap-3 leading-snug" style={{ fontSize: placed ? u(15) : undefined, gap: placed ? u(12) : undefined }}>
       <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-lg font-medium ${tone.mark}`}
-        style={{ width: placed ? cqw(50) : 44, height: placed ? cqw(50) : 44 }}>{review.initials}</span>
-      <span><strong className="block font-medium">{review.name}</strong><span className={tone.role} style={{ fontSize: placed ? cqw(14) : undefined }}>{review.role}</span></span>
+        style={{ width: placed ? u(44) : 44, height: placed ? u(44) : 44 }}>{review.initials}</span>
+      <span><strong className="block font-medium">{review.name}</strong><span className={tone.role} style={{ fontSize: placed ? u(13) : undefined }}>{review.role}</span></span>
     </figcaption>
   </figure>
 }
 
-// Scroll-driven fan-out: 0 = all cards stacked at the middle of the screen, 1 = every card in its Figma spot.
+// Scroll-driven fan-out: 0 = all cards stacked in the middle of the board, 1 = every card in its spot.
 function useFanOut(field: RefObject<HTMLDivElement | null>, active: boolean) {
   useEffect(() => {
     const el = field.current
     if (!active || !el) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const cards = [...el.querySelectorAll<HTMLElement>('[data-review]')]
-    const n = cards.length
+    const figures = [...el.querySelectorAll<HTMLElement>('[data-review]')]
+    const n = figures.length
     let frame = 0
     const ease = (t: number) => 1 - Math.pow(1 - t, 3)
     const update = () => {
       frame = 0
       const box = el.getBoundingClientRect()
-      const wrap = (el.parentElement as HTMLElement).getBoundingClientRect()
+      const wrap = (el.parentElement!.parentElement as HTMLElement).getBoundingClientRect()
       const vh = window.innerHeight
       const unit = box.width / 1440
-      // The field pins with its middle at the middle of the screen; the cards fan out over that pinned stretch.
-      const pinAt = vh / 2 - box.height / 2
-      const travel = wrap.height - box.height
-      const raw = travel > 0 ? (pinAt - wrap.top) / travel : 1
+      // The board pins full screen; the cards fan out over that pinned stretch.
+      const travel = wrap.height - vh
+      const raw = travel > 0 ? -wrap.top / travel : 1
       const p = reduce.matches ? 1 : Math.min(1, Math.max(0, (raw - .08) / .84))
-      // The stack sits at the middle of the screen, kept inside the field.
-      const pileX = box.width / 2
-      const pileY = Math.min(box.height - 330 * unit, Math.max(330 * unit, vh / 2 - box.top))
-      cards.forEach((card) => {
-        const i = Number(card.dataset.review)
+      // The stack sits in the middle of the board.
+      const pileX = 720 * unit
+      const pileY = 470 * unit
+      figures.forEach((figure) => {
+        const i = Number(figure.dataset.review)
         const r = reviews[i]
         const order = n - 1 - i // the top card of the stack leaves first
         const t = ease(Math.min(1, Math.max(0, (p - order * .07) / (1 - (n - 1) * .07))))
-        const cx = (r.x + r.w / 2) * unit, cy = (r.y + r.h / 2) * unit
+        const cx = (r.x + card.w / 2) * unit, cy = (r.y + card.h / 2) * unit
         const ox = (i - (n - 1) / 2) * 7 * unit, oy = (i - (n - 1) / 2) * -6 * unit
-        card.style.setProperty('--dx', `${((pileX + ox - cx) * (1 - t)).toFixed(1)}px`)
-        card.style.setProperty('--dy', `${((pileY + oy - cy) * (1 - t)).toFixed(1)}px`)
-        card.style.setProperty('--dr', `${(((i % 2 ? 1 : -1) * (2 + i * .8) - r.tilt) * (1 - t)).toFixed(2)}deg`)
+        figure.style.setProperty('--dx', `${((pileX + ox - cx) * (1 - t)).toFixed(1)}px`)
+        figure.style.setProperty('--dy', `${((pileY + oy - cy) * (1 - t)).toFixed(1)}px`)
+        figure.style.setProperty('--dr', `${(((i % 2 ? 1 : -1) * (2 + i * .8) - r.tilt) * (1 - t)).toFixed(2)}deg`)
       })
     }
     const queue = () => { if (!frame) frame = requestAnimationFrame(update) }
@@ -167,9 +165,11 @@ export default function Testimonials() {
     </div>
     {wide
       ? <div className="relative mx-auto w-full max-w-[1440px] [container-type:inline-size]">
-        <div style={{ height: `calc(${cqw(1340)} + 90svh)` }} className="motion-reduce:h-auto!">
-        <div ref={field} className="sticky motion-reduce:static" style={{ height: cqw(1340), top: `calc(50svh - ${cqw(670)})` }}>
+        <div className="h-[190svh] motion-reduce:h-auto">
+        <div className="sticky top-0 flex h-svh items-center [--u:min(calc(100cqw/1440),calc(100svh/900))] motion-reduce:static">
+        <div ref={field} className="relative mx-auto" style={{ width: u(1440), height: u(900) }}>
           {reviews.map((review, i) => <Review key={review.name} review={review} index={i} placed />)}
+        </div>
         </div>
         </div>
       </div>
