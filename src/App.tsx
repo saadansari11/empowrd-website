@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
+import HumanByDesign from './HumanByDesign'
 import { BeliefMosaic, CaseStudies, ServiceDiagram, Testimonials, ToolStack } from './HomeSections'
 
 const asset = (name: string) => `/assets/${name}`
@@ -680,11 +681,7 @@ export default function App() {
         </div>
       </Section>
 
-      <Section n={7} className="min-h-[max(570px,71.8vw)] bg-[#f0eee9] [&>div]:static">
-        <div className="absolute inset-0 -z-10 bg-carbon"><Photo name="4c456a6477133f8d.png" alt="Two people looking up between canyon walls" /></div>
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-black/50 via-transparent to-transparent" />
-        <h2 data-reveal className="grid max-w-[633px] text-[#f0eee9]"><span className="text-[clamp(27px,2.72vw,39.168px)] leading-[1.1] tracking-[-.01em] uppercase">Technology should give people more room to be</span><span className={`${italic} text-[clamp(70px,9.26vw,133.376px)] leading-[.95] tracking-[-.03em]`}>human.</span></h2>
-      </Section>
+      <HumanByDesign />
 
       <Section n={8}>
         <CaseStudies onRead={show} />
