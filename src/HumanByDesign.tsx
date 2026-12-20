@@ -30,22 +30,25 @@ const obsidian = [36, 36, 36]
 const blaze = [235, 91, 39]
 
 // Key frames in pixels, from the four Figma frames (1440 x 1034) scaled to the viewport.
-function layout(W: number, H: number) {
+function layout(W: number, H: number, headingH: number) {
   const inner = Math.min(W, 1440)
   const pad = Math.min(80, Math.max(24, W * .0556))
   const left = (W - inner) / 2 + pad
   const width = inner - pad * 2
   const wide = W >= 1024
+  const top = wide ? Math.max(H * .112, 112) : Math.max(H * .11, 96)
+  const below = top + headingH + (wide ? 70 : 24) // 70px from the headline to what sits under it (24px on mobile)
+  const bottom = wide ? Math.max(H * .062, 40) : 24
   const dot = wide ? Math.min(185, H * .18) : Math.min(120, H * .15)
   const start: Box = { x: (W - dot) / 2, y: Math.max(H * (wide ? .066 : .05), wide ? 120 : 100), w: dot, h: dot, r: dot / 2 }
   const full: Box = { x: 0, y: 0, w: W, h: H, r: 0 }
-  const pillH = wide ? H * .5 : H * .3
-  const pill: Box = { x: left, y: H * (wide ? .38 : .36), w: width, h: pillH, r: pillH / 2 }
+  const pillH = Math.min(wide ? H * .5 : H * .3, H - below - bottom)
+  const pill: Box = { x: left, y: below, w: width, h: pillH, r: pillH / 2 }
   const cornerW = wide ? width * .412 : width
   const cornerH = wide ? H * .207 : H * .15
-  const corner: Box = { x: left + width - cornerW, y: Math.max(H * (wide ? .112 : .32), wide ? 112 : 0), w: cornerW, h: cornerH, r: cornerH / 2 }
-  const cards = { x: left, y: H * (wide ? .386 : .49), w: width, h: H * (wide ? .552 : .46) }
-  const top = wide ? Math.max(H * .112, 112) : Math.max(H * .11, 96)
+  const corner: Box = { x: left + width - cornerW, y: wide ? top : below, w: cornerW, h: cornerH, r: cornerH / 2 }
+  const cardsY = wide ? below : below + cornerH + 12
+  const cards = { x: left, y: cardsY, w: width, h: H - cardsY - bottom }
   return { start, full, pill, corner, cards, left, wide, top }
 }
 
@@ -78,7 +81,7 @@ export default function HumanByDesign() {
       if (!el) return
       const W = el.clientWidth
       const H = window.innerHeight
-      const L = layout(W, H)
+      const L = layout(W, H, heading.current?.offsetHeight ?? 0)
       setWide(L.wide)
       const scrollable = el.offsetHeight - H
       const p = reduced || scrollable <= 0 ? 1 : clamp(-el.getBoundingClientRect().top / scrollable)
