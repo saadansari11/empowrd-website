@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties, RefObject } from 'react'
+import type { CSSProperties, PointerEvent, RefObject } from 'react'
 
 // "In their words." testimonials, rebuilt from the Figma layer "testimonial" (1440 x 1840) on the Home page.
-// No hover effect on the cards (Saad, 2026-12-20). The 4.9 rolls in like an odometer. On desktop the cards start as one stack that rides in the middle of the
+// Hover: 3D tilt towards the pointer plus a brand glow. The 4.9 rolls in like an odometer. On desktop the cards start as one stack that rides in the middle of the
 // screen and fan out to their places as you scroll; on smaller screens each card rises in when it scrolls into view.
 // All names, companies and the rating are placeholders.
 
@@ -74,14 +74,31 @@ function Review({ review, index, placed }: { review: (typeof reviews)[number]; i
   const style: CSSProperties = placed
     ? { left: u(review.x), top: u(review.y), width: u(card.w), height: u(card.h), padding: u(28), ['--tilt' as string]: `${review.tilt}deg`, zIndex: index + 1 }
     : { ['--tilt' as string]: `${review.tilt * .4}deg` }
-  return <figure ref={ref} data-review={placed ? index : undefined} style={{ ...style, transitionDelay: !placed && seen ? `${(index % 3) * 90}ms` : '0ms' }}
-    className={`flex flex-col ${placed ? '[transform:translate(var(--dx,0px),var(--dy,0px))_rotate(var(--dr,0deg))]' : ''} justify-between rounded-3xl ${placed ? 'absolute' : 'relative p-7'} ${tone.card} ${tone.text} shadow-[0_18px_40px_#24242426]
-      [rotate:var(--r)] motion-safe:transition-[opacity,translate,rotate,scale,box-shadow] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]
-      ${seen ? 'opacity-100 translate-y-0 [--r:var(--tilt)]' : 'opacity-0 motion-safe:translate-y-16 [--r:calc(var(--tilt)*2.2)] motion-reduce:[--r:var(--tilt)]'}`}>
-    <blockquote className="leading-[1.18] tracking-[-.02em]" style={{ fontSize: placed ? u(21) : undefined }}>
+  // Hover: the card tilts in 3D towards the pointer and a brand glow follows it.
+  const onMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = event.currentTarget
+    const r = el.getBoundingClientRect()
+    const x = (event.clientX - r.left) / r.width, y = (event.clientY - r.top) / r.height
+    el.style.setProperty('--tx', `${((.5 - y) * 14).toFixed(2)}deg`)
+    el.style.setProperty('--ty', `${((x - .5) * 16).toFixed(2)}deg`)
+    el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`)
+    el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`)
+  }
+  const onLeave = (event: PointerEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty('--tx', '0deg')
+    event.currentTarget.style.setProperty('--ty', '0deg')
+  }
+  return <figure ref={ref} data-review={placed ? index : undefined} onPointerMove={onMove} onPointerLeave={onLeave} style={{ ...style, transitionDelay: !placed && seen ? `${(index % 3) * 90}ms` : '0ms' }}
+    className={`group/review flex flex-col [transform:perspective(900px)_translate(var(--dx,0px),var(--dy,0px))_rotate(var(--dr,0deg))_rotateX(var(--tx))_rotateY(var(--ty))] justify-between rounded-3xl ${placed ? 'absolute' : 'relative p-7'} ${tone.card} ${tone.text} shadow-[0_18px_40px_#24242426]
+      [rotate:var(--r)] motion-safe:transition-[opacity,translate,rotate,scale,box-shadow,--tx,--ty] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]
+      ${seen ? 'opacity-100 translate-y-0 [--r:var(--tilt)]' : 'opacity-0 motion-safe:translate-y-16 [--r:calc(var(--tilt)*2.2)] motion-reduce:[--r:var(--tilt)]'}
+      hover:z-50! hover:duration-300 hover:delay-0! hover:shadow-[0_0_0_1px_#eb5b2799,0_26px_70px_-14px_#eb5b27b3] motion-safe:hover:-translate-y-1.5`}>
+    <span aria-hidden="true" className={`pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 group-hover/review:opacity-100 ${review.tone === 'blazeFade' ? 'bg-[radial-gradient(circle_at_var(--gx,50%)_var(--gy,50%),#f0eee966,#f0eee900_55%)]' : 'bg-[radial-gradient(circle_at_var(--gx,50%)_var(--gy,50%),#eb5b2766,#eb5b2700_60%)]'}`} />
+    <blockquote className="relative leading-[1.18] tracking-[-.02em]" style={{ fontSize: placed ? u(21) : undefined }}>
       <span aria-hidden="true" className="text-[#eb5b27]">“</span>{review.quote}
     </blockquote>
-    <figcaption className="mt-6 flex items-center gap-3 leading-snug" style={{ fontSize: placed ? u(15) : undefined, gap: placed ? u(12) : undefined }}>
+    <figcaption className="relative mt-6 flex items-center gap-3 leading-snug" style={{ fontSize: placed ? u(15) : undefined, gap: placed ? u(12) : undefined }}>
       <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-lg font-medium ${tone.mark}`}
         style={{ width: placed ? u(44) : 44, height: placed ? u(44) : 44 }}>{review.initials}</span>
       <span><strong className="block font-medium">{review.name}</strong><span className={tone.role} style={{ fontSize: placed ? u(13) : undefined }}>{review.role}</span></span>

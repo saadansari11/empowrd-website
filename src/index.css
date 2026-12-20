@@ -253,3 +253,7 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
   }
 }
 
+
+/* Testimonial card hover tilt, registered so it eases in and out. */
+@property --tx { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --ty { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
