@@ -39,8 +39,10 @@ const mono = 'font-[family-name:var(--mono)] font-normal'
 const medium = 'font-[family-name:var(--medium)] font-medium'
 const grid = 'grid gap-6 md:grid-cols-3'
 const ctaBase = `group inline-flex min-h-11 items-center justify-center gap-3 rounded px-6 py-3.5 text-base text-white ${medium}`
-const cta = `${ctaBase} bg-[linear-gradient(153deg,#f7a47f_7%,#eb5b27_41%,#c53b00_82%)] shadow-[inset_0_1px_#ffffff59,0_8px_16px_#eb5b273d] transition-[filter,box-shadow] hover:brightness-110 hover:shadow-[inset_0_1px_#ffffff59,0_10px_22px_#eb5b2766]`
-const glowingCta = `${ctaBase} bg-[#a92c04] bg-[linear-gradient(115deg,#7d240b_0%,#a92c04_26%,#c24818_50%,#a92c04_74%,#7d240b_100%)] bg-[length:230%_100%] bg-center shadow-[inset_0_1px_0_#ffc5a77a,0_4px_18px_#eb5b2759] transition-[filter] hover:drop-shadow-[0_0_10px_#f17d4e80] focus-visible:drop-shadow-[0_0_10px_#f17d4e80] motion-safe:animate-[cta-glow_4s_ease-in-out_infinite_alternate] group-data-[background-paused=true]/site:[animation-play-state:paused]`
+const cta = `${ctaBase} bg-[#eb5b27] shadow-[inset_0_1px_#ffffff40,0_8px_16px_#eb5b273d] transition-[filter,box-shadow] hover:brightness-105 hover:shadow-[inset_0_1px_#ffffff40,0_10px_22px_#eb5b2766]`
+const glowingCta = `${ctaBase} bg-[#eb5b27] shadow-[inset_0_1px_0_#ffffff40,0_4px_18px_#eb5b2759] transition-[filter] hover:drop-shadow-[0_0_10px_#eb5b2780] focus-visible:drop-shadow-[0_0_10px_#eb5b2780] motion-safe:animate-[cta-glow_4s_ease-in-out_infinite_alternate] group-data-[background-paused=true]/site:[animation-play-state:paused]`
+// Primary and secondary (ghost) buttons: the arrow points up-right and turns to point right on hover or keyboard focus.
+const primaryArrow = 'inline-block motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[var(--ease-reveal)] group-hover:rotate-45 group-focus-visible:rotate-45'
 const arrow = 'inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1'
 const gradientDrift = 'motion-safe:animate-[gradient-drift_var(--drift-duration)_ease-in-out_var(--drift-delay,0s)_infinite_alternate] group-data-[background-paused=true]/site:[animation-play-state:paused]'
 const stopLoop = 'group-data-[background-paused=true]/site:animate-none'
@@ -182,11 +184,11 @@ function CaseCard({ item, i }: { item: (typeof cases)[number]; i: number }) {
 }
 
 function Eyebrow({ n, light = false }: { n: number; light?: boolean }) {
-  return <p className={`${mono} text-[13px] leading-[21px] tracking-[.04em] uppercase ${light ? 'text-[#c53b00]' : 'text-ember'}`}>{index(n)} / {sections[n - 1][1]}</p>
+  return <p className={`${mono} text-[13px] leading-[21px] tracking-[.04em] uppercase ${light ? 'text-[#eb5b27]' : 'text-ember'}`}>{index(n)} / {sections[n - 1][1]}</p>
 }
 
 function Link({ href, children, primary = false, accent = false }: { href: string; children: ReactNode; primary?: boolean; accent?: boolean }) {
-  return <a href={href} className={primary ? `${glowingCta} rounded-xl` : `${textLink} ${accent ? 'text-ember' : ''}`}>{children}{primary ? <Art name="309911382fa3807c.svg" className={`w-[18px] ${arrow}`} /> : <span aria-hidden="true" className={arrow}>→</span>}</a>
+  return <a href={href} className={primary ? `${glowingCta} rounded-xl` : `${textLink} tertiary-fill ${accent ? 'text-ember' : ''}`}>{primary ? children : <span data-cta-label>{children}</span>}{primary && <Art name="309911382fa3807c.svg" className={`w-[18px] ${primaryArrow}`} />}</a>
 }
 
 function ServiceCard({ service: [icon, title, description, diagram], i }: {
@@ -298,7 +300,7 @@ function VennDiagram() {
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {vennDiscs.map(({ left, top, title }, i) => <div key={title} data-reveal style={{ ...delay(i * 135), ...vennDiscPosition(left, top), '--venn-light': hovered === i ? `var(--venn-light-${i},50% 50%)` : '50% 50%' } as CSSProperties} className={`absolute aspect-square w-[53.7%] rounded-full bg-[#a68c78]/8 shadow-[inset_0_1px_12px_#fff2] motion-safe:transition-transform motion-safe:duration-300 ${active === i ? 'motion-safe:scale-110' : ''}`}>
-          <div className={`absolute inset-0 rounded-full bg-[radial-gradient(circle_at_var(--venn-light),#f7a47f40,#eb5b271a_36%,transparent_74%)] motion-safe:transition-opacity ${active === i ? 'opacity-100' : 'opacity-0'}`} />
+          <div className={`absolute inset-0 rounded-full bg-[radial-gradient(circle_at_var(--venn-light),#eb5b2740,#eb5b271a_36%,transparent_74%)] motion-safe:transition-opacity ${active === i ? 'opacity-100' : 'opacity-0'}`} />
         </div>)}
         {vennDiscs.map(({ left, top, title }, i) => <div key={title} data-reveal style={{ ...delay(i * 135), ...vennDiscPosition(left, top) }} className={`absolute aspect-square w-[53.7%] rounded-full border motion-safe:transition-[color,transform] motion-safe:duration-300 ${active === i ? 'border-[#ffc2a7] motion-safe:scale-110' : 'border-[#d6c6ba]/75'}`} />)}
       </div>
@@ -424,7 +426,7 @@ function CodeCard({ enable = false }: { enable?: boolean }) {
     : 'bottom-[2%] left-0 w-[min(340px,100%)] motion-safe:animate-[rise_900ms_var(--ease-reveal)_350ms_both,code-float_5s_ease-in-out_calc(var(--delay)+1s)_infinite_alternate] sm:bottom-[10%] lg:bottom-auto lg:top-[67.8%] lg:left-[47.15%]'}`}>
     <p style={{ '--chars': command.length + call.length } as CSSProperties} className={`w-fit ${lineMotion[0]} ${stopLoop}`}>{enable ? command : <span className="text-ember">{command}</span>}{call}</p>
     {lines.map((line, i) => <p key={line} style={{ '--chars': [...line].length } as CSSProperties} className={`w-fit whitespace-pre-wrap font-[family-name:var(--mono-light)] font-light ${lineMotion[i + 1]} ${stopLoop}`}>{line}</p>)}
-    {!enable && <div aria-hidden="true" className="h-[3px] overflow-hidden rounded bg-white/10"><div className={`h-full w-[72%] rounded bg-linear-to-r from-[#f7a47f] to-[#c53b00] [--chars:30] ${lineMotion[3]} ${stopLoop}`} /></div>}
+    {!enable && <div aria-hidden="true" className="h-[3px] overflow-hidden rounded bg-white/10"><div className={`h-full w-[72%] rounded bg-linear-to-r from-[#eb5b27] to-[#eb5b27] [--chars:30] ${lineMotion[3]} ${stopLoop}`} /></div>}
   </div>
 }
 
@@ -440,7 +442,7 @@ function SiteHeader({ onCareers }: { onCareers: () => void }) {
           {nav.map(([label, href]) => href
             ? <a key={label} href={href} onClick={() => setMenu(false)} className="flex min-h-11 items-center rounded-xl px-4 transition-colors hover:bg-white/10">{label}</a>
             : <button key={label} type="button" onClick={() => { if (menu) menuToggle.current?.focus(); setMenu(false); onCareers() }} className="flex min-h-11 items-center rounded-xl px-4 transition-colors hover:bg-white/10">{label}</button>)}
-          <a href="#contact" onClick={() => setMenu(false)} className="group flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 transition-colors hover:bg-white/16 lg:ml-5 lg:whitespace-nowrap">Start a conversation <span aria-hidden="true" className={`text-ember ${arrow}`}>↗</span></a>
+          <a href="#contact" onClick={() => setMenu(false)} className="group flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 transition-colors hover:bg-white/16 lg:ml-5 lg:whitespace-nowrap">Start a conversation <span aria-hidden="true" className={`text-ember ${primaryArrow}`}>↗</span></a>
         </div>
       </nav>
   </header>
@@ -480,7 +482,7 @@ function Section({ n, children, className = '' }: { n: number; children: ReactNo
 function SectionHeading({ title, href, label, approach = false }: { title: string; href: string; label: string; approach?: boolean }) {
   return <header data-reveal className="relative mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:mb-16">
     <h2 className={`font-[family-name:'Geist:Light'] font-light leading-[1.08] tracking-[-.02em] ${approach ? 'max-w-[595px] text-[clamp(36px,3.89vw,56px)] text-[#f0eee9]' : 'max-w-[760px] text-[clamp(36px,3.47vw,49.92px)] text-chalk'}`}>{title}</h2>
-    <a href={href} className={`${medium} group inline-flex min-h-11 items-center gap-3 rounded-xl border-[1.5px] border-[#f7a47f] bg-white/8 px-[18px] py-[11px] text-sm leading-[18px] text-white backdrop-blur-[8px] hover:bg-white/16`}>{label} <Art name="a5ee6cc14e604adc.svg" className={arrow} /></a>
+    <a href={href} className={`${medium} group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-[18px] py-[11px] text-sm leading-[18px] text-white backdrop-blur-[8px] hover:bg-white/16`}>{label} <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
   </header>
 }
 
@@ -698,7 +700,7 @@ export default function App() {
           <h2 data-reveal className="grid text-white"><span className="text-[clamp(26px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase">What could your business do with</span><span className={`${italic} text-[clamp(59px,10.42vw,150px)] leading-[.95] tracking-[-.03em]`}>more capacity?</span></h2>
           <p data-reveal className="max-w-[620px] text-xl leading-normal text-sand">Let's understand what's holding you back and explore what could change.</p>
           <div data-reveal className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
-            <button type="button" className={`${glowingCta} rounded-xl`} onClick={() => show('Start a conversation', 'Use this space to draft what you’d like to discuss. Nothing is sent from this preview.', true)}>Start a conversation <Art name="309911382fa3807c.svg" className={`w-[18px] ${arrow}`} /></button>
+            <button type="button" className={`${glowingCta} rounded-xl`} onClick={() => show('Start a conversation', 'Use this space to draft what you’d like to discuss. Nothing is sent from this preview.', true)}>Start a conversation <Art name="309911382fa3807c.svg" className={`w-[18px] ${primaryArrow}`} /></button>
             <Link href="#services">Explore what we do</Link>
           </div>
           <Selection drag className="absolute top-[12%] left-[9%] hidden lg:block" stagger={190}>Capacity</Selection>
@@ -719,7 +721,7 @@ export default function App() {
             try { await navigator.clipboard.writeText(value); setCopyStatus('Draft copied.') }
             catch { draft.current?.select(); setCopyStatus('Copy unavailable. Your draft is selected so you can copy it manually.') }
           }}>Copy draft</button><p role="status" className="text-sm text-sand">{copyStatus}</p></div>
-        </> : services.some(([, title]) => title === detail.title) && <a className={`${textLink} text-ember`} href="#contact" onClick={() => dialog.current?.close()}>Discuss your priority workflow <span className={arrow} aria-hidden="true">→</span></a>}
+        </> : services.some(([, title]) => title === detail.title) && <a className={`${textLink} tertiary-fill text-ember`} href="#contact" onClick={() => dialog.current?.close()}><span data-cta-label>Discuss your priority workflow</span></a>}
       </div>
     </dialog>
   </div>
