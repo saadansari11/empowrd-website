@@ -9,7 +9,10 @@ type Menu = { big: { label: string; links: Link[] }; small: { label: string; lin
 type Item = { label: string; href?: string; menu?: Menu; tag?: string; current?: boolean }
 
 const items: Item[] = [
-  { label: 'Home', href: '#home', current: true },
+  { label: 'About', menu: {
+    big: { label: 'About Empowrd', links: [['Our Story & Philosophy', '#about'], ['Founders & Leadership', ''], ['Our Team', ''], ['Careers', '']] },
+    small: [{ label: 'Work with us', links: [['Start a conversation', '#contact'], ['Read the case studies', '#work']] }],
+  } },
   { label: 'Solutions', menu: {
     big: { label: 'Explore solutions', links: [['Enterprise AI Transformation', '#services'], ['Workflow & Operational Transformation', '#services'], ['Professional Services Growth', '#services']] },
     small: [{ label: 'Get started', links: [['Discuss your priority workflow', '#contact'], ['See how we work', '#approach'], ['Read the case studies', '#work']] }],
@@ -24,11 +27,6 @@ const items: Item[] = [
     big: { label: 'Explore resources', links: [['Articles & Perspectives', ''], ['Research & Reports', ''], ['Guides & Masterclasses', '']] },
     small: [{ label: 'More from Empowrd', links: [['Case studies', '#work'], ['Our process', '#approach']] }],
   } },
-  { label: 'About', menu: {
-    big: { label: 'About Empowrd', links: [['Our Story & Philosophy', '#about'], ['Founders & Leadership', ''], ['Our Team', '']] },
-    small: [{ label: 'Work with us', links: [['Careers', ''], ['Start a conversation', '#contact']] }],
-  } },
-  { label: 'Careers', href: '' },
 ]
 
 const chevron = <svg aria-hidden="true" viewBox="0 0 10 6" className="h-1.5 w-2.5 shrink-0 opacity-60 transition-transform duration-300 group-aria-expanded:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
