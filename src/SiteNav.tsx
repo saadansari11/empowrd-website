@@ -10,7 +10,7 @@ type Item = { label: string; href?: string; menu?: Menu; tag?: string; current?:
 
 const items: Item[] = [
   { label: 'About', menu: {
-    big: { label: 'About Empowrd', links: [['Our Story & Philosophy', '#about'], ['Founders & Leadership', ''], ['Our Team', ''], ['Careers', '']] },
+    big: { label: 'About Empowrd', links: [['Our Story & Philosophy', '#/about/story'], ['Founders & Leadership', '#/about/founders'], ['Our Team', '#/about/team'], ['Careers', '#/about/careers']] },
     small: [{ label: 'Work with us', links: [['Start a conversation', '#contact'], ['Read the case studies', '#work']] }],
   } },
   { label: 'Solutions', menu: {

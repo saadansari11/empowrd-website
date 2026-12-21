@@ -6,10 +6,11 @@ import Approach from './Approach'
 import SiteNav from './SiteNav'
 import SharedBelief from './SharedBelief'
 import Testimonials from './Testimonials'
+import AboutPage from './About'
+import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, primaryArrow, arrow, gradientDrift, stopLoop, textLink, index, delay, Art, Link, SectionHeading } from './ui'
 
 const HeroObject = lazy(() => import('./HeroObject'))
 
-const asset = (name: string) => `/assets/${name}`
 const sections = [
   ['home', 'Home'], ['challenge', 'The business challenge'], ['about', 'About Empowrd'],
   ['belief', 'Our belief'], ['services', 'What we do'], ['approach', 'Our approach'],
@@ -32,24 +33,6 @@ const cases = [
   { image: '6feb840a3ee506bc.png', alt: 'Colleagues working on laptops at a shared table', title: 'A simpler start for new hires', tag: 'People & HR', extras: ['Onboarding', 'Workflow design'] },
   { image: 'ad3e63807af0af49.png', backdrop: '278472049914e7a6.png', alt: 'A person in headphones working on a laptop at an outdoor café', title: 'More time for client work', tag: 'Professional services', extras: ['Service delivery', 'Automation'], mark: 'ea0b2a3c0fa9b63d.svg', markClass: 'top-[2.95%] left-[3.36%] w-[115.39%]' },
 ] as const
-const container = 'relative mx-auto w-full max-w-[1440px] px-[clamp(24px,5.56vw,80px)]'
-const padding = 'py-[clamp(76px,8.9vw,128px)]'
-const display = 'text-[clamp(36px,3.9vw,56px)] leading-[1.08] tracking-[-.02em]'
-const italic = 'font-[family-name:var(--serif)] font-normal italic'
-const mono = 'font-[family-name:var(--mono)] font-normal'
-const medium = 'font-[family-name:var(--medium)] font-medium'
-const grid = 'grid gap-6 md:grid-cols-3'
-const ctaBase = `group inline-flex min-h-11 items-center justify-center gap-3 rounded px-6 py-3.5 text-base text-white ${medium}`
-const cta = `${ctaBase} cta-flow bg-[#eb5b27] shadow-[inset_0_1px_#ffffff40,0_8px_16px_#eb5b273d] transition-[filter,box-shadow] hover:brightness-105 hover:shadow-[inset_0_1px_#ffffff40,0_10px_22px_#eb5b2766]`
-const glowingCta = `${ctaBase} cta-flow bg-[#eb5b27] shadow-[inset_0_1px_0_#ffffff40,0_4px_18px_#eb5b2759] transition-[filter] hover:drop-shadow-[0_0_10px_#eb5b2780] focus-visible:drop-shadow-[0_0_10px_#eb5b2780] group-data-[background-paused=true]/site:[animation-play-state:paused]`
-// Primary and secondary (ghost) buttons: the arrow points up-right and turns to point right on hover or keyboard focus.
-const primaryArrow = 'inline-block motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[var(--ease-reveal)] group-hover:rotate-45 group-focus-visible:rotate-45'
-const arrow = 'inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1'
-const gradientDrift = 'motion-safe:animate-[gradient-drift_var(--drift-duration)_ease-in-out_var(--drift-delay,0s)_infinite_alternate] group-data-[background-paused=true]/site:[animation-play-state:paused]'
-const stopLoop = 'group-data-[background-paused=true]/site:animate-none'
-const textLink = `group inline-flex min-h-11 items-center gap-2 text-base ${medium}`
-const index = (n: number) => String(n).padStart(2, '0')
-const delay = (ms: number) => ({ '--delay': `${ms}ms` }) as CSSProperties
 
 function PointerAndScroll() {
   const cursor = useRef<HTMLSpanElement>(null)
@@ -134,9 +117,6 @@ function PointerAndScroll() {
   </span>
 }
 
-function Art({ name, className = '', style }: { name: string; className?: string; style?: CSSProperties }) {
-  return <img src={asset(name)} alt="" draggable={false} className={`pointer-events-none max-w-none select-none ${className}`} style={style} onError={(e) => { e.currentTarget.hidden = true }} />
-}
 
 function Photo({ name, alt, objectPosition }: { name: string; alt: string; objectPosition?: string }) {
   const [failed, setFailed] = useState(false)
@@ -188,9 +168,6 @@ function Eyebrow({ n, light = false }: { n: number; light?: boolean }) {
   return <p className={`${mono} text-[13px] leading-[21px] tracking-[.04em] uppercase ${light ? 'text-[#eb5b27]' : 'text-ember'}`}>{index(n)} / {sections[n - 1][1]}</p>
 }
 
-function Link({ href, children, primary = false, accent = false }: { href: string; children: ReactNode; primary?: boolean; accent?: boolean }) {
-  return <a href={href} className={primary ? `${glowingCta} rounded-xl` : `${textLink} tertiary-fill ${accent ? 'text-ember' : ''}`}>{primary ? children : <span data-cta-label>{children}</span>}{primary && <Art name="309911382fa3807c.svg" className={`w-[18px] ${primaryArrow}`} />}</a>
-}
 
 function ServiceCard({ service: [icon, title, description, diagram], i }: {
   service: (typeof services)[number]
@@ -395,12 +372,6 @@ function Section({ n, children, className = '' }: { n: number; children: ReactNo
   return <section id={sections[n - 1][0]} className={`relative isolate overflow-clip ${className}`}><div className={`${container} ${padding}`}>{children}</div></section>
 }
 
-function SectionHeading({ title, href, label, approach = false }: { title: string; href: string; label: string; approach?: boolean }) {
-  return <header data-reveal className="relative mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:mb-16">
-    <h2 className={`font-[family-name:'Geist:Light'] font-light leading-[1.08] tracking-[-.02em] ${approach ? 'max-w-[595px] text-[clamp(36px,3.89vw,56px)] text-[#f0eee9]' : 'max-w-[760px] text-[clamp(36px,3.47vw,49.92px)] text-chalk'}`}>{title}</h2>
-    <a href={href} className={`${medium} group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-[18px] py-[11px] text-sm leading-[18px] text-white backdrop-blur-[8px] hover:bg-white/16`}>{label} <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
-  </header>
-}
 
 function Rail({ active }: { active: number }) {
   return <nav aria-label="Page sections" className="fixed top-1/2 right-1 z-30 hidden h-[clamp(396px,58vh,520px)] w-11 -translate-y-1/2 text-white mix-blend-difference [@media(min-width:1100px)_and_(min-height:480px)]:block">
@@ -414,7 +385,7 @@ function Rail({ active }: { active: number }) {
 }
 
 const footerLinks = [
-  ['About', '#about'],
+  ['About', '#/about'],
   ['Contact', '#contact'],
   ['LinkedIn', 'https://www.linkedin.com/company/empowrd/'],
 ] as const
@@ -436,6 +407,8 @@ function Footer({ show, backgroundPaused, onBackgroundToggle }: { show: (title: 
   </footer>
 }
 
+const routeOf = (hash: string) => hash.startsWith('#/about') ? 'about' : 'home'
+
 export default function App() {
   const [active, setActive] = useState(0)
   const [backgroundPaused, setBackgroundPaused] = useState(false)
@@ -446,12 +419,50 @@ export default function App() {
   const opener = useRef<HTMLElement | null>(null)
   const beliefPortrait = useRef<HTMLDivElement>(null)
 
+  const [hash, setHash] = useState(window.location.hash)
+  const [page, setPage] = useState(routeOf(window.location.hash))
   const show = (title: string, copy: string, contact = false) => {
     opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     setCopyStatus('')
     setDetail({ title, copy, contact })
     dialog.current?.showModal()
   }
+  const soon = (label: string) => label === 'Careers' ? show('Careers', 'Current openings are not listed in this preview.') : show(label, 'This page is coming next. It is not part of this preview yet.')
+  const closing = <>
+    <Section n={9} className="bg-carbon shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] [&>div]:static">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <Art name="0d243d42451fbd52.svg" className={`absolute top-1/2 left-1/2 w-[max(158.6%,1650px)] -translate-x-[31.5%] -translate-y-[45%] [--drift-duration:24s] [--drift-x:-28px] [--drift-y:-22px] ${gradientDrift}`} />
+      </div>
+      <div className="relative grid justify-items-center gap-10 text-center lg:py-12">
+        <h2 data-reveal className="grid text-white"><span className="text-[clamp(26px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase">What could your business do with</span><span className={`${italic} text-[clamp(59px,10.42vw,150px)] leading-[.95] tracking-[-.03em]`}>more capacity?</span></h2>
+        <p data-reveal className="max-w-[620px] text-xl leading-normal text-balance text-sand">Let's understand what's holding you back and explore what could change.</p>
+        <div data-reveal className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
+          <button type="button" className={`${glowingCta} rounded-xl`} onClick={() => show('Start a conversation', 'Use this space to draft what you’d like to discuss. Nothing is sent from this preview.', true)}>Start a conversation <Art name="309911382fa3807c.svg" className={`w-[18px] ${primaryArrow}`} /></button>
+          <Link href="#services">Explore what we do</Link>
+        </div>
+        <Selection drag className="absolute -top-8 left-[9%] hidden lg:block" stagger={190}>Capacity</Selection>
+        <Selection drag className="absolute top-[63%] right-[8%] hidden lg:block" stagger={270}>Practical progress</Selection>
+      </div>
+    </Section>
+  </>
+
+  // Simple hash routes: #/about (optionally #/about/<part>) is the About page; any other hash is a Home section.
+  useEffect(() => {
+    const onHash = () => {
+      const next = window.location.hash
+      setHash(next)
+      // A plain section link stays on the current page when that page has the section (the closing #contact is on both).
+      if (next.startsWith('#/') || !next || !document.getElementById(next.slice(1))) setPage(routeOf(next))
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  useEffect(() => {
+    const part = hash.match(/^#\/about\/(\w+)/)?.[1]
+    const target = part ? document.getElementById(`about-${part}`) : hash && !hash.startsWith('#/') ? document.getElementById(hash.slice(1)) : null
+    if (target) requestAnimationFrame(() => target.scrollIntoView())
+    else if (hash.startsWith('#/')) window.scrollTo(0, 0)
+  }, [hash, page])
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -504,14 +515,14 @@ export default function App() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [])
+  }, [page])
 
   return <div className="group/site bg-carbon text-chalk" data-background-paused={backgroundPaused}>
     <PointerAndScroll />
     <a href="#challenge" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
-    <SiteNav logo={asset('1f25ea150df77674.svg')} ctaArrow={primaryArrow} onSoon={(label) => label === 'Careers' ? show('Careers', 'Current openings are not listed in this preview.') : show(label, 'This page is coming next. It is not part of this Home preview yet.')} />
-    <Rail active={active} />
-    <main>
+    <SiteNav logo={asset('1f25ea150df77674.svg')} ctaArrow={primaryArrow} onSoon={soon} />
+    {page === 'home' && <Rail active={active} />}
+    {page === 'about' ? <AboutPage closing={closing} onSoon={soon} /> : <main>
       <Hero />
 
       <section id="challenge" className="relative isolate overflow-clip">
@@ -583,22 +594,8 @@ export default function App() {
 
       <Testimonials />
 
-      <Section n={9} className="bg-carbon shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] [&>div]:static">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <Art name="0d243d42451fbd52.svg" className={`absolute top-1/2 left-1/2 w-[max(158.6%,1650px)] -translate-x-[31.5%] -translate-y-[45%] [--drift-duration:24s] [--drift-x:-28px] [--drift-y:-22px] ${gradientDrift}`} />
-        </div>
-        <div className="relative grid justify-items-center gap-10 text-center lg:py-12">
-          <h2 data-reveal className="grid text-white"><span className="text-[clamp(26px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase">What could your business do with</span><span className={`${italic} text-[clamp(59px,10.42vw,150px)] leading-[.95] tracking-[-.03em]`}>more capacity?</span></h2>
-          <p data-reveal className="max-w-[620px] text-xl leading-normal text-balance text-sand">Let's understand what's holding you back and explore what could change.</p>
-          <div data-reveal className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
-            <button type="button" className={`${glowingCta} rounded-xl`} onClick={() => show('Start a conversation', 'Use this space to draft what you’d like to discuss. Nothing is sent from this preview.', true)}>Start a conversation <Art name="309911382fa3807c.svg" className={`w-[18px] ${primaryArrow}`} /></button>
-            <Link href="#services">Explore what we do</Link>
-          </div>
-          <Selection drag className="absolute -top-8 left-[9%] hidden lg:block" stagger={190}>Capacity</Selection>
-          <Selection drag className="absolute top-[63%] right-[8%] hidden lg:block" stagger={270}>Practical progress</Selection>
-        </div>
-      </Section>
-    </main>
+      {closing}
+    </main>}
     <Footer show={show} backgroundPaused={backgroundPaused} onBackgroundToggle={() => setBackgroundPaused((paused) => !paused)} />
     <dialog ref={dialog} aria-labelledby="dialog-title" onClose={() => opener.current?.focus()} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close() }} className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(540px,calc(100%-2rem))] overflow-y-auto rounded-2xl border border-white/16 bg-carbon p-0 text-chalk backdrop:bg-black/75 open:motion-safe:animate-[rise_260ms_var(--ease-reveal)_both]">
       <div className="grid gap-5 p-6 sm:p-8">
