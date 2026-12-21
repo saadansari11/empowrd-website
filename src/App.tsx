@@ -589,6 +589,9 @@ export default function App() {
 
       <Section n={6} className="bg-carbon">
         <Approach />
+        <div data-reveal className="mt-[clamp(40px,4.4vw,64px)] flex justify-center">
+          <a href="#work" className={`${medium} group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-[18px] py-[11px] text-sm leading-[18px] text-white backdrop-blur-[8px] hover:bg-white/16`}>Discover our approach <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
+        </div>
       </Section>
 
       <HumanByDesign />
