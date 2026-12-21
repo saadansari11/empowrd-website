@@ -53,15 +53,15 @@ function Hero() {
 }
 
 function Story() {
+  // Layout after Saad's reference: headline top left, a short line top right, a wide photo of happy people under it.
   return <section id="about-story" className="relative isolate overflow-clip bg-[#f0eee9] text-[#242424]">
-    <div className={`${container} ${padding} grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-20`}>
-      <h2 data-reveal className="grid gap-2">
-        <span className={`${light} text-[clamp(25px,3.889vw,56px)] leading-[1.05] tracking-[-.01em] uppercase`}>More capable,</span>
-        <span className={`${italic} text-[clamp(44px,6.4vw,92px)] leading-[.95] tracking-[-.03em] text-[#eb5b27]`}>not just busier.</span>
-      </h2>
-      <div data-reveal style={delay(120)} className={`${light} grid max-w-[520px] gap-5 text-xl leading-[1.5] text-[#242424b8]`}>
-        <p>Too many businesses add technology without becoming more capable. The tools arrive, and the work stays just as hard.</p>
-        <p>Empowrd joins people and organisational expertise with operations and AI systems, so progress shows up in the work itself.</p>
+    <div className={`${container} ${padding} grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-x-[8%]`}>
+      <h2 data-reveal className={`${light} text-[clamp(40px,4.45vw,64px)] leading-[1.08] tracking-[-.025em] text-[#eb5b27]`}>More capable,<br />not just busier.</h2>
+      <div className="grid gap-10 lg:gap-[clamp(96px,11vw,160px)]">
+        <p data-reveal style={delay(100)} className={`${light} max-w-[480px] text-xl leading-[1.5] text-[#242424]/80`}>Too many businesses add technology without becoming more capable. We bring people, operations and AI together so progress shows up in the work.</p>
+        <div data-reveal style={delay(180)} className="aspect-[734/450] overflow-hidden rounded-xl">
+          <img src={asset('our-work-team.png')} alt="Empowrd colleagues laughing and talking around an outdoor table" loading="lazy" className="size-full object-cover object-[38%_center]" />
+        </div>
       </div>
     </div>
   </section>
