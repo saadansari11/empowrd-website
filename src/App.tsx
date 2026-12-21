@@ -461,7 +461,7 @@ export default function App() {
     const part = hash.match(/^#\/about\/(\w+)/)?.[1]
     const target = part ? document.getElementById(`about-${part}`) : hash && !hash.startsWith('#/') ? document.getElementById(hash.slice(1)) : null
     if (target) requestAnimationFrame(() => target.scrollIntoView())
-    else if (hash.startsWith('#/')) window.scrollTo(0, 0)
+    else if (hash.startsWith('#/')) window.scrollTo({ top: 0, behavior: 'instant' })
   }, [hash, page])
 
   useEffect(() => {

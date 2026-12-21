@@ -9,7 +9,7 @@ type Menu = { big: { label: string; links: Link[] }; small: { label: string; lin
 type Item = { label: string; href?: string; menu?: Menu; tag?: string; current?: boolean }
 
 const items: Item[] = [
-  { label: 'About', menu: {
+  { label: 'About', href: '#/about', menu: {
     big: { label: 'About Empowrd', links: [['Our Story & Philosophy', '#/about/story'], ['Founders & Leadership', '#/about/founders'], ['Our Team', '#/about/team'], ['Careers', '#/about/careers']] },
     small: [{ label: 'Work with us', links: [['Start a conversation', '#contact'], ['Read the case studies', '#work']] }],
   } },
@@ -44,6 +44,8 @@ export default function SiteNav({ onSoon, ctaArrow, logo }: { onSoon: (label: st
   const enter = (label: string | null) => { window.clearTimeout(timer.current); setOpen(label) }
   const leave = () => { window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setOpen(null), 160) }
   const close = () => { setOpen(null); setSheet(false); setGroup(null) }
+  // Going to a page lands at its hero, even when that page is already open.
+  const toTop = (href: string) => () => { close(); if (window.location.hash === href) window.scrollTo({ top: 0 }) }
   const go = (label: string, href: string) => (e: React.MouseEvent) => { if (!href) { e.preventDefault(); onSoon(label) } close() }
 
   // Measure the open menu so the bar can grow to exactly its height.
@@ -77,7 +79,13 @@ export default function SiteNav({ onSoon, ctaArrow, logo }: { onSoon: (label: st
           <ul className="hidden items-center text-[15px] xl:flex">
             {items.map((item) => <li key={item.label} onMouseEnter={() => enter(item.menu ? item.label : null)}>
               {item.menu
-                ? <button type="button" aria-expanded={open === item.label} aria-controls="mega-panel" onClick={() => setOpen(open === item.label ? null : item.label)} className={`group gap-2 ${linkBase} ${open === item.label ? 'bg-white/10' : ''}`}>{item.label}{chevron}</button>
+                ? item.href
+                  // A menu with its own page: the label goes to the page (top of the hero), the chevron opens the menu for keyboard users.
+                  ? <div className={`flex items-center rounded-xl transition-colors ${open === item.label ? 'bg-white/10' : 'hover:bg-white/10'}`}>
+                    <a href={item.href} onClick={toTop(item.href)} className="flex min-h-11 items-center pl-3 2xl:pl-3.5">{item.label}</a>
+                    <button type="button" aria-label={`${item.label} menu`} aria-expanded={open === item.label} aria-controls="mega-panel" onClick={() => setOpen(open === item.label ? null : item.label)} className="group grid min-h-11 place-items-center pr-3 pl-2 2xl:pr-3.5">{chevron}</button>
+                  </div>
+                  : <button type="button" aria-expanded={open === item.label} aria-controls="mega-panel" onClick={() => setOpen(open === item.label ? null : item.label)} className={`group gap-2 ${linkBase} ${open === item.label ? 'bg-white/10' : ''}`}>{item.label}{chevron}</button>
                 : <a href={item.href || '#'} aria-current={item.current ? 'page' : undefined} onClick={go(item.label, item.href ?? '')} className={`${linkBase} relative`}>
                   {item.label}{item.tag && <span className={tagClass}>{item.tag}<span className="sr-only"> case studies</span></span>}
                   {item.current && <span aria-hidden="true" className="absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-[#eb5b27]" />}
@@ -119,6 +127,7 @@ export default function SiteNav({ onSoon, ctaArrow, logo }: { onSoon: (label: st
             ? <div key={item.label}>
               <button type="button" aria-expanded={group === item.label} onClick={() => setGroup(group === item.label ? null : item.label)} className={`group w-full justify-between ${linkBase}`}>{item.label}{chevron}</button>
               {group === item.label && <ul className="grid gap-1 pt-1 pb-3 pl-4">
+                {item.href && <li><a href={item.href} onClick={toTop(item.href)} className="flex min-h-10 items-center rounded-lg px-3 text-[15px] text-[#f0eee9] hover:bg-white/10">{item.label} overview</a></li>}
                 {[...item.menu.big.links, ...item.menu.small.flatMap((c) => c.links)].map(([label, href]) => <li key={label}>
                   <a href={href || '#'} onClick={go(label, href)} className="flex min-h-10 items-center rounded-lg px-3 text-[15px] text-[#f0eee9]/80 hover:bg-white/10">{label}</a>
                 </li>)}
