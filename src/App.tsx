@@ -600,10 +600,7 @@ export default function App() {
         <div id="stages" className={`${grid} relative gap-y-10 text-white md:gap-x-0`}>
           {stages.map(([title, description, command, rest, icon], i) => <article data-reveal style={delay(i * 115)} className="grid min-w-0 content-start justify-items-start gap-6 md:pr-[clamp(24px,3.33vw,48px)]" key={title}>
             <div aria-hidden="true" className="relative flex h-3 w-full items-center"><Art name="24a21eebe52bec7b.svg" className="absolute -left-3" /><span className="ml-3 h-px flex-1 bg-white/16" /></div>
-            <div className="flex w-full items-start justify-between gap-4">
-              <span className="font-[family-name:var(--mono-light)] text-[clamp(50px,5vw,72px)] leading-none font-light">{index(i + 1)}</span>
-              <Art name={icon} className="mt-[11px] mr-[3px] shrink-0" />
-            </div>
+            <Art name={icon} className="h-auto w-[clamp(52px,4.7vw,68px)] [image-rendering:pixelated]" />
             <h3 className="font-[family-name:'Geist:Light'] text-[34px] leading-[38px] font-light tracking-[-.01em]">{title}</h3><p className="font-[family-name:'Geist:Light'] text-[17px] leading-normal font-light">{description}</p>
             <code className={`${mono} max-w-full rounded-md border border-white/8 bg-white/8 px-3 py-2 text-[13px] leading-[21px] [overflow-wrap:anywhere]`}>
               <span className="text-[#eb5b27]">{command}</span>{rest}
