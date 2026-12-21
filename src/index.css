@@ -280,3 +280,9 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
   .approach .radar-blip { opacity: 1 }
   .approach .radar-ping { opacity: 0 }
 }
+
+/* Mega menu links settle in one after another when a menu opens (src/SiteNav.tsx). */
+@keyframes mega-in { from { opacity: 0; transform: translateY(-6px) } }
+@media (prefers-reduced-motion: no-preference) {
+  .mega-in { animation: mega-in 420ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 35ms + 60ms) }
+}

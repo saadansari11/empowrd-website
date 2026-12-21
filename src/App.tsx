@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import HumanByDesign from './HumanByDesign'
 import { BeliefMosaic, CaseStudies, ServiceDiagram, ToolStack } from './HomeSections'
 import Approach from './Approach'
+import SiteNav from './SiteNav'
 import SharedBelief from './SharedBelief'
 import Testimonials from './Testimonials'
 
@@ -98,7 +99,7 @@ function PointerAndScroll() {
     const wheel = (event: WheelEvent) => {
       const mode = event.deltaMode
       if (!desktop.matches || event.ctrlKey || event.shiftKey || event.defaultPrevented || !event.cancelable || event.deltaX !== 0 || !event.deltaY) return
-      if (document.querySelector('dialog[open]') || (event.target instanceof Element && event.target.closest('#main-menu, textarea, select, [contenteditable]'))) { stopScroll(); return }
+      if (document.querySelector('dialog[open]') || (event.target instanceof Element && event.target.closest('#mobile-menu, #mega-panel, textarea, select, [contenteditable]'))) { stopScroll(); return }
       // Keep fine-grained trackpad gestures native; ease larger mouse-wheel steps.
       if (!mode && (Math.abs(event.deltaY) < 60 || !Number.isInteger(event.deltaY))) { stopScroll(); return }
       const max = Math.max(0, root.scrollHeight - window.innerHeight)
@@ -359,24 +360,6 @@ function CodeCard({ enable = false }: { enable?: boolean }) {
   </div>
 }
 
-function SiteHeader({ onCareers }: { onCareers: () => void }) {
-  const [menu, setMenu] = useState(false)
-  const menuToggle = useRef<HTMLButtonElement>(null)
-  const nav = [['Services', '#services'], ['Resources', '#work'], ['About', '#about'], ['Careers', '']]
-  return <header className="fixed top-5 left-1/2 z-40 w-[calc(100%-32px)] max-w-[890px] -translate-x-1/2 lg:w-max">
-      <nav aria-label="Main navigation" onKeyDown={(e) => { if (e.key === 'Escape' && menu) { setMenu(false); menuToggle.current?.focus() } }} className="relative flex items-center justify-between gap-1 rounded-[18px] border border-white/10 bg-carbon/90 p-1.5 font-[family-name:var(--regular)] font-normal backdrop-blur-lg lg:justify-start">
-        <a href="#home" aria-label="Empowrd home" onClick={() => setMenu(false)} className="grid min-h-11 place-items-center rounded-xl px-2 lg:px-4"><img src={asset('1f25ea150df77674.svg')} alt="Empowrd" className="h-auto w-[157px]" onError={(e) => { e.currentTarget.replaceWith('Empowrd') }} /></a>
-        <button ref={menuToggle} type="button" aria-expanded={menu} aria-controls="main-menu" onClick={() => setMenu(!menu)} className="min-h-11 rounded-xl bg-white/10 px-4 lg:hidden">{menu ? 'Close' : 'Menu'} <span aria-hidden="true">{menu ? '×' : '≡'}</span></button>
-        <div id="main-menu" className={`${menu ? 'flex' : 'hidden'} absolute inset-x-0 top-[calc(100%+8px)] max-h-[calc(100dvh-106px)] flex-col gap-1 overflow-y-auto rounded-xl border border-white/10 bg-[#171615] p-2 *:shrink-0 lg:static lg:flex lg:max-h-none lg:flex-row lg:items-center lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0`}>
-          {nav.map(([label, href]) => href
-            ? <a key={label} href={href} onClick={() => setMenu(false)} className="flex min-h-11 items-center rounded-xl px-4 transition-colors hover:bg-white/10">{label}</a>
-            : <button key={label} type="button" onClick={() => { if (menu) menuToggle.current?.focus(); setMenu(false); onCareers() }} className="flex min-h-11 items-center rounded-xl px-4 transition-colors hover:bg-white/10">{label}</button>)}
-          <a href="#contact" onClick={() => setMenu(false)} className="group flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 transition-colors hover:bg-white/16 lg:ml-5 lg:whitespace-nowrap">Start a conversation <span aria-hidden="true" className={`text-ember ${primaryArrow}`}>↗</span></a>
-        </div>
-      </nav>
-  </header>
-}
-
 function Hero() {
   return <section id="home" className="relative isolate overflow-clip bg-black">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -526,7 +509,7 @@ export default function App() {
   return <div className="group/site bg-carbon text-chalk" data-background-paused={backgroundPaused}>
     <PointerAndScroll />
     <a href="#challenge" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
-    <SiteHeader onCareers={() => show('Careers', 'Current openings are not listed in this preview.')} />
+    <SiteNav logo={asset('1f25ea150df77674.svg')} ctaArrow={primaryArrow} onSoon={(label) => label === 'Careers' ? show('Careers', 'Current openings are not listed in this preview.') : show(label, 'This page is coming next. It is not part of this Home preview yet.')} />
     <Rail active={active} />
     <main>
       <Hero />
