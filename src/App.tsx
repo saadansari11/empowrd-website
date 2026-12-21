@@ -26,7 +26,6 @@ const diagonalPattern = [
   ['c9d859eda4688e9b.svg', '59%'],
   ['01e6bc33f63abab2.svg', '78.38%'],
 ] as const
-const approachPattern = ['598e3dd5a265605b.svg', 'c500e7ffdd3ada84.svg', '0193e1e041e518a8.svg', 'e2e1006488aad0eb.svg', '05608b60a07572f4.svg']
 const cases = [
   { image: 'our-work-team.png', alt: 'Empowrd colleagues gathered around an outdoor table with laptops', title: 'Rethinking month-end close', tag: 'Finance operations', extras: ['Enterprise AI', 'Reconciliation'], objectPosition: '44% center' },
   { image: '6feb840a3ee506bc.png', alt: 'Colleagues working on laptops at a shared table', title: 'A simpler start for new hires', tag: 'People & HR', extras: ['Onboarding', 'Workflow design'] },
@@ -589,9 +588,6 @@ export default function App() {
       </Section>
 
       <Section n={6} className="bg-carbon">
-        <div aria-hidden="true" className="pointer-events-none absolute top-0 left-[34.72%] aspect-[1332/749] w-[max(800px,92.5%)] opacity-4">
-          {diagonalPattern.map(([, left], i) => <Art key={approachPattern[i]} name={approachPattern[i]} style={{ left }} className="absolute top-0 h-auto w-[20.76%]" />)}
-        </div>
         <Approach />
       </Section>
 
