@@ -170,7 +170,7 @@ export default function Testimonials() {
     <div className="mx-auto w-full max-w-[1440px] px-[clamp(24px,5.56vw,80px)] pt-[clamp(64px,8.3vw,120px)]">
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_auto]">
         <div data-reveal className="grid gap-[34px] lg:pt-0">
-          <h2 id="reviews-heading" className="font-[family-name:'Geist:Light'] text-[clamp(54px,6.67vw,96px)] leading-none font-light tracking-[-.03em]">In their words.</h2>
+          <h2 id="reviews-heading" className="font-[family-name:'Geist:Light'] text-[clamp(40px,11vw,54px)] sm:text-[clamp(54px,6.67vw,96px)] leading-none font-light tracking-[-.03em]">In their words.</h2>
           <p className="max-w-[520px] text-xl leading-[1.4] text-[#242424]/75">Operations, finance, people and technology leaders on what changed once the first workflow went live.</p>
         </div>
         <div className="grid justify-items-start lg:-mt-[50px] lg:justify-items-end">

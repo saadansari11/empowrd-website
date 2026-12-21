@@ -605,7 +605,7 @@ export default function App() {
         </div>
         <div className="relative grid justify-items-center gap-10 text-center lg:py-12">
           <h2 data-reveal className="grid text-white"><span className="text-[clamp(26px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase">What could your business do with</span><span className={`${italic} text-[clamp(59px,10.42vw,150px)] leading-[.95] tracking-[-.03em]`}>more capacity?</span></h2>
-          <p data-reveal className="max-w-[620px] text-xl leading-normal text-sand">Let's understand what's holding you back and explore what could change.</p>
+          <p data-reveal className="max-w-[620px] text-xl leading-normal text-balance text-sand">Let's understand what's holding you back and explore what could change.</p>
           <div data-reveal className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
             <button type="button" className={`${glowingCta} rounded-xl`} onClick={() => show('Start a conversation', 'Use this space to draft what you’d like to discuss. Nothing is sent from this preview.', true)}>Start a conversation <Art name="309911382fa3807c.svg" className={`w-[18px] ${primaryArrow}`} /></button>
             <Link href="#services">Explore what we do</Link>

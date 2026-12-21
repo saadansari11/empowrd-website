@@ -132,6 +132,9 @@
 }
 
 @layer base {
+  /* No orphans anywhere (Saad, 2026-12-21): headings balance their lines, running text never ends on a lone word. */
+  h1, h2, h3, h4, h5, h6, blockquote, figcaption { text-wrap: balance }
+  p, li, dt, dd, label, q, td, th { text-wrap: pretty }
   html {
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;
