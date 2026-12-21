@@ -17,7 +17,6 @@ const steps = [
 
 export default function Approach() {
   return <div className="relative">
-    <h2 data-reveal className="mx-auto mb-[clamp(48px,6vw,88px)] max-w-[900px] text-center font-[family-name:'Geist:Light'] text-[clamp(36px,4.4vw,64px)] leading-[1.05] font-light tracking-[-.025em] text-balance text-[#f0eee9]">Three steps to real progress.</h2>
     <div className="grid border-t border-white/10 md:grid-cols-3">
       {steps.map((step, i) => <Step key={step.title} i={i} {...step} />)}
     </div>
