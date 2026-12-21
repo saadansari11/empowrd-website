@@ -172,7 +172,7 @@ function CaseStudy({ item, index, onRead }: { item: (typeof cases)[number]; inde
         <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-white/15 pt-4 sm:gap-4 lg:pt-6">
           {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse justify-end gap-2" key={label}><dt className="text-[12px] whitespace-nowrap text-sand sm:text-[13px] xl:text-sm">{label}</dt><dd className="text-[clamp(22px,2.5vw,36px)] leading-none">{value}</dd></div>)}
         </dl>
-        <button className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base text-ember" type="button" onClick={() => onRead(item.title, `${item.story} ${item.metrics.map(([value, label]) => `${label}: ${value}.`).join(' ')}`)}><span data-cta-label>Read the case study</span></button>
+        <a className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base text-ember" href={`#/cases/${['claims-triage', 'month-end-close', 'proposals'][index]}`}><span data-cta-label>Read the case study</span></a>
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] bg-[#000] opacity-[var(--dim,0)]" />
     </article>
@@ -218,7 +218,7 @@ export function CaseStudies({ onRead }: { onRead: (title: string, copy: string) 
   return <>
     <header data-reveal className="mb-12 grid items-end gap-8 lg:mb-[72px] lg:grid-cols-[1fr_minmax(230px,28%)]">
       <h2 className="text-[clamp(47px,6.67vw,96px)] leading-none tracking-[-.03em]">Outcomes, measured<br className="hidden xl:block" /> in your numbers.</h2>
-      <div className="grid justify-items-start gap-5"><p className="text-lg leading-relaxed text-pretty text-sand">Three recent engagements. Each one tied to a number the client already reported to their&nbsp;board.</p><a href="#case-studies" className="group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">All case studies <Artwork name="309911382fa3807c.svg" className="w-[18px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[var(--ease-reveal)] group-hover:rotate-45 group-focus-visible:rotate-45" /></a></div>
+      <div className="grid justify-items-start gap-5"><p className="text-lg leading-relaxed text-pretty text-sand">Three recent engagements. Each one tied to a number the client already reported to their&nbsp;board.</p><a href="#/cases" className="group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">All case studies <Artwork name="309911382fa3807c.svg" className="w-[18px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[var(--ease-reveal)] group-hover:rotate-45 group-focus-visible:rotate-45" /></a></div>
     </header>
     <div ref={stack} id="case-studies" className="grid gap-[12svh]">{cases.map((item, i) => <CaseStudy key={item.client} item={item} index={i} onRead={onRead} />)}</div>
   </>

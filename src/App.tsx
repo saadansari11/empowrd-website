@@ -7,6 +7,15 @@ import SiteNav from './SiteNav'
 import SharedBelief from './SharedBelief'
 import Testimonials from './Testimonials'
 import AboutPage from './About'
+import SolutionsPage from './Solutions'
+import WhoWeHelpPage from './WhoWeHelp'
+import ProcessPage from './Process'
+import CasesPage from './Cases'
+import ResourcesPage from './Resources'
+import CareersPage from './Careers'
+import ContactPage from './Contact'
+import { NotFoundPage, PrivacyPage } from './Legal'
+import { Closing } from './PageKit'
 import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, primaryArrow, arrow, gradientDrift, stopLoop, textLink, index, delay, Art, Link, SectionHeading, Selection } from './ui'
 
 const HeroObject = lazy(() => import('./HeroObject'))
@@ -374,8 +383,12 @@ function Rail({ active }: { active: number }) {
 }
 
 const footerLinks = [
+  ['Solutions', '#/solutions'],
+  ['Cases', '#/cases'],
+  ['Resources', '#/resources'],
   ['About', '#/about'],
-  ['Contact', '#contact'],
+  ['Careers', '#/careers'],
+  ['Contact', '#/contact'],
   ['LinkedIn', 'https://www.linkedin.com/company/empowrd/'],
 ] as const
 
@@ -388,7 +401,7 @@ function Footer({ show, backgroundPaused, onBackgroundToggle }: { show: (title: 
       </div>
       <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-4 sm:gap-x-5">
         {footerLinks.map(([label, href]) => <a href={href} key={label} className="inline-flex min-h-11 items-center hover:text-white">{label}</a>)}
-        <button type="button" className="min-h-11 hover:text-white" onClick={() => show('Privacy policy', 'This preview does not send conversation drafts to a server.')}>Privacy</button>
+        <a href="#/privacy" className="inline-flex min-h-11 items-center hover:text-white">Privacy</a>
         <button type="button" className="min-h-11 hover:text-white" onClick={() => show('Cookies', 'This preview does not set application cookies.')}>Cookies</button>
         <button type="button" className="hidden min-h-11 hover:text-white motion-safe:inline-block" onClick={onBackgroundToggle}>{backgroundPaused ? 'Resume animations' : 'Pause animations'}</button>
       </nav>
@@ -396,7 +409,13 @@ function Footer({ show, backgroundPaused, onBackgroundToggle }: { show: (title: 
   </footer>
 }
 
-const routeOf = (hash: string) => hash.startsWith('#/about') ? 'about' : 'home'
+// Hash routes: #/<page> or #/<page>/<part>. Any other hash is a section on the current page (Home by default).
+const pages = ['about', 'solutions', 'who-we-help', 'process', 'cases', 'resources', 'careers', 'contact', 'privacy']
+const routeOf = (hash: string) => {
+  const name = hash.match(/^#\/([\w-]+)/)?.[1]
+  return !name ? 'home' : pages.includes(name) ? name : 'missing'
+}
+const partOf = (hash: string) => hash.match(/^#\/[\w-]+\/([\w-]+)/)?.[1]
 
 export default function App() {
   const [active, setActive] = useState(0)
@@ -417,23 +436,7 @@ export default function App() {
     dialog.current?.showModal()
   }
   const soon = (label: string) => label === 'Careers' ? show('Careers', 'Current openings are not listed in this preview.') : show(label, 'This page is coming next. It is not part of this preview yet.')
-  const closing = <>
-    <Section n={9} className="bg-carbon shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] [&>div]:static">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <Art name="0d243d42451fbd52.svg" className={`absolute top-1/2 left-1/2 w-[max(158.6%,1650px)] -translate-x-[31.5%] -translate-y-[45%] [--drift-duration:24s] [--drift-x:-28px] [--drift-y:-22px] ${gradientDrift}`} />
-      </div>
-      <div className="relative grid justify-items-center gap-10 text-center lg:py-12">
-        <h2 data-reveal className="grid text-white"><span className="text-[clamp(26px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase">What could your business do with</span><span className={`${italic} text-[clamp(59px,10.42vw,150px)] leading-[.95] tracking-[-.03em]`}>more capacity?</span></h2>
-        <p data-reveal className="max-w-[620px] text-xl leading-normal text-balance text-sand">Let's understand what's holding you back and explore what could change.</p>
-        <div data-reveal className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
-          <button type="button" className={`${glowingCta} rounded-xl`} onClick={() => show('Start a conversation', 'Use this space to draft what you’d like to discuss. Nothing is sent from this preview.', true)}>Start a conversation <Art name="309911382fa3807c.svg" className={`w-[18px] ${primaryArrow}`} /></button>
-          <Link href="#services">Explore what we do</Link>
-        </div>
-        <Selection drag className="absolute -top-8 left-[9%] hidden lg:block" stagger={190}>Capacity</Selection>
-        <Selection drag className="absolute top-[63%] right-[8%] hidden lg:block" stagger={270}>Practical progress</Selection>
-      </div>
-    </Section>
-  </>
+  const closing = <Closing top="What could your business do with" accent="more capacity?" sub="Let's understand what's holding you back and explore what could change." primary={['Start a conversation', '#/contact']} secondary={['Explore what we do', '#/solutions']} />
 
   // Simple hash routes: #/about (optionally #/about/<part>) is the About page; any other hash is a Home section.
   useEffect(() => {
@@ -447,8 +450,8 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
   useEffect(() => {
-    const part = hash.match(/^#\/about\/(\w+)/)?.[1]
-    const target = part ? document.getElementById(`about-${part}`) : hash && !hash.startsWith('#/') ? document.getElementById(hash.slice(1)) : null
+    const part = partOf(hash)
+    const target = part ? document.getElementById(`${page}-${part}`) : hash && !hash.startsWith('#/') ? document.getElementById(hash.slice(1)) : null
     if (target) requestAnimationFrame(() => target.scrollIntoView())
     else if (hash.startsWith('#/')) window.scrollTo({ top: 0, behavior: 'instant' })
   }, [hash, page])
@@ -511,7 +514,17 @@ export default function App() {
     <a href="#challenge" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
     <SiteNav logo={asset('1f25ea150df77674.svg')} ctaArrow={primaryArrow} onSoon={soon} />
     {page === 'home' && <Rail active={active} />}
-    {page === 'about' ? <AboutPage closing={closing} onSoon={soon} /> : <main>
+    {page === 'about' && <AboutPage closing={closing} />}
+    {page === 'solutions' && <SolutionsPage part={partOf(hash)} />}
+    {page === 'who-we-help' && <WhoWeHelpPage />}
+    {page === 'process' && <ProcessPage />}
+    {page === 'cases' && <CasesPage part={partOf(hash)} />}
+    {page === 'resources' && <ResourcesPage part={partOf(hash)} />}
+    {page === 'careers' && <CareersPage />}
+    {page === 'contact' && <ContactPage />}
+    {page === 'privacy' && <PrivacyPage />}
+    {page === 'missing' && <NotFoundPage />}
+    {page === 'home' && <main>
       <Hero />
 
       <section id="challenge" className="relative isolate overflow-clip">

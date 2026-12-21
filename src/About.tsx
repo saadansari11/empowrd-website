@@ -124,26 +124,26 @@ function Team() {
   </section>
 }
 
-function Careers({ onRoles }: { onRoles: () => void }) {
+function Careers() {
   return <section id="about-careers" className="relative isolate overflow-clip border-y border-white/10">
     <div className={`${container} flex flex-wrap items-end justify-between gap-x-10 gap-y-6 py-[clamp(56px,6vw,88px)]`}>
       <div data-reveal className="grid max-w-[640px] gap-4">
         <h2 className={`${light} ${display} text-[#f0eee9]`}>Want to build this <span className={`${italic} text-[#eb5b27]`}>with us?</span></h2>
         <p className="text-lg leading-[1.5] text-[#f0eee9]/70">We look for people who care about how work feels, not only how it runs.</p>
       </div>
-      <button type="button" data-reveal onClick={onRoles} className={ghost}>See open roles <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></button>
+      <a href="#/careers" data-reveal className={ghost}>See open roles <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
     </div>
   </section>
 }
 
-export default function AboutPage({ closing, onSoon }: { closing: ReactNode; onSoon: (label: string) => void }) {
+export default function AboutPage({ closing }: { closing: ReactNode }) {
   return <main>
     <Hero />
     <Story />
     <Philosophy />
     <Founders />
     <Team />
-    <Careers onRoles={() => onSoon('Careers')} />
+    <Careers />
     {closing}
   </main>
 }
