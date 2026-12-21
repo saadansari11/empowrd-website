@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Art, Link, SectionHeading, asset, container, delay, display, ghost, glassCard, gradientDrift, italic, padding, primaryArrow, textLink } from './ui'
+import { Art, SectionHeading, Selection, asset, container, delay, display, ghost, glassCard, italic, padding, primaryArrow, textLink } from './ui'
 
 // About page (Saad, 2026-12-21). Same language as Home: dark sections, one Cloud Dancer section, glass cards,
 // Gelasio italic accents in Sunset Blaze. No eyebrows, no numbers on cards, every card in a row the same height.
@@ -35,22 +35,19 @@ const team = [
 ]
 
 function Hero() {
-  return <section id="about-top" className="relative isolate overflow-clip bg-black">
-    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 [--drift-duration:21s] [--drift-x:max(-8vw,-90px)] [--drift-y:40px] ${gradientDrift}`}>
-      <Art name="0044a7e9a7459b1f.svg" className="absolute top-[62%] left-[78%] w-[min(80vw,820px)] -translate-1/2 opacity-90" />
-    </div>
-    <div className={`${container} flex min-h-[560px] items-end pt-[clamp(150px,16vw,220px)] pb-[clamp(64px,7vw,104px)] lg:min-h-[640px]`}>
-      <div className="relative max-w-[1000px] text-white">
+  // From Saad's Figma hero (About page, node 383:33731): brand mark outline at 14% on the right, no other gradients.
+  return <section id="about-top" className="relative isolate overflow-clip bg-carbon [container-type:inline-size]">
+    <img src={asset('about/hero-mark.svg')} alt="" aria-hidden="true" draggable={false} className="pointer-events-none absolute top-[-7.08cqw] left-[42.85%] h-auto w-[125.6%] max-w-none opacity-[.14] select-none max-lg:top-[30%] max-lg:left-[30%] max-lg:w-[180%]" />
+    <div className={`${container} min-h-[560px] pt-[clamp(140px,11.46cqw,165px)] pb-[clamp(72px,8cqw,120px)] lg:h-[651px]`}>
+      <div className="relative max-w-[780px] text-white">
         <h1 className="grid">
-          <span className="text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]">Capable businesses,</span>
-          <span className={`${italic} text-[clamp(51px,6.67vw,96px)] leading-[.92] tracking-[-.02em] motion-safe:animate-[rise_980ms_var(--ease-reveal)_190ms_both]`}>built around people.</span>
+          <span className={`${light} text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]`}>Intelligent progress.</span>
+          <span className={`${italic} text-[clamp(51px,6.67vw,96px)] leading-[.96] tracking-[-.02em] motion-safe:animate-[rise_980ms_var(--ease-reveal)_190ms_both]`}>Human by design.</span>
         </h1>
-        <p className="mt-8 max-w-[540px] text-[20px] leading-[30px] text-sand motion-safe:animate-[rise_820ms_var(--ease-reveal)_365ms_both]">We bring people expertise, operations and AI systems together, so businesses get more done with the teams they have.</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2 motion-safe:animate-[rise_820ms_var(--ease-reveal)_480ms_both]">
-          <Link primary href="#contact">Start a conversation</Link>
-          <a href="#/about/founders" className={`${textLink} tertiary-fill`}><span data-cta-label>Meet the founders</span></a>
-        </div>
+        <p className={`${light} mt-8 max-w-[489px] text-[20px] leading-[30px] text-sand motion-safe:animate-[rise_820ms_var(--ease-reveal)_365ms_both]`}>We help businesses become more capable by bringing together people and organisations, business operations and intelligent technology.</p>
+        <a href="#/about/founders" className={`${textLink} tertiary-fill mt-5 text-[#eb5b27] motion-safe:animate-[rise_820ms_var(--ease-reveal)_480ms_both]`}><span data-cta-label>Meet the founders</span></a>
       </div>
+      <Selection drag className="absolute top-[484px] left-[472px] hidden text-white lg:block" stagger={1400} cycle={9}>People at the centre</Selection>
     </div>
   </section>
 }

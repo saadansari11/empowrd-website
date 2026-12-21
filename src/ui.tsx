@@ -38,3 +38,16 @@ export function SectionHeading({ title, href, label, approach = false }: { title
     {href && label && <a href={href} className={ghost}>{label} <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>}
   </header>
 }
+
+// A design-tool style selection label (box, corner handles, optional cursor that draws it).
+export function Selection({ children, className = '', stagger = 0, drag = false, cycle = 9 }: { children: ReactNode; className?: string; stagger?: number; drag?: boolean; cycle?: number }) {
+  return <span data-reveal={drag ? undefined : ''} style={{ ...delay(stagger), '--cycle': `${cycle}s` } as CSSProperties} className={`pointer-events-none ${className}`}>
+    <span className={`relative block border border-current px-3 py-[7px] font-[family-name:var(--regular)] text-[15px] font-normal tracking-[.02em] uppercase ${drag ? `motion-safe:animate-[selection-draw_var(--cycle)_ease-in-out_var(--delay)_infinite_both] ${stopLoop}` : ''}`}>
+      {children}
+      {['-left-[4px] -top-[4px]', '-right-[4px] -top-[4px]', '-left-[4px] -bottom-[4px]', '-right-[4px] -bottom-[4px]'].map((position) => <span aria-hidden="true" key={position} className={`absolute size-1.5 bg-current ${position}`} />)}
+    </span>
+    {drag && <svg aria-hidden="true" focusable="false" viewBox="0 0 18 22" className={`absolute top-[calc(100%+4px)] left-[calc(100%+4px)] z-10 h-[20px] w-[16px] overflow-visible drop-shadow-[0_1px_2px_#0009] motion-safe:animate-[selection-cursor_var(--cycle)_ease-in-out_var(--delay)_infinite_both] ${stopLoop}`}>
+      <path d="M1 1 16 12l-7 1.4L6 20 1 1Z" fill="#fff" stroke="#171615" strokeWidth="1.25" strokeLinejoin="round" />
+    </svg>}
+  </span>
+}

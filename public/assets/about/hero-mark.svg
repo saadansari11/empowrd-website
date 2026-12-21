@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1808.86" height="1458.67" viewBox="0 0 1808.86 1458.67" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group">
+<g id="Vector">
+<use xlink:href="#stroke0_0_4" fill="url(#paint0_linear_0_4)"/>
+<mask id="stroke1_0_4" fill="white">
+<use xlink:href="#stroke0_0_4"/>
+</mask>
+<path d="M1610.18 450.181L1615.56 467.03L1808.86 901.07L1453.41 1059.37L1099.43 264.536L1034.11 237.978C1026.34 235.003 1017.62 234.634 1010.48 237.82C996.193 244.184 985.693 263.821 992.857 279.909L1165.46 667.483L584.012 438.431C576.246 435.448 567.524 435.086 560.384 438.273C546.095 444.637 537.365 463.483 544.528 479.571L910.432 1301.18L556.813 1458.67L0 208.392L17.8361 200.453L643.177 446.324L448.298 8.74483L467.934 0L1610.18 450.181ZM1181.92 1180.28C1067.61 1231.18 930.799 1178.66 879.889 1064.35C828.181 948.236 880.673 811.437 994.988 760.528C1111.1 708.82 1247.92 761.303 1299.63 877.411C1350.54 991.727 1298.03 1128.56 1181.92 1180.28Z" stroke-width="2" stroke="url(#paint1_linear_0_4)" mask="url(#stroke1_0_4)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="0" y1="729.333" x2="1808.86" y2="729.333" gradientUnits="userSpaceOnUse">
+<stop stop-color="#242424"/>
+<stop offset="0.14" stop-color="#3C291F"/>
+<stop offset="0.45" stop-color="#7C3614"/>
+<stop offset="0.89" stop-color="#E24A01"/>
+<stop offset="1" stop-color="#E84C01"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_4" x1="0" y1="729.333" x2="1808.86" y2="729.333" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FEFBFA"/>
+<stop offset="0.18" stop-color="#FBB593"/>
+<stop offset="0.4" stop-color="#EE6E31"/>
+<stop offset="0.5" stop-color="#E84C01"/>
+<stop offset="0.59" stop-color="#C53B00"/>
+<stop offset="0.81" stop-color="#641402"/>
+<stop offset="1" stop-color="#2F1208"/>
+</linearGradient>
+<path id="stroke0_0_4" d="M1610.18 450.181L1615.56 467.03L1808.86 901.07L1453.41 1059.37L1099.43 264.536L1034.11 237.978C1026.34 235.003 1017.62 234.634 1010.48 237.82C996.193 244.184 985.693 263.821 992.857 279.909L1165.46 667.483L584.012 438.431C576.246 435.448 567.524 435.086 560.384 438.273C546.095 444.637 537.365 463.483 544.529 479.571L910.432 1301.18L556.813 1458.67L0 208.392L17.8361 200.453L643.177 446.324L448.298 8.74483L467.934 0L1610.18 450.181ZM1181.92 1180.28C1067.61 1231.18 930.799 1178.66 879.889 1064.35C828.181 948.236 880.673 811.437 994.988 760.528C1111.1 708.82 1247.92 761.303 1299.63 877.411C1350.54 991.727 1298.03 1128.56 1181.92 1180.28Z"/>
+</defs>
+</svg>
