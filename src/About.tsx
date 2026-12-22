@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Art, SectionHeading, Selection, asset, container, delay, display, ghost, glassCard, italic, padding, primaryArrow, textLink } from './ui'
 import BeliefOrbit from './BeliefOrbit'
+import FoundersReveal from './FoundersReveal'
 
 // About page (Saad, 2026-12-21). Same language as Home: dark sections, one Cloud Dancer section, glass cards,
 // Gelasio italic accents in Sunset Blaze. No eyebrows, no numbers on cards, every card in a row the same height.
@@ -16,7 +17,8 @@ const principles = [
   ['6c1a2708a715fb23.svg', 'Measured outcomes', 'Agree what success looks like, then measure it in the work.'],
 ]
 
-const founders = [
+// Founder bios from the earlier founders section. Not shown since Saad's pinned founders reveal (FoundersReveal.tsx); kept for when a home for them is decided.
+export const founders = [
   {
     name: 'Zoe Walters', role: 'Co-founder, People & Organisations', photo: 'about/founder-zoe.jpg',
     bio: ['Nearly 30 years in HR, from coordinator to Chief People Officer, across sectors and organisations.', 'Understands workforce realities, organisational behaviour and the move from corporate leadership to building an independent business.'],
@@ -101,29 +103,6 @@ function Philosophy() {
   </section>
 }
 
-function Founders() {
-  return <section id="about-founders" className="relative isolate overflow-clip">
-    <div className={`${container} ${padding}`}>
-      <SectionHeading title="Two founders. One shared belief." />
-      <div className="grid auto-rows-fr gap-6 md:grid-cols-2">
-        {founders.map(({ name, role, photo, bio }, i) => <article key={name} data-reveal style={delay(i * 110)} className={`${glassCard} grid h-full grid-rows-[auto_1fr] overflow-hidden text-[#f0eee9] lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:grid-rows-1`}>
-          <div className="relative aspect-[440/500] overflow-hidden lg:aspect-auto lg:h-full">
-            <img src={asset(photo)} alt={`Portrait of ${name}`} loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
-          </div>
-          <div className="flex flex-col gap-4 p-[clamp(22px,2.6vw,36px)]">
-            <div>
-              <h3 className={`${light} text-[clamp(30px,2.8vw,40px)] leading-[1.05] tracking-[-.02em]`}>{name}</h3>
-              <p className="mt-2 text-sm text-[#eb5b27]">{role}</p>
-            </div>
-            {bio.map((line) => <p key={line} className="text-base leading-[1.5] text-[#f0eee9]/72">{line}</p>)}
-            <a href="https://www.linkedin.com/company/empowrd/" target="_blank" rel="noreferrer" className={`${textLink} tertiary-fill mt-auto w-fit text-[#eb5b27]`}><span data-cta-label>LinkedIn</span></a>
-          </div>
-        </article>)}
-      </div>
-    </div>
-  </section>
-}
-
 function Team() {
   return <section id="about-team" className="relative isolate overflow-clip">
     <div className={`${container} pb-[clamp(76px,8.9vw,128px)]`}>
@@ -161,7 +140,7 @@ export default function AboutPage({ closing }: { closing: ReactNode }) {
     <BeliefOrbit />
     <Story />
     <Philosophy />
-    <Founders />
+    <FoundersReveal />
     <Team />
     <Careers />
     {closing}
