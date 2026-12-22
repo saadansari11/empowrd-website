@@ -102,17 +102,23 @@ function Carousel() {
     if (!el) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const n = reviews.length, total = n * 2
-    let fan = reduce.matches ? 1 : 0, fanning = false, seen = false
+    let fan = reduce.matches ? 1 : 0, fanning = false, hold = 0
     let scroll = 0, speed = 0, frame = 0, last = performance.now()
     let drag: { x: number; scroll: number; id: number } | null = null
-    const ease = (t: number) => 1 - Math.pow(1 - t, 3)
-    const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting && !seen) { seen = true; fanning = true } }, { threshold: .45 })
+    const ease = (t: number) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+    // The stack waits until the whole row is on screen, holds for a beat, then fans out.
+    // Once the section has left the screen completely the cards gather back into the stack, so it replays next time.
+    const watch = new IntersectionObserver(([entry]) => {
+      if (reduce.matches) return
+      if (entry.intersectionRatio >= .9 && fan === 0 && !fanning) { clearTimeout(hold); hold = window.setTimeout(() => { fanning = true }, 450) }
+      else if (!entry.isIntersecting) { clearTimeout(hold); fanning = false; fan = 0; scroll = 0; speed = 0 }
+    }, { threshold: [0, .9] })
     watch.observe(el)
     const tick = (now: number) => {
       const dt = Math.min(.05, (now - last) / 1000)
       last = now
       const W = el.clientWidth, s = W < 640 ? .86 : 1, cw = 320 * s, gap = 38 * s, step = cw + gap, loop = total * step
-      if (fanning) { fan = Math.min(1, fan + dt / 1.6); if (fan >= 1) fanning = false }
+      if (fanning) { fan = Math.min(1, fan + dt / 2.4); if (fan >= 1) fanning = false }
       // The drift eases to a stop on hover or while dragging and eases back up afterwards.
       const target = fan >= 1 && !hover.current && !drag && !reduce.matches ? 34 * s : 0
       speed += (target - speed) * Math.min(1, dt * 2.5)
@@ -125,7 +131,7 @@ function Carousel() {
         let x = row, o = 1
         if (fan < 1) {
           if (k < n) {
-            const t = ease(Math.min(1, Math.max(0, (fan - (n - 1 - k) * .06) / (1 - (n - 1) * .06))))
+            const t = ease(Math.min(1, Math.max(0, (fan - (n - 1 - k) * .05) / (1 - (n - 1) * .05))))
             const pile = pileStart + k * 48 * s
             x = pile + (row - pile) * t
           } else o = fan
@@ -146,7 +152,7 @@ function Carousel() {
     window.addEventListener('pointerup', up)
     window.addEventListener('pointercancel', up)
     return () => {
-      cancelAnimationFrame(frame); watch.disconnect()
+      cancelAnimationFrame(frame); clearTimeout(hold); watch.disconnect()
       el.removeEventListener('pointerdown', down)
       window.removeEventListener('pointermove', moveDrag)
       window.removeEventListener('pointerup', up)

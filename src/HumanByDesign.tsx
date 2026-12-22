@@ -228,7 +228,7 @@ export default function HumanByDesign() {
         <span ref={word} className={`${italic} text-[clamp(64px,9.26vw,133px)] leading-[.95] tracking-[-.03em]`}>human.</span>
       </h2>
 
-      <div ref={deck} onFocus={revealCards} className={`absolute ${wide ? 'flex gap-[clamp(12px,1.9vw,27px)]' : 'grid grid-cols-2 grid-rows-2 gap-3'}`}>
+      <div ref={deck} onFocus={revealCards} className={`absolute ${wide ? 'flex gap-3' : 'grid grid-cols-2 grid-rows-2 gap-3'}`}>
         {values.map(({ title, clip, detail }, i) => {
           const open = active === i
           return <div key={title} ref={(node) => { cards.current[i] = node }}
