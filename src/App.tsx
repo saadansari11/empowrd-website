@@ -339,7 +339,6 @@ function Hero() {
   return <section id="home" className="relative isolate overflow-clip bg-black">
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <Art name="cbcc710fdd04a918.svg" className="absolute top-0 left-1/2 w-[max(1350px,115%)] -translate-x-[52%] lg:w-[max(1657px,115%)]" />
-      <Art name="0d05fd7fabe6959f.svg" className="absolute top-[-27%] left-[60%] w-[max(1440px,139%)] -translate-x-1/2 opacity-20" style={{ maskImage: `url(${asset('d84515becc02b974.svg')})`, maskSize: '80% auto', maskRepeat: 'no-repeat', maskPosition: '14% 34%' }} />
       <div className={`absolute inset-0 [--drift-duration:19s] [--drift-delay:-7s] [--drift-x:max(-13vw,-140px)] [--drift-y:62px] ${gradientDrift}`}>
         <Art name="0044a7e9a7459b1f.svg" className="absolute top-[57%] left-[77%] w-[min(72vw,784px)] -translate-1/2" />
       </div>
