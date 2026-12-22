@@ -118,17 +118,18 @@ export default function SharedBelief() {
       const p = reduce.matches ? 1 : clamp(travel > 0 ? -box.top / travel : 1)
       // Opening (Saad, client review 2026-12-22): a dark screen with "About empowrd". As you scroll the heading
       // rolls down and shrinks, then fades as the board below comes in.
+      // The words and the logomark slide right together as one group while the words fade.
+      // Only then does the mark travel on to the centre above the headline, shrink and turn Cloud Dancer.
+      const t = clamp(p / .12)
+      const slide = 420 * ease(t)
       if (intro) {
-        // "About empowrd" slides off to the right and fades.
-        const t = clamp(p / .12)
-        intro.style.translate = `${u(420 * ease(t))} 0`
+        intro.style.translate = `${u(slide)} 0`
         intro.style.opacity = String(1 - t)
       }
       if (mark) {
-        // The logomark travels to the centre above the headline, shrinks and turns from Sunset Blaze to Cloud Dancer.
-        const m = ease(clamp((p - .06) / .26))
+        const m = ease(clamp((p - .12) / .2))
         const mix = (from: number, to: number) => Math.round(from + (to - from) * m)
-        mark.style.translate = `${u(315 * m)} ${u(87 * m)}`
+        mark.style.translate = `${u(slide + (315 - 420) * m)} ${u(87 * m)}`
         mark.style.scale = String(1 - .41 * m)
         mark.style.color = `rgb(${mix(235, 240)} ${mix(91, 238)} ${mix(39, 233)})`
       }
