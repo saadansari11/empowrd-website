@@ -48,6 +48,17 @@ export default function FoundersReveal() {
     const photos = [...section.querySelectorAll<HTMLElement>('[data-photo]')]
     const tags = [...section.querySelectorAll<HTMLElement>('[data-tag]')]
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    const bigWords = [...big.querySelectorAll<HTMLElement>('[data-word]')], smallWords = [...small.querySelectorAll<HTMLElement>('[data-word]')]
+    const words = { measured: false, w: 0, k: 1, list: [] as { dx: number; dy: number; jump: boolean }[] }
+    const measure = (w: number) => {
+      bigWords.forEach(el => { el.style.transform = 'none' })
+      words.k = parseFloat(getComputedStyle(small).fontSize) / parseFloat(getComputedStyle(big).fontSize)
+      words.list = bigWords.map((el, i) => {
+        const a = el.getBoundingClientRect(), b = smallWords[i].getBoundingClientRect(), first = bigWords[0].getBoundingClientRect()
+        return { dx: b.left - a.left, dy: b.top - a.top, jump: Math.abs(a.top - first.top) > a.height / 2 }
+      })
+      words.measured = true; words.w = w
+    }
     let raf = 0
 
     const render = () => {
@@ -59,14 +70,17 @@ export default function FoundersReveal() {
       if (!ready.current) setActive(-1)
       const st = stage.getBoundingClientRect(), W = st.width, H = st.height, phone = W < 768
 
-      // Heading: the big two-line heading shrinks onto the small one-line heading and hands over to it.
-      big.style.transform = 'none'
-      const b0 = big.getBoundingClientRect(), s0 = small.getBoundingClientRect()
-      const k = lerp(1, parseFloat(getComputedStyle(small).fontSize) / parseFloat(getComputedStyle(big).fontSize), grow)
-      big.style.transform = `translate(${(s0.left - b0.left) * grow}px,${(s0.top - b0.top) * grow}px) scale(${k})`
-      big.style.opacity = `${clamp(1 - (grow - .45) / .3)}`
-      small.style.opacity = `${clamp((grow - .5) / .3)}`
-
+      // Heading: one set of words. Each word moves and scales from its place in the big two-line heading
+      // to its place in the one-line heading (measured from a hidden copy), so nothing doubles up.
+      if (!words.measured || words.w !== W) measure(W)
+      const s0 = small.getBoundingClientRect()
+      // Words close up along their line first; words that change line rise into place only after that,
+      // so no two words cross on the way.
+      const gx = ease(clamp(grow / .75)), lift = ease(clamp((grow - .35) / .65))
+      bigWords.forEach((el, i) => {
+        const m = words.list[i], gy = m.jump ? lift : gx
+        el.style.transform = `translate(${m.dx * gx}px,${m.dy * gy}px) scale(${lerp(1, words.k, gx)})`
+      })
       const sl = slot.getBoundingClientRect()
       const top = s0.bottom - st.top + (phone ? 28 : 48)
       const panel = { x: 0, y: top, w: W, h: Math.max(260, H - top) }
@@ -109,10 +123,11 @@ export default function FoundersReveal() {
       })
     }
     const queue = () => { if (!raf) raf = requestAnimationFrame(render) }
+    const remeasure = () => { words.measured = false; queue() }
     render()
-    document.fonts?.ready.then(render)
-    addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue)
-    return () => { removeEventListener('scroll', queue); removeEventListener('resize', queue); cancelAnimationFrame(raf) }
+    document.fonts?.ready.then(remeasure)
+    addEventListener('scroll', queue, { passive: true }); addEventListener('resize', remeasure)
+    return () => { removeEventListener('scroll', queue); removeEventListener('resize', remeasure); cancelAnimationFrame(raf) }
   }, [])
 
   // Which founder is under the pointer: each one owns their half of the panel.
@@ -123,11 +138,11 @@ export default function FoundersReveal() {
 
   return <section ref={wrap} id="about-founders" aria-labelledby="about-founders-title" className="relative bg-[#242424] text-[#f0eee9] motion-safe:h-[280svh]">
     <div data-stage className="relative top-0 h-svh min-h-[620px] overflow-clip motion-safe:sticky">
-      <div className="relative mx-auto max-w-[1440px] px-[clamp(24px,6.25vw,90px)] pt-[clamp(96px,12vh,112px)]">
-        <h2 id="about-founders-title" data-big className={`${light} origin-top-left text-[clamp(44px,7.78vw,112px)] leading-[1.08] tracking-[-.018em] will-change-transform [text-wrap:wrap]`}>
-          Meet the <span data-slot aria-hidden="true" className="mx-[.04em] inline-block h-[1.21em] w-[2.12em] align-baseline" /> people who started it all
+      <div className="relative z-10 mx-auto max-w-[1440px] px-[clamp(24px,6.25vw,90px)] pt-[clamp(96px,12vh,112px)] pointer-events-none">
+        <h2 id="about-founders-title" data-big className={`${light} relative z-10 text-[clamp(44px,7.78vw,112px)] leading-[1.08] tracking-[-.018em] [text-wrap:wrap]`}>
+          <span data-word className="inline-block origin-top-left will-change-transform">Meet</span> <span data-word className="inline-block origin-top-left will-change-transform">the</span> <span data-slot aria-hidden="true" className="mx-[.04em] inline-block h-[1.21em] w-[2.12em] align-baseline" /> <span data-word className="inline-block origin-top-left will-change-transform">people</span> <span data-word className="inline-block origin-top-left will-change-transform">who</span> <span data-word className="inline-block origin-top-left will-change-transform">started</span> <span data-word className="inline-block origin-top-left will-change-transform">it</span> <span data-word className="inline-block origin-top-left will-change-transform">all</span>
         </h2>
-        <p data-small aria-hidden="true" className={`${light} pointer-events-none absolute top-[clamp(96px,12vh,112px)] right-[clamp(24px,6.25vw,90px)] left-[clamp(24px,6.25vw,90px)] text-[clamp(28px,3.06vw,44px)] leading-[1.08] tracking-[-.045em] opacity-0`}>Meet the people who started it all</p>
+        <p data-small aria-hidden="true" className={`${light} pointer-events-none invisible absolute top-[clamp(96px,12vh,112px)] right-[clamp(24px,6.25vw,90px)] left-[clamp(24px,6.25vw,90px)] text-[clamp(28px,3.06vw,44px)] leading-[1.08] tracking-[-.018em]`}><span data-word>Meet</span> <span data-word>the</span> <span data-word>people</span> <span data-word>who</span> <span data-word>started</span> <span data-word>it</span> <span data-word>all</span></p>
       </div>
       <div data-pill className="absolute overflow-hidden bg-[#eb5b27]"
         onPointerMove={e => { if (e.pointerType === 'mouse' && ready.current) setActive(half(e)) }}

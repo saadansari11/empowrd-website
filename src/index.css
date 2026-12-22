@@ -302,3 +302,6 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
 @keyframes hero-drift-b { to { transform: translate(-560px, -380px) scale(.85); } }
 @keyframes hero-drift-c { to { transform: translate(-300px, 420px) scale(1.3); } }
 @keyframes hero-drift-d { to { transform: translate(-420px, 340px) scale(1.15); } }
+
+/* About hero: the logomark drifts down one period (its height plus gap) and repeats. */
+@keyframes hero-mark-fall { from { transform: translateY(0) } to { transform: translateY(100%) } }
