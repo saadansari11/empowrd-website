@@ -34,20 +34,38 @@ const team = [
   ['team-4.jpg', 'Team member', 'Delivery Manager'],
 ]
 
+// Logomark path from Saad's Figma hero (About page, node 383:33741), 1527 x 1232.
+const heroMarkPath = 'M1359.6 380.12L1364.14 394.35L1527.36 760.84L1227.23 894.51L928.33 223.37L873.18 200.94C866.62 198.43 859.26 198.12 853.23 200.81C841.16 206.18 832.3 222.76 838.35 236.35L984.09 563.61L493.13 370.2C486.57 367.68 479.21 367.38 473.18 370.07C461.11 375.44 453.74 391.35 459.79 404.94L768.75 1098.69L470.16 1231.67L0 175.96L15.06 169.26L543.08 376.87L378.53 7.38L395.11 0L1359.6 380.12ZM997.99 996.6C901.47 1039.58 785.95 995.23 742.96 898.72C699.3 800.67 743.62 685.16 840.15 642.17C938.19 598.51 1053.72 642.83 1097.38 740.87C1140.37 837.39 1096.03 952.93 997.99 996.6Z'
+
 function Hero() {
-  // From Saad's Figma hero (About page, node 383:33731): brand mark outline at 14% on the right, no other gradients.
+  // Saad's Figma "01 · Hero" (383:33731): one statement lower left, the logomark at 14% running off the right edge.
+  // Inside the mark, soft brand-colour blobs drift slowly so the gradient flows like liquid; the outline stays still.
+  const blobs: [number, number, number, string, string][] = [
+    [380, 360, 520, 'hero-blob-a', 'url(#hm-light)'],
+    [1100, 820, 600, 'hero-blob-b', 'url(#hm-deep)'],
+    [760, 560, 460, 'hero-blob-c', 'url(#hm-light)'],
+    [1300, 520, 420, 'hero-blob-d', 'url(#hm-deep)'],
+  ]
   return <section id="about-top" className="relative isolate overflow-clip bg-carbon [container-type:inline-size]">
-    <img src={asset('about/hero-mark.svg')} alt="" aria-hidden="true" draggable={false} className="pointer-events-none absolute top-[-7.08cqw] left-[42.85%] h-auto w-[125.6%] max-w-none opacity-[.14] select-none max-lg:top-[30%] max-lg:left-[30%] max-lg:w-[180%]" />
-    <div className={`${container} min-h-[560px] pt-[clamp(140px,11.46cqw,165px)] pb-[clamp(72px,8cqw,120px)] lg:h-[651px]`}>
-      <div className="relative max-w-[780px] text-white">
-        <h1 className="grid">
-          <span className={`${light} text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]`}>Intelligent progress.</span>
-          <span className={`${italic} text-[clamp(51px,6.67vw,96px)] leading-[.96] tracking-[-.02em] motion-safe:animate-[rise_980ms_var(--ease-reveal)_190ms_both]`}>Human by design.</span>
-        </h1>
-        <p className={`${light} mt-8 max-w-[489px] text-[20px] leading-[30px] text-sand motion-safe:animate-[rise_820ms_var(--ease-reveal)_365ms_both]`}>We help businesses become more capable by bringing together people and organisations, business operations and intelligent technology.</p>
-        <a href="#/about/founders" className={`${textLink} tertiary-fill mt-5 text-[#eb5b27] motion-safe:animate-[rise_820ms_var(--ease-reveal)_480ms_both]`}><span data-cta-label>Meet the founders</span></a>
-      </div>
-      <Selection drag className="absolute top-[484px] left-[472px] hidden text-white lg:block" stagger={1400} cycle={9}>People at the centre</Selection>
+    <svg viewBox="0 0 1527 1232" aria-hidden="true" className="pointer-events-none absolute top-[-2.29cqw] left-[50.14%] h-auto w-[106.04%] opacity-[.14] select-none max-lg:top-[38%] max-lg:left-[28%] max-lg:w-[150%]">
+      <defs>
+        <clipPath id="hm-clip"><path d={heroMarkPath} /></clipPath>
+        <linearGradient id="hm-base" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f0eee9" stopOpacity=".55" /><stop offset=".45" stopColor="#eb5b27" /><stop offset="1" stopColor="#242424" stopOpacity=".6" />
+        </linearGradient>
+        <radialGradient id="hm-light"><stop offset="0" stopColor="#f0eee9" stopOpacity=".95" /><stop offset="1" stopColor="#f0eee9" stopOpacity="0" /></radialGradient>
+        <radialGradient id="hm-deep"><stop offset="0" stopColor="#242424" stopOpacity=".95" /><stop offset="1" stopColor="#242424" stopOpacity="0" /></radialGradient>
+      </defs>
+      <g clipPath="url(#hm-clip)">
+        <rect width="1527" height="1232" fill="#eb5b27" />
+        <rect width="1527" height="1232" fill="url(#hm-base)" className="hero-liquid-base" />
+        {blobs.map(([cx, cy, r, anim, fill]) => <circle key={anim} cx={cx} cy={cy} r={r} fill={fill} className={`hero-liquid ${anim}`} />)}
+      </g>
+    </svg>
+    <div className={`${container} flex min-h-[520px] items-end pt-[clamp(140px,11.46cqw,165px)] pb-[clamp(64px,7.2cqw,104px)] lg:h-[651px]`}>
+      <h1 className={`${light} max-w-[724px] text-[clamp(32px,3.62vw,52px)] leading-[1.05] tracking-[-1px] lg:[text-wrap:wrap] text-white motion-safe:animate-[rise_900ms_var(--ease-reveal)_80ms_both]`}>
+        At empowrd, we believe people do their best work when the small stuff is out of their way.<br className="max-lg:hidden" /> So <span className={`${italic} text-[#eb5b27]`}>that's where we start.</span>
+      </h1>
     </div>
   </section>
 }
