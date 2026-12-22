@@ -165,7 +165,7 @@ export default function HumanByDesign() {
       </div>
 
       <h2 ref={heading} id="human-title" className="absolute grid max-w-[min(633px,calc(100%-48px))]">
-        <span ref={lead} className="text-[clamp(22px,2.72vw,39px)] leading-[1.1] tracking-[-.01em] uppercase">Technology should give people more room to be</span>
+        <span ref={lead} className="text-[clamp(22px,2.72vw,39px)] leading-[1.1] tracking-[-.01em]">Technology should give people more room to be</span>
         <span ref={word} className={`${italic} text-[clamp(64px,9.26vw,133px)] leading-[.95] tracking-[-.03em]`}>human.</span>
       </h2>
 

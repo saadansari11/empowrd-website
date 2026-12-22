@@ -20,7 +20,7 @@ export function PageHero({ top, accent, sub, actions, label, aside, compact = fa
     <div className={`${container} grid items-center gap-12 pt-[clamp(130px,11cqw,165px)] pb-[clamp(64px,7cqw,104px)] ${aside ? 'lg:grid-cols-[1fr_minmax(0,.95fr)]' : ''} ${full ? 'min-h-[calc(100svh-60px)]' : compact ? '' : 'min-h-[520px] lg:min-h-[600px]'}`}>
       <div className="relative max-w-[920px] text-white">
         <h1 className="grid">
-          <span className={`${light} text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]`}>{top}</span>
+          <span className={`${light} text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]`}>{top}</span>
           <span className={`${italic} text-[clamp(48px,6.67vw,96px)] leading-[.98] tracking-[-.02em] motion-safe:animate-[rise_980ms_var(--ease-reveal)_190ms_both]`}>{accent}</span>
         </h1>
         {sub && <p className={`${light} mt-8 max-w-[520px] text-[20px] leading-[30px] text-sand motion-safe:animate-[rise_820ms_var(--ease-reveal)_365ms_both]`}>{sub}</p>}
@@ -107,7 +107,7 @@ export function Closing({ id = 'contact', top, accent, sub, primary, secondary, 
     </div>
     <div className={`${container} ${padding}`}>
       <div className="relative grid justify-items-center gap-10 text-center lg:py-12">
-        <h2 data-reveal className="grid text-white"><span className="text-[clamp(26px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase">{top}</span><span className={`${italic} text-[clamp(56px,10.42vw,150px)] leading-[.95] tracking-[-.03em]`}>{accent}</span></h2>
+        <h2 data-reveal className="grid text-white"><span className="text-[clamp(26px,3.62vw,52px)] leading-[1.05] tracking-[-.01em]">{top}</span><span className={`${italic} text-[clamp(56px,10.42vw,150px)] leading-[.95] tracking-[-.03em]`}>{accent}</span></h2>
         <p data-reveal className="max-w-[620px] text-xl leading-normal text-sand">{sub}</p>
         <div data-reveal className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
           <Primary href={primary[1]}>{primary[0]}</Primary>

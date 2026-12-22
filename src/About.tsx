@@ -41,7 +41,7 @@ function Hero() {
     <div className={`${container} min-h-[560px] pt-[clamp(140px,11.46cqw,165px)] pb-[clamp(72px,8cqw,120px)] lg:h-[651px]`}>
       <div className="relative max-w-[780px] text-white">
         <h1 className="grid">
-          <span className={`${light} text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]`}>Intelligent progress.</span>
+          <span className={`${light} text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]`}>Intelligent progress.</span>
           <span className={`${italic} text-[clamp(51px,6.67vw,96px)] leading-[.96] tracking-[-.02em] motion-safe:animate-[rise_980ms_var(--ease-reveal)_190ms_both]`}>Human by design.</span>
         </h1>
         <p className={`${light} mt-8 max-w-[489px] text-[20px] leading-[30px] text-sand motion-safe:animate-[rise_820ms_var(--ease-reveal)_365ms_both]`}>We help businesses become more capable by bringing together people and organisations, business operations and intelligent technology.</p>

@@ -14,7 +14,7 @@ function Newsletter() {
   return <Band id="resources-newsletter" tight className="border-t border-white/10">
     <div className="mx-auto grid max-w-[640px] justify-items-center gap-6 text-center">
       <Art name={icon('mail')} className="w-9 [image-rendering:pixelated]" />
-      <h2 className="grid"><span className={`${light} text-[clamp(24px,2.6vw,36px)] uppercase`}>One idea a month,</span><span className={`${italic} text-[clamp(40px,4.4vw,60px)] leading-[1] tracking-[-.02em]`}>worth acting on.</span></h2>
+      <h2 className="grid"><span className={`${light} text-[clamp(24px,2.6vw,36px)]`}>One idea a month,</span><span className={`${italic} text-[clamp(40px,4.4vw,60px)] leading-[1] tracking-[-.02em]`}>worth acting on.</span></h2>
       {done
         ? <p role="status" className="text-lg text-[#eb5b27]">Thanks. This preview does not store your email.</p>
         : <form onSubmit={(e) => { e.preventDefault(); setDone(true) }} className="flex w-full max-w-[460px] gap-2 rounded-xl border border-white/16 bg-white/5 p-1.5">

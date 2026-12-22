@@ -70,7 +70,7 @@ export default function ContactPage() {
     <Band id="contact-book" tone="light">
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-20">
         <div data-reveal className="grid gap-6">
-          <h2 className="grid"><span className="font-[family-name:'Geist:Light'] text-[clamp(25px,2.8vw,40px)] leading-[1.05] font-light uppercase">Book a 30 minute</span><span className="font-[family-name:var(--serif)] text-[clamp(44px,5vw,72px)] leading-[1] tracking-[-.02em] text-[#eb5b27] italic">intro call.</span></h2>
+          <h2 className="grid"><span className="font-[family-name:'Geist:Light'] text-[clamp(25px,2.8vw,40px)] leading-[1.05] font-light">Book a 30 minute</span><span className="font-[family-name:var(--serif)] text-[clamp(44px,5vw,72px)] leading-[1] tracking-[-.02em] text-[#eb5b27] italic">intro call.</span></h2>
           <p className="max-w-[420px] text-lg leading-[1.5] text-[#242424]/75">Pick a time. We will use it to understand your workflow and whether we are the right fit.</p>
         </div>
         <div data-reveal><Booking /></div>

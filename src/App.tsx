@@ -356,7 +356,7 @@ function Hero() {
         <Selection drag className="absolute -top-[49px] left-[10px] hidden lg:block" stagger={900} cycle={8}>Start with the work</Selection>
         <Selection drag className="absolute top-[min(13.19vw,190px)] left-[min(31.94vw,460px)] z-[1] hidden lg:block" stagger={3200} cycle={11}>Human by design</Selection>
         <h1 className="grid gap-0">
-          <span className="text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] uppercase motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]">Turn AI ambition into</span>
+          <span className="text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]">Turn AI ambition into</span>
           <span className={`${italic} text-[clamp(51px,6.67vw,96px)] leading-[.92] tracking-[-.02em] motion-safe:animate-[rise_980ms_var(--ease-reveal)_190ms_both]`}>practical business<br className="hidden sm:block" /> progress.</span>
         </h1>
         <p className="mt-8 max-w-[500px] text-[20px] leading-[30px] text-sand motion-safe:animate-[rise_820ms_var(--ease-reveal)_365ms_both]">People, operations and intelligent technology, brought together to rethink how work gets done.</p>
@@ -566,7 +566,7 @@ export default function App() {
           </div>
           <div className="relative px-[clamp(24px,5.56cqw,80px)] pt-[max(108px,22cqw)] pb-16 text-left lg:pt-[6.32cqw] lg:pb-[7.5cqw]">
             <h2 data-reveal className="grid gap-2 lg:gap-[.57cqw]">
-              <span className="font-[family-name:'Geist:Light'] text-[clamp(25px,3.889cqw,56px)] leading-[1.05] font-light tracking-[-.01em] whitespace-pre-wrap uppercase">{'Start with  the work.'}</span>
+              <span className="font-[family-name:'Geist:Light'] text-[clamp(25px,3.889cqw,56px)] leading-[1.05] font-light tracking-[-.01em] whitespace-pre-wrap">{'Start with the work.'}</span>
               <span className={`${italic} text-[clamp(44px,8.89cqw,128px)] leading-[.95] tracking-[-.03em] text-[#eb5b27]`}>Not the tool.</span>
             </h2>
             <p data-reveal className="mt-4 max-w-[501px] font-[family-name:'Geist:Light'] text-xl leading-[1.5] font-light text-[#242424b8] lg:mt-[.45cqw]">Understand your business goals and workflows first. Then build and uncover what’s holding you back.</p>

@@ -71,7 +71,7 @@ function Detail({ s }: { s: Service }) {
     <Band id="solution-baseline" tone="light">
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,1.15fr)] lg:gap-20">
         <div data-reveal className="grid gap-6">
-          <h2 className="grid"><span className={`${light} text-[clamp(25px,2.8vw,40px)] leading-[1.05] uppercase`}>Baseline first.</span><span className="font-[family-name:var(--serif)] text-[clamp(44px,5vw,72px)] leading-[1] tracking-[-.02em] text-[#eb5b27] italic">Then improve.</span></h2>
+          <h2 className="grid"><span className={`${light} text-[clamp(25px,2.8vw,40px)] leading-[1.05]`}>Baseline first.</span><span className="font-[family-name:var(--serif)] text-[clamp(44px,5vw,72px)] leading-[1] tracking-[-.02em] text-[#eb5b27] italic">Then improve.</span></h2>
           <p className="max-w-[440px] text-lg leading-[1.5] text-[#242424]/75">Every engagement starts with a measured baseline, so progress shows up in the work.</p>
         </div>
         <div data-reveal style={delay(120)} className="rounded-2xl bg-[#242424] p-[clamp(20px,2.4vw,32px)] text-[#f0eee9] shadow-[0_24px_60px_#24242440]">
