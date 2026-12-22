@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import HumanByDesign from './HumanByDesign'
-import { BeliefMosaic, CaseStudies, ServiceDiagram } from './HomeSections'
+import { CaseStudies, ServiceDiagram } from './HomeSections'
 import Challenge from './Challenge'
 import Approach from './Approach'
 import SiteNav from './SiteNav'
@@ -23,7 +23,7 @@ const HeroObject = lazy(() => import('./HeroObject'))
 
 const sections = [
   ['home', 'Home'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
-  ['belief', 'Our belief'], ['services', 'What we do'], ['approach', 'Our approach'],
+  ['services', 'What we do'], ['approach', 'Our approach'],
   ['human', 'Human by Design'], ['work', 'Our work'], ['contact', 'Start a conversation'],
 ]
 const services = [
@@ -418,7 +418,6 @@ export default function App() {
   const dialog = useRef<HTMLDialogElement>(null)
   const draft = useRef<HTMLTextAreaElement>(null)
   const opener = useRef<HTMLElement | null>(null)
-  const beliefPortrait = useRef<HTMLDivElement>(null)
 
   const [hash, setHash] = useState(window.location.hash)
   const [page, setPage] = useState(routeOf(window.location.hash))
@@ -480,11 +479,6 @@ export default function App() {
         const bounds = nodes[i]?.getBoundingClientRect()
         if (!bounds) continue
         if (bounds.top <= marker) current = i
-        if (nodes[i]?.id === 'belief') {
-          const distance = Math.max(0, Math.min(1, bounds.top / viewportHeight))
-          const offset = -distance * Math.min(bounds.width * .045, 44)
-          beliefPortrait.current?.style.setProperty('--portrait-offset', `${offset.toFixed(2)}px`)
-        }
       }
       setActive(current)
     }
@@ -524,42 +518,7 @@ export default function App() {
 
       <Challenge />
 
-      
-
-      <section
-        id="belief"
-        className="relative isolate overflow-clip bg-[#f0eee9] text-[#242424]"
-        onPointerMove={({ currentTarget, clientX, clientY, pointerType }) => {
-          if (pointerType !== 'mouse') return
-          const { left, top, width, height } = currentTarget.getBoundingClientRect()
-          const travel = Math.min(width * .02, 28)
-          beliefPortrait.current?.style.setProperty('--portrait-hover-x', `${((clientX - left) / width - .5) * travel}px`)
-          beliefPortrait.current?.style.setProperty('--portrait-hover-y', `${((clientY - top) / height - .5) * travel}px`)
-        }}
-        onPointerLeave={() => {
-          beliefPortrait.current?.style.removeProperty('--portrait-hover-x')
-          beliefPortrait.current?.style.removeProperty('--portrait-hover-y')
-        }}
-      >
-        <div className="relative mx-auto max-w-[1440px] [container-type:inline-size]">
-          <Art name="6d5374f84c3bb437.svg" className="absolute top-[-29.07cqw] left-[50.93%] h-auto w-[49.49%]" />
-          <div ref={beliefPortrait} aria-hidden="true" className="pointer-events-none absolute top-[-.09cqw] left-[47%] aspect-[570.442/277.324] w-[56%] motion-safe:[translate:0_var(--portrait-position,var(--portrait-offset,0px))] group-data-[background-paused=true]/site:[--portrait-position:0px] lg:left-[59.04%] lg:w-[39.61%]">
-            <div className="size-full mask-no-repeat mask-alpha motion-safe:[translate:var(--portrait-hover-x,0px)_var(--portrait-hover-y,0px)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-data-[background-paused=true]/site:[translate:none]" style={{ maskImage: `url(${asset('ee18dc31067ab305.svg')})`, maskPosition: '52.28% -14.77%', maskSize: '53.32% auto' }}>
-              <Art name="c85c178d55bcbe5a.png" className="size-full object-cover" />
-            </div>
-          </div>
-          <div className="relative px-[clamp(24px,5.56cqw,80px)] pt-[max(108px,22cqw)] pb-16 text-left lg:pt-[6.32cqw] lg:pb-[7.5cqw]">
-            <h2 data-reveal className="grid gap-2 lg:gap-[.57cqw]">
-              <span className="font-[family-name:'Geist:Light'] text-[clamp(25px,3.889cqw,56px)] leading-[1.05] font-light tracking-[-.01em] whitespace-pre-wrap">{'Start with the work.'}</span>
-              <span className={`${italic} text-[clamp(44px,8.89cqw,128px)] leading-[.95] tracking-[-.03em] text-[#eb5b27]`}>Not the tool.</span>
-            </h2>
-            <p data-reveal className="mt-4 max-w-[501px] font-[family-name:'Geist:Light'] text-xl leading-[1.5] font-light text-[#242424b8] lg:mt-[.45cqw]">Understand your business goals and workflows first. Then build and uncover what’s holding you back.</p>
-            <BeliefMosaic />
-          </div>
-        </div>
-      </section>
-
-      <Section n={5}>
+      <Section n={4}>
         <SectionHeading title="Understand the problem. Build what moves you forward." href="#solutions" label="Explore our solutions" />
         <div id="solutions" className="relative grid gap-[27px] md:grid-cols-3">
           <div aria-hidden="true" className="pointer-events-none absolute -inset-y-16 inset-x-0 bg-[radial-gradient(ellipse_at_40%_82%,#a73c1e28,transparent_66%)]" />
@@ -567,14 +526,14 @@ export default function App() {
         </div>
       </Section>
 
-      <Section n={6} className="bg-carbon">
+      <Section n={5} className="bg-carbon">
         <SectionHeading approach title="Three steps to real progress." href="#work" label="Discover our approach" />
         <Approach />
       </Section>
 
       <HumanByDesign />
 
-      <Section n={8}>
+      <Section n={7}>
         <CaseStudies onRead={show} />
       </Section>
 
