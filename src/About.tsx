@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Art, SectionHeading, Selection, asset, container, delay, display, ghost, glassCard, italic, padding, primaryArrow, textLink } from './ui'
 import BeliefOrbit from './BeliefOrbit'
+import ValuesCarousel from './ValuesCarousel'
 import FoundersReveal from './FoundersReveal'
 
 // About page (Saad, 2026-12-21). Same language as Home: dark sections, one Cloud Dancer section, glass cards,
@@ -10,12 +11,6 @@ import FoundersReveal from './FoundersReveal'
 const light = "font-[family-name:'Geist:Light'] font-light"
 const cardTitle = `${light} text-[clamp(24px,2.2vw,28px)] leading-[1.15] tracking-[-.01em]`
 
-const principles = [
-  ['af35e5ca211036fb.svg', 'Workflow first', 'Design around how the work really happens, not around the tool.'],
-  ['about/pixel-person.svg', 'Human judgement', 'Keep people in charge wherever experience and care matter.'],
-  ['5745ee2e98e53919.svg', 'Adoption built in', 'Plan for how teams will change from the first conversation.'],
-  ['6c1a2708a715fb23.svg', 'Measured outcomes', 'Agree what success looks like, then measure it in the work.'],
-]
 
 // Placeholder team: names and roles to be replaced with the real team.
 // SAMPLE team: names and roles are placeholders until the real team is confirmed. Photos are brand shoot crops.
@@ -85,16 +80,10 @@ function Story() {
 
 function Philosophy() {
   return <section id="about-philosophy" className="relative isolate overflow-clip">
-    <div className={`${container} ${padding}`}>
+    <div className={`${container} pt-[clamp(76px,8.9vw,128px)]`}>
       <SectionHeading title="What we hold to." href="#/about/founders" label="Meet the founders" />
-      <div className="relative grid auto-rows-fr gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {principles.map(([icon, title, body], i) => <article key={title} data-reveal style={delay(i * 90)} className={`${glassCard} flex h-full flex-col gap-3 p-[clamp(22px,2.25vw,32px)] text-[#f0eee9]`}>
-          <Art name={icon} className="h-auto w-[44px] [image-rendering:pixelated]" />
-          <h3 className={`${cardTitle} mt-[clamp(56px,6vw,96px)]`}>{title}</h3>
-          <p className="text-base leading-[1.45] text-[#f0eee9]/70">{body}</p>
-        </article>)}
-      </div>
     </div>
+    <div data-reveal className="pb-[clamp(76px,8.9vw,128px)]"><ValuesCarousel /></div>
   </section>
 }
 
