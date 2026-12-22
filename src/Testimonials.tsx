@@ -6,14 +6,17 @@ import type { PointerEvent as ReactPointerEvent } from 'react'
 // Hovering a card stops the carousel and the card tilts towards the pointer with a shine that follows it.
 // Touch: swipe the row. All names, companies and the rating are placeholders.
 
-const reviews = [
-  { initials: 'PR', name: 'Priya Raman', role: 'COO, Halden Logistics', quote: 'We cut 40 approval steps to 9. Nobody lost their job. Everyone got their Fridays back.' },
-  { initials: 'SL', name: 'Sofia Lindqvist', role: 'COO, Tarn Manufacturing', quote: 'They talked to our floor managers before our board. It showed.' },
+// SAMPLE content: names, companies, quotes and figures are placeholders until the client supplies real reviews.
+// A mix of short quotes, long quotes (up to about 60 words fit) and result cards with a figure, so the layout can be judged.
+type Review = { initials: string; name: string; role: string; quote: string; stat?: { value: string; label: string } }
+const reviews: Review[] = [
+  { initials: 'PR', name: 'Priya Raman', role: 'COO, Halden Logistics', stat: { value: '40 → 9', label: 'approval steps' }, quote: 'Nobody lost their job. Everyone got their Fridays back.' },
+  { initials: 'SL', name: 'Sofia Lindqvist', role: 'COO, Tarn Manufacturing', quote: 'They talked to our floor managers before our board, and it showed. The people who run the lines every day shaped the new workflow, so on launch day nobody needed a manual. Six months on it is simply how we work, and the team keeps suggesting the next thing to fix.' },
   { initials: 'TI', name: 'Tomás Ibarra', role: 'Head of IT, Castell Insurance', quote: 'Clear scope, clear guardrails, no black boxes. Security signed off in one meeting.' },
-  { initials: 'AK', name: 'Aisha Karim', role: 'CHRO, Meridian Health Partners', quote: 'They spent the first two weeks with our recruiters, not our data. That is why adoption stuck.' },
-  { initials: 'MF', name: 'Marcus Feld', role: 'CFO, Norland Foods Group', quote: 'Month-end close went from eleven days to six. The agents do the matching. My team does the judgement.' },
+  { initials: 'AK', name: 'Aisha Karim', role: 'CHRO, Meridian Health Partners', quote: 'They spent the first two weeks with our recruiters, not our data. That is why adoption stuck. Screening that used to eat whole afternoons now takes minutes, and the team spends that time talking to candidates. Our hiring managers noticed before we told them anything had changed.' },
+  { initials: 'MF', name: 'Marcus Feld', role: 'CFO, Norland Foods Group', stat: { value: '11 → 6', label: 'days to close the month' }, quote: 'The agents do the matching. My team does the judgement.' },
   { initials: 'DO', name: 'Daniel Osei', role: 'MD Commercial Banking, Brightwater Bank', quote: 'One workflow, live in nine weeks, measured in hours saved. Then we funded the next three.' },
-  { initials: 'EV', name: 'Elena Varga', role: 'Head of Professional Services, Kestrel Advisory', quote: 'Proposal turnaround dropped from five days to two. Our partners noticed before the numbers did.' },
+  { initials: 'EV', name: 'Elena Varga', role: 'Head of Professional Services, Kestrel Advisory', stat: { value: '60%', label: 'faster proposal turnaround' }, quote: 'Five days became two. Our partners noticed before the numbers did.' },
 ]
 
 // Card designs from Figma: flat brand colour with a large cropped logomark shape. Brand colours only.
@@ -65,7 +68,7 @@ function Odometer({ value }: { value: string }) {
 }
 
 
-function Card({ review, tone, copy, onHover }: { review: (typeof reviews)[number]; tone: Tone; copy: boolean; onHover: (on: boolean) => void }) {
+function Card({ review, tone, copy, onHover }: { review: Review; tone: Tone; copy: boolean; onHover: (on: boolean) => void }) {
   const t = tones[tone], shape = shapes[tone]
   const move = (event: ReactPointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse') return
@@ -84,7 +87,13 @@ function Card({ review, tone, copy, onHover }: { review: (typeof reviews)[number
     className={`group/card relative flex size-full flex-col justify-between overflow-hidden rounded-3xl p-7 shadow-[0_18px_40px_#24242426] [transform:perspective(900px)_rotateX(var(--tx,0deg))_rotateY(var(--ty,0deg))] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] hover:shadow-[0_28px_60px_-12px_#24242459] ${t.card}`}>
     <svg aria-hidden="true" viewBox="0 0 320 425" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 size-full"><path d={shape.d} fill={shape.fill} opacity={shape.opacity} /></svg>
     <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" style={{ background: `radial-gradient(circle at var(--gx,50%) var(--gy,50%), ${t.shine}, transparent 48%)` }} />
-    <blockquote className="relative text-[clamp(18px,1.46vw,21px)] leading-[1.19] tracking-[-.01em]">“{review.quote}</blockquote>
+    <div className="relative grid gap-4">
+      {review.stat && <p className="grid gap-1.5">
+        <span className="font-[family-name:'Geist:Thin'] text-[56px] leading-[.95] font-thin tracking-[-.04em] whitespace-nowrap">{review.stat.value}</span>
+        <span className={`text-[13px] leading-snug ${t.role}`}>{review.stat.label}</span>
+      </p>}
+      <blockquote className="text-[16px] leading-[1.38] tracking-[-.005em] sm:text-[17px]">“{review.quote}</blockquote>
+    </div>
     <figcaption className="relative flex items-center gap-3 text-[15px] leading-snug">
       <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-lg font-medium ${t.mark}`}>{review.initials}</span>
       <span><strong className="block font-medium">{review.name}</strong><span className={`text-[13px] ${t.role}`}>{review.role}</span></span>
@@ -117,7 +126,7 @@ function Carousel() {
     const tick = (now: number) => {
       const dt = Math.min(.05, (now - last) / 1000)
       last = now
-      const W = el.clientWidth, s = W < 640 ? .86 : 1, cw = 320 * s, gap = 38 * s, step = cw + gap, loop = total * step
+      const W = el.clientWidth, s = W < 640 ? .9 : 1, cw = 320 * s, gap = 38 * s, step = cw + gap, loop = total * step
       if (fanning) { fan = Math.min(1, fan + dt / 2.4); if (fan >= 1) fanning = false }
       // The drift eases to a stop on hover or while dragging and eases back up afterwards.
       const target = fan >= 1 && !hover.current && !drag && !reduce.matches ? 34 * s : 0
@@ -139,7 +148,7 @@ function Carousel() {
         slot.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`
         slot.style.opacity = String(o)
         slot.style.width = `${cw}px`
-        slot.style.height = `${425 * s}px`
+        slot.style.height = '425px'
       })
       frame = requestAnimationFrame(tick)
     }
@@ -159,7 +168,7 @@ function Carousel() {
       window.removeEventListener('pointercancel', up)
     }
   }, [])
-  return <div ref={track} className="relative h-[calc(425px*.86+80px)] touch-pan-y select-none sm:h-[505px]" aria-roledescription="carousel" aria-label="Client reviews">
+  return <div ref={track} className="relative h-[505px] touch-pan-y select-none" aria-roledescription="carousel" aria-label="Client reviews">
     {[...reviews, ...reviews].map((review, k) => <div key={k} ref={(node) => { slots.current[k] = node }} className="absolute top-6 left-0 will-change-transform" style={{ zIndex: k < reviews.length ? k + 1 : 0 }}>
       <Card review={review} tone={toneOrder[k % reviews.length]} copy={k >= reviews.length} onHover={(on) => { hover.current = on }} />
     </div>)}
