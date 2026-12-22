@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
+import { Art, ghost, primaryArrow } from './ui'
 
 // "Smart systems, shared belief." The About Empowrd section.
 // On desktop the section pins full screen: photos of people at work and three small widgets
@@ -85,7 +86,7 @@ function content(id: string) {
 
 const heading = <>Smart systems,<br /><span className={`${italic} text-[#eb5b27]`}>shared belief.</span></>
 const body = 'We bring people and organisations, business operations and AI systems together to make businesses more capable.'
-const cta = <a href="#belief" className="tertiary-fill inline-flex min-h-11 w-fit items-center text-base text-[#eb5b27]"><span data-cta-label>About Empowrd</span></a>
+const cta = <a href="#/about" className={`${ghost} w-fit`}>Learn more <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
 
 export default function SharedBelief() {
   const wrap = useRef<HTMLDivElement>(null)
