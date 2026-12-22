@@ -1,7 +1,8 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import HumanByDesign from './HumanByDesign'
-import { BeliefMosaic, CaseStudies, ServiceDiagram, ToolStack } from './HomeSections'
+import { BeliefMosaic, CaseStudies, ServiceDiagram } from './HomeSections'
+import Challenge from './Challenge'
 import Approach from './Approach'
 import SiteNav from './SiteNav'
 import SharedBelief from './SharedBelief'
@@ -29,13 +30,6 @@ const services = [
   ['01a9411064633d1a.svg', 'Enterprise AI Transformation', 'Create greater capacity, reduce dependency on key individuals and build a business that can grow beyond its founders.', 'ai'],
   ['c4af4d1c02b8a6a8.svg', 'Workflow & Operational Transformation', 'Improve the systems and processes that connect your people, operations and business performance.', 'workflow'],
   ['edbe90cbfb370a79.svg', 'Professional Services Growth', 'Create greater capacity, reduce dependency on key individuals and build a business that can grow beyond its founders.', 'growth'],
-] as const
-const diagonalPattern = [
-  ['243deca48b6ecf84.svg', '0.86%'],
-  ['c598801312a379ee.svg', '20.24%'],
-  ['84eb7a8cf1c6a7da.svg', '39.62%'],
-  ['c9d859eda4688e9b.svg', '59%'],
-  ['01e6bc33f63abab2.svg', '78.38%'],
 ] as const
 const cases = [
   { image: 'our-work-team.png', alt: 'Empowrd colleagues gathered around an outdoor table with laptops', title: 'Rethinking month-end close', tag: 'Finance operations', extras: ['Enterprise AI', 'Reconciliation'], objectPosition: '44% center' },
@@ -528,18 +522,7 @@ export default function App() {
 
       <SharedBelief />
 
-      <section id="challenge" className="relative isolate overflow-clip">
-        <div data-tool-panel className="relative isolate grid min-h-svh items-center motion-safe:sticky motion-safe:top-[var(--tool-pin-top,0px)]">
-          <div aria-hidden="true" className="pointer-events-none absolute top-0 left-[35%] -z-10 aspect-video w-[1920px] opacity-4">
-            {diagonalPattern.map(([name, left]) => <Art key={name} name={name} style={{ left }} className="absolute top-0 w-[20.76%]" />)}
-          </div>
-          <div className={`${container} grid items-center gap-10 py-[clamp(32px,6svh,72px)] lg:grid-cols-[.9fr_1.1fr] lg:gap-24`}>
-            <div data-reveal className="grid gap-5"><h2 className={display}>More tech.<br />Same complexity.</h2></div>
-            <ToolStack paused={backgroundPaused} />
-          </div>
-        </div>
-        <div aria-hidden="true" className="motion-safe:h-[85svh]" />
-      </section>
+      <Challenge />
 
       
 
