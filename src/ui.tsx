@@ -32,7 +32,7 @@ export function Link({ href, children, primary = false, accent = false }: { href
   return <a href={href} className={primary ? `${glowingCta} rounded-xl` : `${textLink} tertiary-fill ${accent ? 'text-ember' : ''}`}>{primary ? children : <span data-cta-label>{children}</span>}{primary && <Art name="309911382fa3807c.svg" className={`w-[18px] ${primaryArrow}`} />}</a>
 }
 
-export function SectionHeading({ title, href, label, approach = false }: { title: string; href?: string; label?: string; approach?: boolean }) {
+export function SectionHeading({ title, href, label, approach = false }: { title: ReactNode; href?: string; label?: string; approach?: boolean }) {
   return <header data-reveal className="relative mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:mb-16">
     <h2 className={`font-[family-name:'Geist:Light'] font-light leading-[1.08] tracking-[-.02em] ${approach ? 'max-w-[595px] text-[clamp(36px,3.89vw,56px)] text-[#f0eee9]' : 'max-w-[760px] text-[clamp(36px,3.47vw,49.92px)] text-chalk'}`}>{title}</h2>
     {href && label && <a href={href} className={ghost}>{label} <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>}

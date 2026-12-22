@@ -525,7 +525,7 @@ export default function App() {
       <Challenge />
 
       <Section n={4}>
-        <SectionHeading title="Understand the problem. Build what moves you forward." href="#solutions" label="Explore our solutions" />
+        <SectionHeading title={<>We put AI to work.<br />Where it matters most.</>} href="#solutions" label="Explore our solutions" />
         <div id="solutions" className="relative grid gap-[27px] md:grid-cols-3">
           <div aria-hidden="true" className="pointer-events-none absolute -inset-y-16 inset-x-0 bg-[radial-gradient(ellipse_at_40%_82%,#a73c1e28,transparent_66%)]" />
           {services.map((service, i) => <ServiceCard key={service[1]} service={service} i={i} />)}
