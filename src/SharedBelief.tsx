@@ -175,7 +175,7 @@ export default function SharedBelief() {
           <Mark tracked className="absolute origin-top-left text-[#eb5b27]" style={{ left: u(385), top: u(107), width: u(66), height: u(66) }} />
           <div className="absolute inset-0 grid place-content-center justify-items-center text-center">
             <h2 id="about-heading" data-title className="leading-[.95] font-light tracking-[-.035em]" style={{ fontSize: u(104) }}>{heading}</h2>
-            <div data-copy className="grid justify-items-center" style={{ marginTop: u(28), gap: u(10) }}>
+            <div data-copy className="grid justify-items-center" style={{ marginTop: u(28), gap: 28 }}>
               <p className="text-[#f0eee9]/75 whitespace-nowrap" style={{ fontSize: u(20), lineHeight: 1.45 }}>We bring people and organisations, business operations and<br />AI systems together to make businesses more capable.</p>
               {cta}
             </div>
@@ -191,7 +191,7 @@ export default function SharedBelief() {
       <div data-reveal className="grid gap-5">
         <h2 className="text-[clamp(52px,12vw,96px)] leading-[.95] font-light tracking-[-.035em]">{heading}</h2>
         <p className="max-w-[520px] text-lg leading-relaxed text-[#f0eee9]/75">{body}</p>
-        {cta}
+        <div className="mt-2">{cta}</div>
       </div>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         {['photo-desk', 'photo-team', 'people', 'operations', 'ai', 'photo-lead'].map((id, i) => {
