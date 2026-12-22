@@ -47,7 +47,6 @@ export default function FoundersReveal() {
     const pill = section.querySelector<HTMLElement>('[data-pill]')!
     const photos = [...section.querySelectorAll<HTMLElement>('[data-photo]')]
     const tags = [...section.querySelectorAll<HTMLElement>('[data-tag]')]
-    const cards = [...section.querySelectorAll<HTMLElement>('[data-card]')]
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     let raf = 0
 
@@ -92,11 +91,12 @@ export default function FoundersReveal() {
         }
         const m = mix(a, b, grow)
         Object.assign(photos[i].style, { left: `${m.x}px`, top: `${m.y}px`, width: `${m.w}px`, height: `${m.h}px` })
+        photos[i].style.setProperty('--shift', `${(phone ? 0 : 110 * sc) * (i ? 1 : -1)}px`)
 
         const t = tags[i]
         const fs = phone
-          ? { name: Math.min(26, W / 15), role: 15, area: 12, bio: 13, gap: 6, width: 0 }
-          : { name: 96 * sc, role: Math.max(16, 32 * sc), area: Math.max(12, 20 * sc), bio: Math.max(14, 16 * sc), gap: 21 * sc, width: 0 }
+          ? { name: Math.min(26, W / 15), role: 15, area: 12, bio: 13, gap: 6, width: W / 2 - 22 }
+          : { name: 96 * sc, role: Math.max(16, 32 * sc), area: Math.max(12, 20 * sc), bio: Math.max(14, 16 * sc), gap: 21 * sc, width: Math.max(200, 236 * sc) }
         Object.entries(fs).forEach(([key, v]) => t.style.setProperty(`--${key}`, `${v}px`))
         const edge = phone ? W / 2 + (i ? 10 : -10) : ox + f.edge * sc
         const ty = phone ? b.y - fs.name * .7 - fs.gap - 15 * 1.2 - 12 * 1.4 - 12 : base + 63 * sc
@@ -106,16 +106,6 @@ export default function FoundersReveal() {
         t.style.transform = `translateY(${(1 - reveal) * 24}px)`
         t.style.filter = reveal < 1 ? `blur(${(1 - reveal) * 6}px)` : ''
         t.style.visibility = reveal > 0 ? 'visible' : 'hidden'
-        // Bio card: left-aligned glass under the role, clear of the face; the portrait never moves.
-        const c = cards[i]
-        const cw = phone ? W - 24 : Math.max(250, 270 * sc)
-        const below = ty + t.offsetHeight + (phone ? 10 : 16)
-        c.style.width = `${cw}px`
-        // On short screens widen the card so it stays under the role instead of covering it.
-        if (!phone && below + c.offsetHeight > panel.h - 12) c.style.width = `${Math.min(360, cw * 1.35)}px`
-        c.style.left = `${phone ? 12 : ox + (i ? 740 : 420) * sc}px`
-        c.style.top = `${Math.max(8, Math.min(below, panel.h - c.offsetHeight - 12))}px`
-        c.style.visibility = reveal > .9 ? 'visible' : 'hidden'
       })
     }
     const queue = () => { if (!raf) raf = requestAnimationFrame(render) }
@@ -142,24 +132,21 @@ export default function FoundersReveal() {
       <div data-pill className="absolute overflow-hidden bg-[#eb5b27]"
         onPointerMove={e => { if (e.pointerType === 'mouse' && ready.current) setActive(half(e)) }}
         onPointerLeave={e => { if (e.pointerType === 'mouse') setActive(-1) }}
-        onPointerUp={e => { if (e.pointerType === 'mouse' || !ready.current || (e.target as HTMLElement).closest('a, [data-card]')) return; const h = half(e); setActive(a => a === h ? -1 : h) }}>
+        onPointerUp={e => { if (e.pointerType === 'mouse' || !ready.current || (e.target as HTMLElement).closest('a')) return; const h = half(e); setActive(a => a === h ? -1 : h) }}>
         {people.map((f, i) => <img key={f.key} data-photo src={asset(`about/founders/${f.key}-cutout.webp`)} alt={`Portrait of ${f.name}`} draggable={false}
-          className="absolute max-w-none select-none" />)}
+          className={`absolute max-w-none select-none motion-safe:transition-[translate,opacity] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.2,.8,.2,1)] ${active === i ? 'translate-x-(--shift) max-md:opacity-20' : ''}`} />)}
         {people.map((f, i) => {
-          const on = active === i
-          return <div key={f.key} data-tag className={`absolute grid motion-safe:transition-colors motion-safe:duration-500 ${f.side === 'right' ? 'justify-items-end text-right' : 'justify-items-start text-left'} ${on ? 'text-[#242424]' : 'text-[#f0eee9]'}`}>
+          const on = active === i, bio = founders[i].bio
+          return <div key={f.key} data-tag onFocus={() => setActive(i)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setActive(-1) }}
+            className={`absolute grid motion-safe:transition-colors motion-safe:duration-500 ${f.side === 'right' ? 'justify-items-end text-right' : 'justify-items-start text-left'} ${on ? 'text-[#242424]' : 'text-[#f0eee9]'}`}>
             <p className="font-[family-name:var(--medium)] text-(length:--name) leading-[.69] font-medium tracking-[-.01em] whitespace-nowrap">{f.name}</p>
             <p className={`${semibold} mt-(--gap) text-(length:--role) leading-[1.19] tracking-[-.01em] whitespace-nowrap`}>Co-founder</p>
             <p className={`${semibold} text-(length:--area) leading-[1.4] whitespace-nowrap opacity-72`}>{f.area}</p>
-          </div>
-        })}
-        {people.map((f, i) => {
-          const on = active === i
-          return <div key={f.key} data-card onFocus={() => setActive(i)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setActive(-1) }}
-            className={`absolute rounded-2xl border border-white/18 bg-[#242424]/62 bg-[linear-gradient(148.5deg,#fff2_7.7%,transparent_41.5%,transparent_66.9%,#fff1_92.3%)] p-[clamp(16px,1.4vw,20px)] text-[#f0eee9] shadow-[0_18px_44px_#0006,inset_0_1px_0_#fff5,inset_0_-1px_0_#fff1] backdrop-blur-[22px] backdrop-saturate-150 motion-safe:transition-[opacity,translate,filter] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(.2,.8,.2,1)] ${on ? 'translate-y-0 opacity-100 blur-none' : 'pointer-events-none translate-y-3 opacity-0 blur-[3px]'}`}>
-            {founders[i].bio.map((line, j) => <p key={line} className={`${light} ${j ? 'mt-2.5' : ''} text-[15px] leading-[1.5]`}>{line}</p>)}
-            <a href="https://www.linkedin.com/company/empowrd/" target="_blank" rel="noreferrer" aria-label={`${f.name} on LinkedIn`}
-              className={`${textLink} tertiary-fill mt-1 -mb-2 w-fit text-[#f0eee9]`}><span data-cta-label>LinkedIn</span></a>
+            <div className={`grid w-(--width) motion-safe:transition-[opacity,translate] motion-safe:duration-500 ${on ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'}`}>
+              {bio.map(line => <p key={line} className={`${light} mt-3 text-(length:--bio) leading-[1.45]`}>{line}</p>)}
+              <a href="https://www.linkedin.com/company/empowrd/" target="_blank" rel="noreferrer" aria-label={`${f.name} on LinkedIn`}
+                className={`${textLink} tertiary-fill mt-1 w-fit text-[#242424] ${f.side === 'right' ? 'justify-self-end' : ''}`}><span data-cta-label>LinkedIn</span></a>
+            </div>
           </div>
         })}
       </div>
