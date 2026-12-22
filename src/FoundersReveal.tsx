@@ -4,13 +4,13 @@ import { asset, textLink } from './ui'
 // About, founders (Saad's Figma "Founders & Leadership1" 465:35526 and "2" 465:35672, updated 2026-12-22).
 // Pinned: "Meet the [pill] people who started it all" with both founders in a small Blaze pill inside the line.
 // On scroll the pill grows into a full-width Blaze panel and the heading shrinks to one 44px line above it.
-// Hover, focus or tap on a founder's half: their text turns Obsidian, the portrait steps aside and the bio
+// Hover, focus or tap on a founder's half: their text turns Obsidian, the portrait shrinks a little and the bio
 // plus a LinkedIn link appear. Portraits are Saad's B&W cutouts from Figma, only scaled and cropped.
 // Founder bios (from the earlier founders section), shown on hover.
 const founders = [
   {
     name: 'Zoe Walters', role: 'Co-founder, People & Organisations', photo: 'about/founder-zoe.jpg',
-    bio: ['Nearly 30 years in HR, from coordinator to Chief People Officer, across sectors and organisations.', 'Understands workforce realities, organisational behaviour and the move from corporate leadership to building an independent business.'],
+    bio: ['Nearly 30 years in HR, from coordinator to Chief People Officer, across sectors and organisations.', 'Understands workforce realities, organisational behaviour and the transition from corporate leadership to building an independent business.'],
   },
   {
     name: 'Aman Singh', role: 'Co-founder, Systems & Execution', photo: 'about/founder-aman.jpg',
@@ -22,8 +22,8 @@ type Box = { x: number; y: number; w: number; h: number }
 const PILL_W = 237
 const PANEL = { w: 1440, h: 529 }
 const people = [
-  { key: 'zoe', name: 'Zoe Walters', area: 'People & Organisations', small: { x: 6, y: 16, w: 119, h: 134 }, large: { x: 130, w: 328, aspect: 610 / 541 }, side: 'right' as const, edge: 609 },
-  { key: 'aman', name: 'Aman Singh', area: 'Systems & Execution', small: { x: 98, y: 10, w: 134, h: 144.5 }, large: { x: 880, w: 362, aspect: 633 / 587 }, side: 'left' as const, edge: 740 },
+  { key: 'zoe', name: 'Zoe Walters', area: 'People & Organisations', small: { x: 6, y: 16, w: 119, h: 134 }, large: { x: 348, w: 328, aspect: 610 / 541 }, edge: 92, bioW: 300, shrink: .9 },
+  { key: 'aman', name: 'Aman Singh', area: 'Systems & Execution', small: { x: 98, y: 10, w: 134, h: 144.5 }, large: { x: 900, w: 362, aspect: 633 / 587 }, edge: 740, bioW: 236, shrink: .8 },
 ]
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -91,17 +91,17 @@ export default function FoundersReveal() {
         }
         const m = mix(a, b, grow)
         Object.assign(photos[i].style, { left: `${m.x}px`, top: `${m.y}px`, width: `${m.w}px`, height: `${m.h}px` })
-        photos[i].style.setProperty('--shift', `${(phone ? 0 : 110 * sc) * (i ? 1 : -1)}px`)
+        photos[i].style.setProperty('--shrink', `${phone ? .85 : f.shrink}`)
 
         const t = tags[i]
         const fs = phone
-          ? { name: Math.min(26, W / 15), role: 15, area: 12, bio: 13, gap: 6, width: W / 2 - 22 }
-          : { name: 96 * sc, role: Math.max(16, 32 * sc), area: Math.max(12, 20 * sc), bio: Math.max(14, 16 * sc), gap: 21 * sc, width: Math.max(200, 236 * sc) }
+          ? { name: Math.min(26, W / 15), role: 15, area: 12, bio: 13, gap: 6, width: W / 2 - 20 }
+          : { name: 96 * sc, role: Math.max(16, 32 * sc), area: Math.max(12, 20 * sc), bio: Math.max(14, 16 * sc), gap: 21 * sc, width: Math.max(190, f.bioW * sc) }
         Object.entries(fs).forEach(([key, v]) => t.style.setProperty(`--${key}`, `${v}px`))
-        const edge = phone ? W / 2 + (i ? 10 : -10) : ox + f.edge * sc
+        const edge = phone ? (i ? W / 2 + 8 : 12) : ox + f.edge * sc
         const ty = phone ? b.y - fs.name * .7 - fs.gap - 15 * 1.2 - 12 * 1.4 - 12 : base + 63 * sc
         t.style.top = `${ty}px`
-        if (f.side === 'right') { t.style.right = `${W - edge}px`; t.style.left = 'auto' } else { t.style.left = `${edge}px`; t.style.right = 'auto' }
+        t.style.left = `${edge}px`
         t.style.opacity = `${reveal}`
         t.style.transform = `translateY(${(1 - reveal) * 24}px)`
         t.style.filter = reveal < 1 ? `blur(${(1 - reveal) * 6}px)` : ''
@@ -134,18 +134,18 @@ export default function FoundersReveal() {
         onPointerLeave={e => { if (e.pointerType === 'mouse') setActive(-1) }}
         onPointerUp={e => { if (e.pointerType === 'mouse' || !ready.current || (e.target as HTMLElement).closest('a')) return; const h = half(e); setActive(a => a === h ? -1 : h) }}>
         {people.map((f, i) => <img key={f.key} data-photo src={asset(`about/founders/${f.key}-cutout.webp`)} alt={`Portrait of ${f.name}`} draggable={false}
-          className={`absolute max-w-none select-none motion-safe:transition-[translate,opacity] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.2,.8,.2,1)] ${active === i ? 'translate-x-(--shift) max-md:opacity-20' : ''}`} />)}
+          className={`absolute max-w-none select-none origin-bottom-right motion-safe:transition-[scale,opacity] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.2,.8,.2,1)] ${active === i ? 'scale-(--shrink) max-md:opacity-25' : ''}`} />)}
         {people.map((f, i) => {
           const on = active === i, bio = founders[i].bio
           return <div key={f.key} data-tag onFocus={() => setActive(i)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setActive(-1) }}
-            className={`absolute grid motion-safe:transition-colors motion-safe:duration-500 ${f.side === 'right' ? 'justify-items-end text-right' : 'justify-items-start text-left'} ${on ? 'text-[#242424]' : 'text-[#f0eee9]'}`}>
+            className={`absolute grid motion-safe:transition-colors motion-safe:duration-500 justify-items-start text-left ${on ? 'text-[#242424]' : 'text-[#f0eee9]'}`}>
             <p className="font-[family-name:var(--medium)] text-(length:--name) leading-[.69] font-medium tracking-[-.01em] whitespace-nowrap">{f.name}</p>
             <p className={`${semibold} mt-(--gap) text-(length:--role) leading-[1.19] tracking-[-.01em] whitespace-nowrap`}>Co-founder</p>
             <p className={`${semibold} text-(length:--area) leading-[1.4] whitespace-nowrap opacity-72`}>{f.area}</p>
             <div className={`grid w-(--width) motion-safe:transition-[opacity,translate] motion-safe:duration-500 ${on ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'}`}>
-              {bio.map(line => <p key={line} className={`${light} mt-3 text-(length:--bio) leading-[1.45]`}>{line}</p>)}
+              {bio.map(line => <p key={line} className="mt-3 font-[family-name:'Geist:Regular'] text-(length:--bio) leading-[1.5]">{line}</p>)}
               <a href="https://www.linkedin.com/company/empowrd/" target="_blank" rel="noreferrer" aria-label={`${f.name} on LinkedIn`}
-                className={`${textLink} tertiary-fill mt-1 w-fit text-[#242424] ${f.side === 'right' ? 'justify-self-end' : ''}`}><span data-cta-label>LinkedIn</span></a>
+                className={`${textLink} tertiary-fill mt-1 w-fit text-[#242424]`}><span data-cta-label>LinkedIn</span></a>
             </div>
           </div>
         })}
