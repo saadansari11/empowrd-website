@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import HumanByDesign from './HumanByDesign'
-import { CaseStudies, ServiceDiagram } from './HomeSections'
+import { CaseStudies } from './HomeSections'
 import Challenge from './Challenge'
 import Approach from './Approach'
 import SiteNav from './SiteNav'
@@ -172,61 +172,67 @@ function Eyebrow({ n, light = false }: { n: number; light?: boolean }) {
 }
 
 
-function ServiceCard({ service: [icon, title, description, diagram], i }: {
+const serviceLinks = { ai: 'enterprise-ai', workflow: 'workflow', growth: 'growth' } as const
+// Back-of-card copy. Enterprise uses its Solutions page line, since its old copy repeated Professional Services Growth.
+const serviceBacks = {
+  ai: 'We help leadership teams move AI from pilots into daily operations, with clear owners and measures.',
+} as const
+
+// Saad's "What we do card" (Figma 288:2311): dark glass front with the Blaze icon, Blaze back with the icon in Cloud Dancer.
+// It turns over like a physical card: on hover with a mouse, or with the View details button on touch and keyboard.
+function ServiceCard({ service: [icon, title, description, kind], i }: {
   service: (typeof services)[number]
   i: number
 }) {
-  const [flipped, setFlipped] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const flipped = pinned || hovered
   const frontButton = useRef<HTMLButtonElement>(null)
   const backButton = useRef<HTMLButtonElement>(null)
   const moveFocus = useRef(false)
   const detailsId = `service-details-${i + 1}`
-  const face = 'col-start-1 row-start-1 flex min-w-0 flex-col rounded-2xl border border-white/16 p-[clamp(20px,2.25vw,32px)] text-[#f0eee9] shadow-[0_14px_38px_#0005,inset_0_1px_0_#fff4,inset_0_-1px_0_#fff1] motion-safe:backface-hidden'
+  const face = 'col-start-1 row-start-1 flex min-w-0 flex-col rounded-2xl border border-white/16 p-[clamp(20px,2.25vw,32px)] text-[#f0eee9] motion-safe:backface-hidden'
   const heading = "font-[family-name:'Geist:Light'] text-[clamp(24px,2.5vw,30px)] leading-[1.15] font-light tracking-[-.01em] text-pretty"
+  const mark = (color: string) => <div aria-hidden="true" className="mb-auto flex justify-end pt-6">
+    <span className={`block h-[clamp(64px,6.5vw,93px)] w-[clamp(70px,7.1vw,102px)] mask-contain mask-right-top mask-no-repeat ${color}`} style={{ maskImage: `url(${asset(icon)})` }} />
+  </div>
   const toggle = () => {
     moveFocus.current = true
-    setFlipped((value) => !value)
+    setPinned((value) => !value)
   }
   useEffect(() => {
     if (!moveFocus.current) return
     moveFocus.current = false
-    const button = flipped ? backButton.current : frontButton.current
+    const button = pinned ? backButton.current : frontButton.current
     button?.focus({ preventScroll: true })
-  }, [flipped])
+  }, [pinned])
 
   return <article
     id={`service-${i + 1}`}
     data-reveal
     style={delay(i * 95)}
-    className="relative grid min-w-0 perspective-[950px] focus-within:z-10"
-    onKeyDown={(event) => { if (event.key === 'Escape' && flipped) { event.stopPropagation(); toggle() } }}
+    className="group/card relative grid min-w-0 perspective-[1400px] focus-within:z-10"
+    onPointerEnter={({ pointerType }) => { if (pointerType === 'mouse') setHovered(true) }}
+    onPointerLeave={({ pointerType }) => { if (pointerType === 'mouse') { setHovered(false); setPinned(false) } }}
+    onKeyDown={(event) => { if (event.key === 'Escape' && pinned) { event.stopPropagation(); toggle() } }}
   >
-    <div className={`grid min-h-[405px] motion-safe:transform-3d motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out lg:min-h-[440px] ${flipped ? 'motion-safe:rotate-y-180' : ''}`}>
+    <div className={`grid min-h-[405px] rounded-2xl shadow-[0_14px_38px_#0005] motion-safe:transform-3d motion-safe:transition-[transform,box-shadow] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.2,.85,.25,1.08)] lg:min-h-[440px] ${flipped ? 'shadow-[0_28px_60px_-12px_#eb5b2759] motion-safe:[transform:translateY(-6px)_rotateY(180deg)]' : 'motion-safe:[transform:rotateY(0deg)]'}`}>
       <div
         inert={flipped}
-        className={`${face} group/service relative isolate gap-2 bg-white/[.055] bg-[linear-gradient(148.5deg,#fff2_7.735%,transparent_41.547%,transparent_66.9%,#fff1_92.265%)] backdrop-blur-[24px] motion-safe:[--light-x:var(--pointer-x,50%)] motion-safe:[--light-y:var(--pointer-y,40%)] ${flipped ? 'motion-reduce:invisible' : ''}`}
-        onPointerMove={({ currentTarget, clientX, clientY, pointerType }) => {
-          if (flipped || pointerType === 'touch') return
-          const { left, top, width, height } = currentTarget.getBoundingClientRect()
-          if (!width || !height) return
-          currentTarget.style.setProperty('--pointer-x', `${(clientX - left) / width * 100}%`)
-          currentTarget.style.setProperty('--pointer-y', `${(clientY - top) / height * 100}%`)
-        }}
-        onPointerLeave={({ currentTarget }) => {
-          currentTarget.style.removeProperty('--pointer-x')
-          currentTarget.style.removeProperty('--pointer-y')
-        }}
+        className={`${face} relative isolate gap-5 bg-white/[.055] bg-[linear-gradient(148.5deg,#fff2_7.735%,transparent_41.547%,transparent_66.9%,#fff1_92.265%)] shadow-[inset_0_1px_0_#fff4,inset_0_-1px_0_#fff1] backdrop-blur-[24px] ${flipped ? 'motion-reduce:invisible' : ''}`}
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[radial-gradient(ellipse_at_var(--light-x,50%)_var(--light-y,40%),#ffad7940,#e65d2420_36%,transparent_72%)] opacity-0 motion-safe:transition-opacity motion-safe:duration-300 group-hover/service:opacity-100 group-has-[:focus-visible]/service:opacity-100" />
-        <div className="mb-auto pt-6"><Art name={icon} /></div>
-        <h3 className={`${heading} ${diagram === 'workflow' ? '' : 'max-w-[297px]'}`}>{title}</h3>
-        <button ref={frontButton} type="button" aria-label={`View details about ${title}`} aria-expanded={flipped} aria-controls={detailsId} onClick={toggle} className="tertiary-fill inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-base font-normal text-ember"><span data-cta-label>View details</span></button>
+        {mark('bg-[#eb5b27]')}
+        <h3 className={`${heading} ${kind === 'workflow' ? '' : 'max-w-[297px]'}`}>{title}</h3>
+        <button ref={frontButton} type="button" aria-label={`View details about ${title}`} aria-expanded={flipped} aria-controls={detailsId} onClick={toggle} className="tertiary-fill -mt-3 inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-base font-normal text-ember"><span data-cta-label>View details</span></button>
       </div>
-      <div id={detailsId} inert={!flipped} className={`${face} gap-3 bg-[#eb5b27] motion-safe:rotate-y-180 ${!flipped ? 'motion-reduce:invisible' : ''}`}>
-        <ServiceDiagram type={diagram} />
+      <div id={detailsId} inert={!flipped} className={`${face} gap-5 bg-[#eb5b27] shadow-[inset_0_1px_0_#fff5] motion-safe:rotate-y-180 ${!flipped ? 'motion-reduce:invisible' : ''}`}>
+        {mark('bg-[#f0eee9]')}
         <h3 className={heading}>{title}</h3>
-        <p className="font-[family-name:var(--regular)] text-base leading-[1.3] font-normal">{description}</p>
-        <button ref={backButton} type="button" aria-label={`Back to ${title} overview`} aria-expanded={flipped} aria-controls={detailsId} onClick={toggle} className="tertiary-fill -mb-3 inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-sm font-normal text-[#242424]"><span data-cta-label>Back to overview</span></button>
+        <p className="font-[family-name:var(--regular)] text-base leading-[1.35] font-normal">{kind in serviceBacks ? serviceBacks[kind as keyof typeof serviceBacks] : description}</p>
+        <div className="-my-2 flex flex-wrap items-center gap-x-6">
+          <a href={`#/solutions/${serviceLinks[kind]}`} className="tertiary-fill inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-sm font-normal text-[#f0eee9]"><span data-cta-label>Explore the service</span></a>
+          <button ref={backButton} type="button" aria-label={`Back to ${title} overview`} aria-expanded={flipped} aria-controls={detailsId} onClick={toggle} className="tertiary-fill inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-sm font-normal text-[#242424] [@media(hover:hover)]:hidden"><span data-cta-label>Back</span></button>
+        </div>
       </div>
     </div>
   </article>
