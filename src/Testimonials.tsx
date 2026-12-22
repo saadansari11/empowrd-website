@@ -1,37 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties, PointerEvent, RefObject } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 
-// "In their words." testimonials, rebuilt from the Figma layer "testimonial" (1440 x 1840) on the Home page.
-// Hover: 3D tilt towards the pointer plus a brand glow. The 4.9 rolls in like an odometer. On desktop the cards start as one stack that rides in the middle of the
-// screen and fan out to their places as you scroll; on smaller screens each card rises in when it scrolls into view.
-// All names, companies and the rating are placeholders.
+// "In their words." testimonials, after Saad's Figma frames "Cards (coded state) · Desktop 1441/1442" (2026-12-22).
+// When the section comes into view the stacked cards fan out into a row, then the row drifts as a slow endless carousel.
+// Hovering a card stops the carousel and the card tilts towards the pointer with a shine that follows it.
+// Touch: swipe the row. All names, companies and the rating are placeholders.
 
-type Tone = 'glow' | 'blazeFade' | 'cloud' | 'obsidianFade' | 'sheen' | 'cloudGlow'
-
-// Every card is the same size. Positions are on a 1440 x 900 board that scales to fit one screen,
-// so the whole fanned-out set is visible at once on desktop.
-const card = { w: 320, h: 310 }
-const reviews: { initials: string; name: string; role: string; quote: string; tone: Tone; x: number; y: number; tilt: number }[] = [
-  { initials: 'PR', name: 'Priya Raman', role: 'COO, Halden Logistics', quote: 'We cut 40 approval steps to 9. Nobody lost their job. Everyone got their Fridays back.', tone: 'glow', x: 100, y: 135, tilt: -3 },
-  { initials: 'SL', name: 'Sofia Lindqvist', role: 'COO, Tarn Manufacturing', quote: 'They talked to our floor managers before our board. It showed.', tone: 'cloud', x: 430, y: 165, tilt: 2 },
-  { initials: 'TI', name: 'Tomás Ibarra', role: 'Head of IT, Castell Insurance', quote: 'Clear scope, clear guardrails, no black boxes. Security signed off in one meeting.', tone: 'obsidianFade', x: 760, y: 125, tilt: -2.2 },
-  { initials: 'AK', name: 'Aisha Karim', role: 'CHRO, Meridian Health Partners', quote: 'They spent the first two weeks with our recruiters, not our data. That is why adoption stuck.', tone: 'cloud', x: 1080, y: 160, tilt: 3.4 },
-  { initials: 'MF', name: 'Marcus Feld', role: 'CFO, Norland Foods Group', quote: 'Month-end close went from eleven days to six. The agents do the matching. My team does the judgement.', tone: 'blazeFade', x: 265, y: 500, tilt: 2.6 },
-  { initials: 'DO', name: 'Daniel Osei', role: 'MD Commercial Banking, Brightwater Bank', quote: 'One workflow, live in nine weeks, measured in hours saved. Then we funded the next three.', tone: 'sheen', x: 595, y: 530, tilt: -2.4 },
-  { initials: 'EV', name: 'Elena Varga', role: 'Head of Professional Services, Kestrel Advisory', quote: 'Proposal turnaround dropped from five days to two. Our partners noticed before the numbers did.', tone: 'cloudGlow', x: 925, y: 500, tilt: 2.1 },
+const reviews = [
+  { initials: 'PR', name: 'Priya Raman', role: 'COO, Halden Logistics', quote: 'We cut 40 approval steps to 9. Nobody lost their job. Everyone got their Fridays back.' },
+  { initials: 'SL', name: 'Sofia Lindqvist', role: 'COO, Tarn Manufacturing', quote: 'They talked to our floor managers before our board. It showed.' },
+  { initials: 'TI', name: 'Tomás Ibarra', role: 'Head of IT, Castell Insurance', quote: 'Clear scope, clear guardrails, no black boxes. Security signed off in one meeting.' },
+  { initials: 'AK', name: 'Aisha Karim', role: 'CHRO, Meridian Health Partners', quote: 'They spent the first two weeks with our recruiters, not our data. That is why adoption stuck.' },
+  { initials: 'MF', name: 'Marcus Feld', role: 'CFO, Norland Foods Group', quote: 'Month-end close went from eleven days to six. The agents do the matching. My team does the judgement.' },
+  { initials: 'DO', name: 'Daniel Osei', role: 'MD Commercial Banking, Brightwater Bank', quote: 'One workflow, live in nine weeks, measured in hours saved. Then we funded the next three.' },
+  { initials: 'EV', name: 'Elena Varga', role: 'Head of Professional Services, Kestrel Advisory', quote: 'Proposal turnaround dropped from five days to two. Our partners noticed before the numbers did.' },
 ]
 
-// Brand colours only: Sunset Blaze #EB5B27, Obsidian #242424, Cloud Dancer #F0EEE9.
-const tones: Record<Tone, { card: string; text: string; role: string; mark: string }> = {
-  glow: { card: 'bg-[linear-gradient(150deg,#242424_34%,#eb5b27_150%)]', text: 'text-[#f0eee9]', role: 'text-[#f0eee9]/70', mark: 'bg-[#eb5b27] text-[#f0eee9]' },
-  blazeFade: { card: 'bg-[linear-gradient(180deg,#eb5b27_0%,#eb5b27_42%,#242424_100%)]', text: 'text-[#f0eee9]', role: 'text-[#f0eee9]/70', mark: 'bg-[#242424] text-[#f0eee9]' },
-  cloud: { card: 'bg-[#f0eee9] border border-[#242424]/10', text: 'text-[#242424]', role: 'text-[#242424]/65', mark: 'bg-[#242424] text-[#eb5b27]' },
-  obsidianFade: { card: 'bg-[linear-gradient(180deg,#242424_0%,#242424_42%,#f0eee9_100%)]', text: 'text-[#f0eee9]', role: 'text-[#242424]/65', mark: 'bg-[#eb5b27] text-[#f0eee9]' },
-  sheen: { card: 'bg-[linear-gradient(200deg,#f0eee92e,#f0eee900_45%),linear-gradient(#242424,#242424)]', text: 'text-[#f0eee9]', role: 'text-[#f0eee9]/70', mark: 'bg-[#f0eee9] text-[#242424]' },
-  cloudGlow: { card: 'bg-[radial-gradient(110%_120%_at_100%_100%,#eb5b2773,#eb5b2726_40%,#f0eee9_75%),linear-gradient(#f0eee9,#f0eee9)]', text: 'text-[#242424]', role: 'text-[#242424]/65', mark: 'bg-[#242424] text-[#f0eee9]' },
+// Card designs from Figma: flat brand colour with a large cropped logomark shape. Brand colours only.
+type Tone = 'dark' | 'cloud' | 'blaze'
+const toneOrder: Tone[] = ['dark', 'cloud', 'blaze', 'dark', 'blaze', 'cloud', 'blaze']
+const tones: Record<Tone, { card: string; role: string; mark: string; shine: string }> = {
+  dark: { card: 'bg-[#242424] text-[#f0eee9]', role: 'text-[#f0eee9]/70', mark: 'bg-[#eb5b27] text-[#f0eee9]', shine: '#ffffff40' },
+  cloud: { card: 'bg-[#f0eee9] text-[#242424]', role: 'text-[#242424]/70', mark: 'bg-[#eb5b27] text-[#f0eee9]', shine: '#eb5b272e' },
+  blaze: { card: 'bg-[#eb5b27] text-[#f0eee9]', role: 'text-[#f0eee9]/75', mark: 'bg-[#242424] text-[#f0eee9]', shine: '#ffffff45' },
 }
-
-const u = (px: number) => `calc(var(--u) * ${px})`
+const shapes: Record<Tone, { d: string; fill: string; opacity: number }> = {
+  dark: { fill: '#eb5b27', opacity: .3, d: 'M396.87 290.12L398.549 295.183L458.255 425.43L351.591 474.325L242.255 235.809L222.467 228.015C220.118 227.143 217.487 227.057 215.339 228.042C211.056 230.005 207.956 235.967 210.169 240.794L263.482 357.098L87.4005 289.93C85.051 289.057 82.4201 288.972 80.272 289.956C75.9889 291.92 73.4195 297.639 75.632 302.465L188.651 549.016L82.5375 597.659L-89.4485 222.472L-84.098 220.019L105.27 292.121L45.0749 160.806L50.969 158.105L396.87 290.12ZM270.121 511.67C235.817 527.395 194.391 512.006 178.666 477.702C162.941 443.398 178.078 401.438 212.382 385.713C246.686 369.988 288.653 385.122 304.624 419.963C320.595 454.804 304.962 495.699 270.121 511.67Z' },
+  cloud: { fill: '#eb5b27', opacity: .2, d: 'M296.153 766.13L289.282 769.149L114.703 869.942L32.1597 726.973L351.858 542.395L360.169 513.65C361.081 510.244 360.855 506.548 359.192 503.668C355.878 497.928 347.118 494.371 340.649 498.106L184.758 588.109L255.645 332.611C256.558 329.205 256.332 325.508 254.669 322.629C251.355 316.888 243.005 314.042 236.536 317.778L-93.933 508.574L-176.05 366.342L326.838 75.9998L330.979 83.1715L254.931 357.93L430.94 256.311L435.502 264.211L296.153 766.13ZM-30.8867 617.773C-57.433 571.794 -41.3337 511.738 4.64596 485.192C50.6256 458.645 111.396 474.32 137.942 520.3C164.489 566.28 148.819 627.059 102.119 654.021C55.42 680.983 -3.92471 664.473 -30.8867 617.773Z' },
+  blaze: { fill: '#f0eee9', opacity: .2, d: 'M195 143L199.818 143.53L330 143.53L330 250.124L91.6035 250.124L77.6741 263.514C76.0638 265.124 74.9969 267.264 74.9969 269.411C74.9969 273.691 78.7476 278.508 83.5718 278.508L199.818 278.508L77.6741 398.492C76.0638 400.102 74.9969 402.242 74.9969 404.389C74.9969 408.669 78.7476 412.956 83.5718 412.956L330 412.956L330 519L-45 519L-45 513.653L86.249 384.565L-44.9999 384.565L-44.9999 378.675L195 143ZM330 331.54C330 365.821 301.604 394.206 267.318 394.206C233.031 394.206 204.105 365.821 204.105 331.54C204.105 297.259 232.494 268.331 267.318 268.331C302.141 268.331 330 296.722 330 331.54Z' },
+}
 
 function useInView<T extends Element>(threshold = .2) {
   const ref = useRef<T>(null)
@@ -67,105 +64,103 @@ function Odometer({ value }: { value: string }) {
   </span>
 }
 
-function Review({ review, index, placed }: { review: (typeof reviews)[number]; index: number; placed: boolean }) {
-  const [ref, inView] = useInView<HTMLElement>(.15)
-  const seen = placed || inView
-  const tone = tones[review.tone]
-  const style: CSSProperties = placed
-    ? { left: u(review.x), top: u(review.y), width: u(card.w), height: u(card.h), padding: u(28), ['--tilt' as string]: `${review.tilt}deg`, zIndex: index + 1 }
-    : { ['--tilt' as string]: `${review.tilt * .4}deg` }
-  // Hover: the card tilts in 3D towards the pointer and a brand glow follows it.
-  const onMove = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const el = event.currentTarget
-    const r = el.getBoundingClientRect()
+
+function Card({ review, tone, copy, onHover }: { review: (typeof reviews)[number]; tone: Tone; copy: boolean; onHover: (on: boolean) => void }) {
+  const t = tones[tone], shape = shapes[tone]
+  const move = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return
+    const el = event.currentTarget, r = el.getBoundingClientRect()
     const x = (event.clientX - r.left) / r.width, y = (event.clientY - r.top) / r.height
-    el.style.setProperty('--tx', `${((.5 - y) * 14).toFixed(2)}deg`)
-    el.style.setProperty('--ty', `${((x - .5) * 16).toFixed(2)}deg`)
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.style.setProperty('--tx', `${still ? 0 : ((.5 - y) * 12).toFixed(2)}deg`)
+    el.style.setProperty('--ty', `${still ? 0 : ((x - .5) * 14).toFixed(2)}deg`)
     el.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`)
     el.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`)
   }
-  const onLeave = (event: PointerEvent<HTMLElement>) => {
-    event.currentTarget.style.setProperty('--tx', '0deg')
-    event.currentTarget.style.setProperty('--ty', '0deg')
-  }
-  return <figure ref={ref} data-review={placed ? index : undefined} onPointerMove={onMove} onPointerLeave={onLeave} style={{ ...style, transitionDelay: !placed && seen ? `${(index % 3) * 90}ms` : '0ms' }}
-    className={`group/review flex flex-col [transform:perspective(900px)_translate(var(--dx,0px),var(--dy,0px))_rotate(var(--dr,0deg))_rotateX(var(--tx))_rotateY(var(--ty))] justify-between rounded-3xl ${placed ? 'absolute' : 'relative p-7'} ${tone.card} ${tone.text} shadow-[0_18px_40px_#24242426]
-      [rotate:var(--r)] motion-safe:transition-[opacity,translate,rotate,scale,box-shadow,--tx,--ty] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.2,.7,.2,1)]
-      ${seen ? 'opacity-100 translate-y-0 [--r:var(--tilt)]' : 'opacity-0 motion-safe:translate-y-16 [--r:calc(var(--tilt)*2.2)] motion-reduce:[--r:var(--tilt)]'}
-      hover:z-50! hover:duration-300 hover:delay-0! hover:shadow-[0_0_0_1px_#eb5b2799,0_26px_70px_-14px_#eb5b27b3] motion-safe:hover:-translate-y-1.5`}>
-    <span aria-hidden="true" className={`pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 group-hover/review:opacity-100 ${review.tone === 'blazeFade' ? 'bg-[radial-gradient(circle_at_var(--gx,50%)_var(--gy,50%),#f0eee966,#f0eee900_55%)]' : 'bg-[radial-gradient(circle_at_var(--gx,50%)_var(--gy,50%),#eb5b2766,#eb5b2700_60%)]'}`} />
-    <blockquote className="relative leading-[1.18] tracking-[-.02em]" style={{ fontSize: placed ? u(21) : undefined }}>
-      <span aria-hidden="true" className="text-[#eb5b27]">“</span>{review.quote}
-    </blockquote>
-    <figcaption className="relative mt-6 flex items-center gap-3 leading-snug" style={{ fontSize: placed ? u(15) : undefined, gap: placed ? u(12) : undefined }}>
-      <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-lg font-medium ${tone.mark}`}
-        style={{ width: placed ? u(44) : 44, height: placed ? u(44) : 44 }}>{review.initials}</span>
-      <span><strong className="block font-medium">{review.name}</strong><span className={tone.role} style={{ fontSize: placed ? u(13) : undefined }}>{review.role}</span></span>
+  return <figure aria-hidden={copy || undefined}
+    onPointerEnter={(e) => { if (e.pointerType === 'mouse') onHover(true) }}
+    onPointerMove={move}
+    onPointerLeave={(e) => { e.currentTarget.style.setProperty('--tx', '0deg'); e.currentTarget.style.setProperty('--ty', '0deg'); if (e.pointerType === 'mouse') onHover(false) }}
+    className={`group/card relative flex size-full flex-col justify-between overflow-hidden rounded-3xl p-7 shadow-[0_18px_40px_#24242426] [transform:perspective(900px)_rotateX(var(--tx,0deg))_rotateY(var(--ty,0deg))] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] hover:shadow-[0_28px_60px_-12px_#24242459] ${t.card}`}>
+    <svg aria-hidden="true" viewBox="0 0 320 425" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 size-full"><path d={shape.d} fill={shape.fill} opacity={shape.opacity} /></svg>
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" style={{ background: `radial-gradient(circle at var(--gx,50%) var(--gy,50%), ${t.shine}, transparent 48%)` }} />
+    <blockquote className="relative text-[clamp(18px,1.46vw,21px)] leading-[1.19] tracking-[-.01em]">“{review.quote}</blockquote>
+    <figcaption className="relative flex items-center gap-3 text-[15px] leading-snug">
+      <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-lg font-medium ${t.mark}`}>{review.initials}</span>
+      <span><strong className="block font-medium">{review.name}</strong><span className={`text-[13px] ${t.role}`}>{review.role}</span></span>
     </figcaption>
   </figure>
 }
 
-// Scroll-driven fan-out: 0 = all cards stacked in the middle of the board, 1 = every card in its spot.
-function useFanOut(field: RefObject<HTMLDivElement | null>, active: boolean) {
+// The row: 7 cards plus a copy so it loops seamlessly. Positions are set every frame.
+function Carousel() {
+  const track = useRef<HTMLDivElement>(null)
+  const slots = useRef<(HTMLDivElement | null)[]>([])
+  const hover = useRef(false)
   useEffect(() => {
-    const el = field.current
-    if (!active || !el) return
+    const el = track.current
+    if (!el) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const figures = [...el.querySelectorAll<HTMLElement>('[data-review]')]
-    const n = figures.length
-    let frame = 0
+    const n = reviews.length, total = n * 2
+    let fan = reduce.matches ? 1 : 0, fanning = false, seen = false
+    let scroll = 0, speed = 0, frame = 0, last = performance.now()
+    let drag: { x: number; scroll: number; id: number } | null = null
     const ease = (t: number) => 1 - Math.pow(1 - t, 3)
-    const update = () => {
-      frame = 0
-      const box = el.getBoundingClientRect()
-      const wrap = (el.parentElement!.parentElement as HTMLElement).getBoundingClientRect()
-      const vh = window.innerHeight
-      const unit = box.width / 1440
-      // The board pins full screen; the cards fan out over that pinned stretch.
-      const travel = wrap.height - vh
-      const raw = travel > 0 ? -wrap.top / travel : 1
-      const p = reduce.matches ? 1 : Math.min(1, Math.max(0, (raw - .08) / .84))
-      // The stack sits in the middle of the board.
-      const pileX = 720 * unit
-      const pileY = 470 * unit
-      figures.forEach((figure) => {
-        const i = Number(figure.dataset.review)
-        const r = reviews[i]
-        const order = n - 1 - i // the top card of the stack leaves first
-        const t = ease(Math.min(1, Math.max(0, (p - order * .07) / (1 - (n - 1) * .07))))
-        const cx = (r.x + card.w / 2) * unit, cy = (r.y + card.h / 2) * unit
-        const ox = (i - (n - 1) / 2) * 7 * unit, oy = (i - (n - 1) / 2) * -6 * unit
-        figure.style.setProperty('--dx', `${((pileX + ox - cx) * (1 - t)).toFixed(1)}px`)
-        figure.style.setProperty('--dy', `${((pileY + oy - cy) * (1 - t)).toFixed(1)}px`)
-        figure.style.setProperty('--dr', `${(((i % 2 ? 1 : -1) * (2 + i * .8) - r.tilt) * (1 - t)).toFixed(2)}deg`)
+    const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting && !seen) { seen = true; fanning = true } }, { threshold: .45 })
+    watch.observe(el)
+    const tick = (now: number) => {
+      const dt = Math.min(.05, (now - last) / 1000)
+      last = now
+      const W = el.clientWidth, s = W < 640 ? .86 : 1, cw = 320 * s, gap = 38 * s, step = cw + gap, loop = total * step
+      if (fanning) { fan = Math.min(1, fan + dt / 1.6); if (fan >= 1) fanning = false }
+      // The drift eases to a stop on hover or while dragging and eases back up afterwards.
+      const target = fan >= 1 && !hover.current && !drag && !reduce.matches ? 34 * s : 0
+      speed += (target - speed) * Math.min(1, dt * 2.5)
+      scroll += speed * dt
+      const centre = (W - cw) / 2, start = centre - 3 * step // card 3 sits in the middle once fanned out
+      const pileStart = (W - (cw + (n - 1) * 48 * s)) / 2
+      slots.current.forEach((slot, k) => {
+        if (!slot) return
+        const row = ((((k * step - scroll) % loop) + loop) % loop) + start - (start > 0 ? Math.ceil(start / step) * step : 0)
+        let x = row, o = 1
+        if (fan < 1) {
+          if (k < n) {
+            const t = ease(Math.min(1, Math.max(0, (fan - (n - 1 - k) * .06) / (1 - (n - 1) * .06))))
+            const pile = pileStart + k * 48 * s
+            x = pile + (row - pile) * t
+          } else o = fan
+        }
+        slot.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`
+        slot.style.opacity = String(o)
+        slot.style.width = `${cw}px`
+        slot.style.height = `${425 * s}px`
       })
+      frame = requestAnimationFrame(tick)
     }
-    const queue = () => { if (!frame) frame = requestAnimationFrame(update) }
-    window.addEventListener('scroll', queue, { passive: true })
-    window.addEventListener('resize', queue)
-    reduce.addEventListener('change', queue)
-    update()
+    frame = requestAnimationFrame(tick)
+    const down = (e: PointerEvent) => { if (e.pointerType === 'mouse' && e.button !== 0) return; drag = { x: e.clientX, scroll, id: e.pointerId }; fan = 1; fanning = false }
+    const moveDrag = (e: PointerEvent) => { if (drag && e.pointerId === drag.id) scroll = drag.scroll - (e.clientX - drag.x) }
+    const up = (e: PointerEvent) => { if (drag && e.pointerId === drag.id) drag = null }
+    el.addEventListener('pointerdown', down)
+    window.addEventListener('pointermove', moveDrag)
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', up)
     return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', queue)
-      window.removeEventListener('resize', queue)
-      reduce.removeEventListener('change', queue)
+      cancelAnimationFrame(frame); watch.disconnect()
+      el.removeEventListener('pointerdown', down)
+      window.removeEventListener('pointermove', moveDrag)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', up)
     }
-  }, [field, active])
+  }, [])
+  return <div ref={track} className="relative h-[calc(425px*.86+80px)] touch-pan-y select-none sm:h-[505px]" aria-roledescription="carousel" aria-label="Client reviews">
+    {[...reviews, ...reviews].map((review, k) => <div key={k} ref={(node) => { slots.current[k] = node }} className="absolute top-6 left-0 will-change-transform" style={{ zIndex: k < reviews.length ? k + 1 : 0 }}>
+      <Card review={review} tone={toneOrder[k % reviews.length]} copy={k >= reviews.length} onHover={(on) => { hover.current = on }} />
+    </div>)}
+  </div>
 }
 
 export default function Testimonials() {
-  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)')
-    const onChange = () => setWide(query.matches)
-    query.addEventListener('change', onChange)
-    return () => query.removeEventListener('change', onChange)
-  }, [])
-  const field = useRef<HTMLDivElement>(null)
-  useFanOut(field, wide)
-
   return <section aria-labelledby="reviews-heading" className="overflow-clip bg-[#f0eee9] text-[#242424]">
     <div className="mx-auto w-full max-w-[1440px] px-[clamp(24px,5.56vw,80px)] pt-[clamp(64px,8.3vw,120px)]">
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_auto]">
@@ -180,18 +175,6 @@ export default function Testimonials() {
         </div>
       </div>
     </div>
-    {wide
-      ? <div className="relative mx-auto w-full max-w-[1440px] [container-type:inline-size]">
-        <div className="h-[190svh] motion-reduce:h-auto">
-        <div className="sticky top-0 flex h-svh items-center [--u:min(calc(100cqw/1440),calc(100svh/900))] motion-reduce:static">
-        <div ref={field} className="relative mx-auto" style={{ width: u(1440), height: u(900) }}>
-          {reviews.map((review, i) => <Review key={review.name} review={review} index={i} placed />)}
-        </div>
-        </div>
-        </div>
-      </div>
-      : <div className="mx-auto grid w-full max-w-[1440px] gap-6 px-[clamp(24px,5.56vw,80px)] pt-14 pb-[clamp(64px,8.3vw,120px)] text-[22px] md:grid-cols-2">
-        {reviews.map((review, i) => <Review key={review.name} review={review} index={i} placed={false} />)}
-      </div>}
+    <div className="pt-[clamp(32px,4vw,56px)] pb-[clamp(48px,6vw,96px)]"><Carousel /></div>
   </section>
 }
