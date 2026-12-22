@@ -93,7 +93,7 @@ function Philosophy() {
 
 function Team() {
   return <section id="about-team" className="relative isolate overflow-clip">
-    <div className={`${container} pb-[clamp(76px,8.9vw,128px)]`}>
+    <div className={`${container} ${padding}`}>
       <SectionHeading title="The people behind the work." href="#/about/careers" label="Join the team" />
       <div className="grid auto-rows-fr grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
         {team.map(([photo, name, role], i) => <article key={photo} data-reveal style={delay(i * 80)} className={`${glassCard} group flex h-full flex-col overflow-hidden text-[#f0eee9]`}>
