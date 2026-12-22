@@ -162,7 +162,7 @@ export default function SharedBelief() {
           <div className="absolute inset-0 grid place-content-center justify-items-center text-center">
             <h2 id="about-heading" data-title className="leading-[.95] font-light tracking-[-.035em]" style={{ fontSize: u(104) }}>{heading}</h2>
             <div data-copy className="grid justify-items-center" style={{ marginTop: u(28), gap: u(10) }}>
-              <p className="text-[#f0eee9]/75 text-balance" style={{ fontSize: u(20), maxWidth: u(520), lineHeight: 1.45 }}>{body}</p>
+              <p className="text-[#f0eee9]/75 whitespace-nowrap" style={{ fontSize: u(20), lineHeight: 1.45 }}>We bring people and organisations, business operations and<br />AI systems together to make businesses more capable.</p>
               {cta}
             </div>
           </div>
