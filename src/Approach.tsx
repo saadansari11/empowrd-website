@@ -15,36 +15,53 @@ const steps = [
   { title: 'Implement & Evolve.', body: 'We put the systems live, bring your people with us and keep improving.', Widget: Implement },
 ]
 
+// Saad's layout (Figma 454:2375): the steps stack on the left, one large panel on the right plays the active step's widget.
+// Hovering or focusing a step (or tapping it) makes it active; its widget restarts from the beginning.
 export default function Approach() {
-  return <div className="relative">
-    <div className="grid border-t border-white/10 md:grid-cols-3">
-      {steps.map((step, i) => <Step key={step.title} i={i} {...step} />)}
+  const [active, setActive] = useState(0)
+  const [play, setPlay] = useState(0)
+  const panel = useRef<HTMLDivElement>(null)
+  const [run, setRun] = useState(false)
+  useEffect(() => {
+    const el = panel.current
+    if (!el) return
+    const watch = new IntersectionObserver(([entry]) => setRun(entry.isIntersecting), { threshold: .3 })
+    watch.observe(el)
+    return () => watch.disconnect()
+  }, [])
+  const pick = (i: number) => {
+    if (i === active) return
+    setActive(i)
+    setPlay((n) => n + 1)
+  }
+  const { Widget } = steps[active]
+  return <div data-reveal className="relative grid border-y border-dashed border-white/12 md:grid-cols-[594fr_686fr]">
+    <div className="grid content-start md:border-r md:border-white/10">
+      {steps.map((step, i) => <button
+        key={step.title}
+        type="button"
+        aria-pressed={active === i}
+        aria-controls="approach-panel"
+        onPointerEnter={({ pointerType }) => { if (pointerType === 'mouse') pick(i) }}
+        onFocus={() => pick(i)}
+        onClick={() => pick(i)}
+        className={`group grid cursor-default gap-4 py-[clamp(20px,2.2vw,28px)] pr-6 text-left outline-none ${i ? 'border-t border-dashed border-white/12' : ''} md:min-h-[190px] md:content-start`}
+      >
+        <span className={`grid max-w-[380px] gap-4 transition-opacity duration-500 ease-out ${active === i ? 'opacity-100' : 'opacity-20 group-hover:opacity-40 group-focus-visible:opacity-60'}`}>
+          <span className="font-[family-name:'Gelasio:Regular'] text-[clamp(32px,2.8vw,40px)] leading-[1.15] tracking-[-.01em] text-[#f0eee9] group-focus-visible:underline group-focus-visible:decoration-[#eb5b27] group-focus-visible:underline-offset-8">{step.title}</span>
+          <span className="font-[family-name:'Geist:Light'] text-[17px] leading-[1.5] font-light text-pretty text-[#f0eee9]/60">{step.body}</span>
+        </span>
+      </button>)}
+    </div>
+    <div id="approach-panel" ref={panel} aria-live="polite" className="relative overflow-hidden border-t border-dashed border-white/12 md:min-h-[570px] md:overflow-visible md:border-t-0">
+      <span className="sr-only">{steps[active].title} {steps[active].body}</span>
+      <div key={play} data-run={run} aria-hidden="true" className="approach relative aspect-[400/320] w-full animate-[approach-swap_.6s_cubic-bezier(.2,.8,.2,1)_both] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-auto motion-reduce:animate-none">
+        <Widget />
+      </div>
     </div>
   </div>
 }
 
-// Each widget loops only while it is on screen, so stacked mobile widgets start when they are reached.
-function Step({ title, body, Widget, i }: (typeof steps)[number] & { i: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [run, setRun] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const watch = new IntersectionObserver(([entry]) => setRun(entry.isIntersecting), { threshold: .35 })
-    watch.observe(el)
-    return () => watch.disconnect()
-  }, [])
-  return <article data-reveal style={{ '--delay': `${i * 120}ms` } as CSSProperties} className={`relative grid content-start ${i ? 'border-t border-dashed border-white/12 md:border-t-0 md:border-l' : ''}`}>
-    <div ref={ref} data-run={run} aria-hidden="true" className="approach relative aspect-[400/320] w-full overflow-hidden">
-      <Widget />
-    </div>
-    <p className="px-[clamp(20px,3.3vw,48px)] pt-6 pb-10 font-[family-name:'Geist:Light'] text-[17px] leading-[1.5] font-light text-pretty text-[#f0eee9]/60 md:pb-4">
-      <span className="text-[#f0eee9]">{title}</span> {body}
-    </p>
-  </article>
-}
-
-// Diagnose: rings, dashed crosshairs, a sweep that turns every 4.8s, and blips that light up as it passes.
 const cx = 200, cy = 196, sweepMs = 4800
 const polar = (deg: number, r: number) => [cx + r * Math.sin(deg * Math.PI / 180), cy - r * Math.cos(deg * Math.PI / 180)]
 const wedge = Array.from({ length: 14 }, (_, i) => {
@@ -82,14 +99,14 @@ function Radar() {
     {blips.map(({ deg, r, label }) => {
       const [x, y] = polar(deg, r)
       const ms = { animationDelay: `${(deg / 360) * sweepMs}ms`, animationDuration: `${sweepMs}ms` }
-      const left = x > 240
+      const left = x > 290
       const w = label ? label.length * 6.3 + 20 : 0
       return <g key={deg}>
         <circle className="radar-ping" style={{ ...ms, transformOrigin: `${x}px ${y}px` }} cx={x} cy={y} r="10" fill="none" stroke={blaze} />
         <circle className="radar-blip" style={ms} cx={x} cy={y} r="3.5" fill={blaze} />
         {label && <g transform={`translate(${left ? x - 10 - w : x + 10} ${y - 11})`}>
           <rect width={w} height="22" rx="5" fill="#242424" stroke={blaze} strokeOpacity=".45" />
-          <text className={`radar-blip ${mono}`} style={ms} x="10" y="14.5" fill={cloud} fontSize="10.5">{label}</text>
+          <text className={`radar-blip ${mono}`} style={ms} x="10" y="11.5" dominantBaseline="middle" fill={cloud} fontSize="10.5">{label}</text>
         </g>}
       </g>
     })}
