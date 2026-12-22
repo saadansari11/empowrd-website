@@ -17,18 +17,6 @@ const principles = [
   ['6c1a2708a715fb23.svg', 'Measured outcomes', 'Agree what success looks like, then measure it in the work.'],
 ]
 
-// Founder bios from the earlier founders section. Not shown since Saad's pinned founders reveal (FoundersReveal.tsx); kept for when a home for them is decided.
-export const founders = [
-  {
-    name: 'Zoe Walters', role: 'Co-founder, People & Organisations', photo: 'about/founder-zoe.jpg',
-    bio: ['Nearly 30 years in HR, from coordinator to Chief People Officer, across sectors and organisations.', 'Understands workforce realities, organisational behaviour and the move from corporate leadership to building an independent business.'],
-  },
-  {
-    name: 'Aman Singh', role: 'Co-founder, Systems & Execution', photo: 'about/founder-aman.jpg',
-    bio: ['Brings operations, business-building, AI systems and commercial thinking.', 'Understands the capacity ceiling of a founder-led business and the difference between building a tool and changing how work gets done.'],
-  },
-]
-
 // Placeholder team: names and roles to be replaced with the real team.
 const team = [
   ['team-1.jpg', 'Team member', 'Workflow Designer'],
