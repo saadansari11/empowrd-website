@@ -64,9 +64,17 @@ export default function BeliefOrbit() {
         const font = lerp(phone ? 18 : 22, phone ? 13 : 15, fin)
         labels[i].style.cssText = `left:${x}px;top:${y}px;font-size:${font}px;transform:translate(calc(${-100 * side}% + ${(1 - 2 * side) * (size / 2 + 12)}px),-50%);opacity:${.3 + .7 * lit[i]}`
       })
+      // Entries build a stack under the heading: the newest at full strength, earlier ones dimmed above it.
+      // On phones and short screens only the newest keeps its line; earlier ones fold to their title.
+      const compact = phone || innerHeight < 800
       lines.forEach((l, i) => {
-        const o = i === active ? clamp(1 - close * 3) : 0
-        l.style.opacity = `${o}`; l.style.transform = `translateY(${(1 - (i === active ? 1 : 0)) * 8}px)`
+        const shown = still ? 0 : lit[i], newest = i === active
+        const o = shown * (newest ? 1 : .4) * clamp(1 - close * 2.5)
+        l.style.opacity = `${o}`
+        l.style.transform = `translateY(${(1 - shown) * 14}px)`
+        l.style.filter = `blur(${close * 4}px)`
+        const fold = l.lastElementChild as HTMLElement
+        fold.style.gridTemplateRows = compact && !newest ? '0fr' : '1fr'
       })
       comma.style.opacity = `${close}`
       closing.style.opacity = `${close}`; closing.style.transform = `translateY(${(1 - close) * 24}px)`
@@ -85,9 +93,20 @@ export default function BeliefOrbit() {
 
   return <section ref={wrap} id="about-belief" aria-label="How we work" className="relative bg-[#f0eee9] text-[#242424] motion-safe:h-[460svh]">
     <div className="top-0 grid h-svh min-h-[620px] overflow-clip motion-safe:sticky">
-      <div className={`${container} grid grid-rows-[auto_1fr_auto] gap-6 pt-[clamp(112px,16vh,150px)] pb-[clamp(56px,9vh,110px)] lg:grid-cols-[minmax(0,560px)_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-10`}>
-        <h2 className={`${statement} lg:col-start-1 lg:row-start-1`}>We identify what's holding your business back<span data-comma className="opacity-0">,</span></h2>
-        <div data-diagram className="relative min-h-[300px] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div className={`${container} grid grid-rows-[auto_1fr] gap-6 pt-[clamp(112px,16vh,150px)] pb-[clamp(40px,7vh,96px)] lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-x-10`}>
+        <div className="grid content-start gap-[clamp(28px,4.5vh,48px)] lg:row-span-2">
+          <h2 className={statement}>We identify what's holding your business back<span data-comma className="opacity-0">,</span></h2>
+          <div className="grid">
+            <ol className="col-start-1 row-start-1 grid content-start gap-[clamp(14px,2.4vh,24px)]">
+              {items.map(it => <li key={it.label} data-line className="grid opacity-0 motion-safe:transition-[opacity,transform,grid-template-rows] motion-safe:duration-500 motion-safe:ease-out">
+                <span className="text-[15px] leading-5 font-medium">{it.label}</span>
+                <span className="grid overflow-hidden motion-safe:transition-[grid-template-rows] motion-safe:duration-500"><span className={`${light} min-h-0 max-w-[440px] pt-1.5 text-[17px] leading-[26px] text-[#242424]/70`}>{it.line}</span></span>
+              </li>)}
+            </ol>
+            <p data-closing className={`${statement} col-start-1 row-start-1 max-w-[520px] self-start opacity-0`}>Then design <span className={`${italic} text-[#eb5b27]`}>intelligent systems</span> around the way your people actually work.</p>
+          </div>
+        </div>
+        <div data-diagram className="relative min-h-[260px] lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <svg className="absolute inset-0 size-full overflow-visible" aria-hidden="true"><circle data-ring fill="none" stroke="#242424" strokeWidth="1" /></svg>
           <div data-disc className="absolute grid -translate-1/2 place-items-center rounded-full bg-[#eb5b27] text-[#f0eee9]">
             <svg viewBox="41 41 66.5 66.5" fill="currentColor" aria-hidden="true" className="w-[27%]">
@@ -99,10 +118,6 @@ export default function BeliefOrbit() {
             <span data-dot className="absolute -translate-1/2 rounded-full bg-[#eb5b27]" />
             <span data-label className="absolute leading-none whitespace-nowrap">{it.label}</span>
           </span>)}
-        </div>
-        <div className="relative grid self-end lg:col-start-1 lg:row-start-2">
-          {items.map(it => <p key={it.label} data-line className={`${light} col-start-1 row-start-1 max-w-[440px] self-end text-[17px] leading-[30px] text-[#242424]/70 opacity-0 motion-safe:transition-[opacity,transform] motion-safe:duration-500`}>{it.line}</p>)}
-          <p data-closing className={`${statement} col-start-1 row-start-1 max-w-[520px] self-end opacity-0`}>Then design <span className={`${italic} text-[#eb5b27]`}>intelligent systems</span> around the way your people actually work.</p>
         </div>
       </div>
     </div>
