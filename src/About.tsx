@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Art, SectionHeading, Selection, asset, container, delay, display, ghost, glassCard, italic, padding, primaryArrow, textLink } from './ui'
 import BeliefOrbit from './BeliefOrbit'
 import FoundersReveal from './FoundersReveal'
@@ -18,11 +18,12 @@ const principles = [
 ]
 
 // Placeholder team: names and roles to be replaced with the real team.
+// SAMPLE team: names and roles are placeholders until the real team is confirmed. Photos are brand shoot crops.
 const team = [
-  ['team-1.jpg', 'Team member', 'Workflow Designer'],
-  ['team-2.jpg', 'Team member', 'Organisational Psychologist'],
-  ['team-3.jpg', 'Team member', 'AI Systems Lead'],
-  ['team-4.jpg', 'Team member', 'Delivery Manager'],
+  ['team-1.jpg', 'Rohan Mehta', 'Workflow Designer'],
+  ['team-2.jpg', 'Mina Park', 'Organisational Psychologist'],
+  ['team-3.jpg', 'Leo Fernandes', 'AI Systems Lead'],
+  ['team-4.jpg', 'Hana Sato', 'Delivery Manager'],
 ]
 
 // Logomark path from Saad's Figma hero (About page, node 383:33741), 1527 x 1232.
@@ -92,19 +93,34 @@ function Philosophy() {
 }
 
 function Team() {
+  // After Saad's reference: a full-width list with thin rules, one portrait beside it. Hover, focus or tap a
+  // row to fill it Sunset Blaze, nudge the name and swap the portrait. On phones the portrait opens in the row.
+  const [active, setActive] = useState(0)
   return <section id="about-team" className="relative isolate overflow-clip">
     <div className={`${container} ${padding}`}>
       <SectionHeading title="The people behind the work." href="#/about/careers" label="Join the team" />
-      <div className="grid auto-rows-fr grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-        {team.map(([photo, name, role], i) => <article key={photo} data-reveal style={delay(i * 80)} className={`${glassCard} group flex h-full flex-col overflow-hidden text-[#f0eee9]`}>
-          <div className="aspect-[4/5] overflow-hidden">
-            <img src={asset(`about/${photo}`)} alt={`${name}, ${role}`} loading="lazy" className="size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.04]" />
-          </div>
-          <div className="flex flex-1 flex-col gap-1 p-[clamp(16px,1.7vw,24px)]">
-            <h3 className="text-lg leading-tight">{name}</h3>
-            <p className="text-sm leading-snug text-[#f0eee9]/65">{role}</p>
-          </div>
-        </article>)}
+      <div className="grid items-start gap-[clamp(24px,3.3vw,48px)] lg:grid-cols-[minmax(0,1fr)_clamp(300px,27vw,388px)]">
+        <ul className="border-t border-[#f0eee9]/16">
+          {team.map(([photo, name, role], i) => {
+            const on = active === i
+            return <li key={photo} className="border-b border-[#f0eee9]/16">
+              <button type="button" aria-pressed={on} onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(i) }} onFocus={() => setActive(i)} onClick={() => setActive(i)}
+                className={`relative grid w-full cursor-pointer grid-cols-1 items-center gap-1 px-[clamp(16px,1.7vw,24px)] py-[clamp(20px,2.3vw,32px)] text-left outline-none motion-safe:transition-colors motion-safe:duration-500 focus-visible:ring-2 focus-visible:ring-[#f0eee9] sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] sm:gap-6 ${on ? 'bg-[#eb5b27] text-[#242424]' : 'text-[#f0eee9] hover:bg-[#f0eee9]/[.04]'}`}>
+                <span className={`font-[family-name:var(--regular)] text-[clamp(26px,2.8vw,40px)] leading-[1.1] tracking-[-.02em] whitespace-nowrap motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(.2,.8,.2,1)] ${on ? 'translate-x-3' : ''}`}>{name}</span>
+                <span className={`text-[15px] leading-snug sm:text-base ${on ? 'text-[#242424]/80' : 'text-[#f0eee9]/60'}`}>({role})</span>
+              </button>
+              <div className={`grid lg:hidden motion-safe:transition-[grid-template-rows] motion-safe:duration-500 ${on ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+                <div className="min-h-0 overflow-hidden">
+                  <img src={asset(`about/${photo}`)} alt={`${name}, ${role}`} loading="lazy" className="my-4 aspect-[4/5] w-[min(100%,320px)] rounded-2xl object-cover" />
+                </div>
+              </div>
+            </li>
+          })}
+        </ul>
+        <div className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl bg-[#f0eee9]/[.04] lg:block">
+          {team.map(([photo, name, role], i) => <img key={photo} src={asset(`about/${photo}`)} alt={active === i ? `${name}, ${role}` : ''} aria-hidden={active !== i} loading="lazy"
+            className={`absolute inset-0 size-full object-cover motion-safe:transition-[opacity,scale] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(.2,.8,.2,1)] ${active === i ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'}`} />)}
+        </div>
       </div>
     </div>
   </section>
