@@ -21,7 +21,7 @@ import { asset, container, padding, display, italic, mono, medium, grid, ctaBase
 const HeroObject = lazy(() => import('./HeroObject'))
 
 const sections = [
-  ['home', 'Home'], ['challenge', 'The business challenge'], ['about', 'About Empowrd'],
+  ['home', 'Home'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
   ['belief', 'Our belief'], ['services', 'What we do'], ['approach', 'Our approach'],
   ['human', 'Human by Design'], ['work', 'Our work'], ['contact', 'Start a conversation'],
 ]
@@ -527,6 +527,8 @@ export default function App() {
     {page === 'home' && <main>
       <Hero />
 
+      <SharedBelief />
+
       <section id="challenge" className="relative isolate overflow-clip">
         <div data-tool-panel className="relative isolate grid min-h-svh items-center motion-safe:sticky motion-safe:top-[var(--tool-pin-top,0px)]">
           <div aria-hidden="true" className="pointer-events-none absolute top-0 left-[35%] -z-10 aspect-video w-[1920px] opacity-4">
@@ -540,7 +542,7 @@ export default function App() {
         <div aria-hidden="true" className="motion-safe:h-[85svh]" />
       </section>
 
-      <SharedBelief />
+      
 
       <section
         id="belief"

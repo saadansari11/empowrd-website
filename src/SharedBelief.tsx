@@ -97,6 +97,8 @@ export default function SharedBelief() {
     const items = [...el.querySelectorAll<HTMLElement>('[data-piece]')]
     const copy = el.querySelector<HTMLElement>('[data-copy]')
     const title = el.querySelector<HTMLElement>('[data-title]')
+    const intro = el.querySelector<HTMLElement>('[data-intro]')
+    const stage = el.querySelector<HTMLElement>('[data-stage]')
     let frame = 0
     const ease = (t: number) => 1 - Math.pow(1 - t, 3)
     const clamp = (t: number) => Math.min(1, Math.max(0, t))
@@ -105,18 +107,34 @@ export default function SharedBelief() {
       const box = el.getBoundingClientRect()
       const travel = box.height - window.innerHeight
       const p = reduce.matches ? 1 : clamp(travel > 0 ? -box.top / travel : 1)
+      // Opening (Saad, client review 2026-12-22): a full Sunset Blaze screen with "About empowrd". As you scroll the
+      // heading rolls down and shrinks while the background turns dark, then fades as the board below comes in.
+      const a = ease(clamp(p / .3))
+      if (stage) {
+        const mix = (from: number, to: number) => Math.round(from + (to - from) * a)
+        stage.style.backgroundColor = `rgb(${mix(235, 23)} ${mix(91, 22)} ${mix(39, 21)})`
+      }
+      if (intro) {
+        intro.style.translate = `0 ${u(42 * a)}`
+        intro.style.scale = String(1 - .576 * a)
+        intro.style.opacity = String(p < .3 ? 1 - .7 * a : .3 * (1 - clamp((p - .3) / .1)))
+      }
+      const q = clamp((p - .12) / .88)
       items.forEach((item, i) => {
         const piece = pieces[i]
-        const t = ease(clamp((p - i * .05) / .55))
+        const t = ease(clamp((q - i * .05) / .55))
         const unit = item.offsetWidth / piece.w
         item.style.translate = `${(piece.from[0] * (1 - t) * unit).toFixed(1)}px ${(piece.from[1] * (1 - t) * unit).toFixed(1)}px`
         item.style.rotate = `${(piece.tilt + (i % 2 ? 14 : -14) * (1 - t)).toFixed(2)}deg`
         item.style.scale = String(.82 + .18 * t)
         item.style.opacity = String(clamp(t * 1.6))
       })
-      if (title) title.style.scale = String(.9 + .1 * ease(clamp(p / .5)))
+      if (title) {
+        title.style.scale = String(.9 + .1 * ease(clamp(q / .5)))
+        title.style.opacity = String(clamp((p - .12) / .2))
+      }
       if (copy) {
-        const c = ease(clamp((p - .62) / .25))
+        const c = ease(clamp((q - .62) / .25))
         copy.style.opacity = String(c)
         copy.style.translate = `0 ${((1 - c) * 24).toFixed(1)}px`
       }
@@ -136,9 +154,10 @@ export default function SharedBelief() {
 
   return <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-clip bg-[#171615] text-[#f0eee9]">
     {/* Desktop: pinned board */}
-    <div ref={wrap} className="hidden h-[260svh] [container-type:inline-size] motion-reduce:h-auto lg:block">
-      <div className="sticky top-0 flex h-svh items-center [--u:min(calc(100cqw/1440),calc(100svh/900))] motion-reduce:static">
+    <div ref={wrap} className="hidden h-[340svh] [container-type:inline-size] motion-reduce:h-auto lg:block">
+      <div data-stage className="sticky top-0 flex h-svh items-center bg-[#eb5b27] [--u:min(calc(100cqw/1440),calc(100svh/900))] motion-reduce:static motion-reduce:bg-[#171615]">
         <div className="relative mx-auto" style={{ width: u(1440), height: u(900) } as CSSProperties}>
+          <p data-intro aria-hidden="true" className="absolute inset-x-0 origin-top text-center font-[family-name:'Geist:Bold'] leading-none font-bold tracking-[-.02em] text-white motion-reduce:hidden" style={{ top: u(118), fontSize: u(96) }}>About empowrd</p>
           <div className="absolute inset-0 grid place-content-center justify-items-center text-center">
             <h2 id="about-heading" data-title className="leading-[.95] font-light tracking-[-.035em]" style={{ fontSize: u(104) }}>{heading}</h2>
             <div data-copy className="grid justify-items-center" style={{ marginTop: u(28), gap: u(10) }}>
@@ -151,7 +170,8 @@ export default function SharedBelief() {
         </div>
       </div>
     </div>
-    {/* Mobile and tablet: simple stack */}
+    {/* Mobile and tablet: the Sunset Blaze opening, then a simple stack */}
+    <div className="grid min-h-[60svh] place-items-center bg-[#eb5b27] px-6 lg:hidden"><p data-reveal className="text-center font-[family-name:'Geist:Bold'] text-[clamp(48px,12vw,96px)] leading-none font-bold tracking-[-.02em] text-white">About empowrd</p></div>
     <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-[clamp(24px,5.56vw,80px)] py-[clamp(76px,8.9vw,128px)] [--u:1px] lg:hidden">
       <div data-reveal className="grid gap-5">
         <h2 className="text-[clamp(52px,12vw,96px)] leading-[.95] font-light tracking-[-.035em]">{heading}</h2>
