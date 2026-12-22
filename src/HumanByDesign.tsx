@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // "Human by design": a pinned, full-viewport sequence driven by scroll.
 // 1. A small circular photo grows until it fills the screen and the headline appears.
@@ -19,18 +19,76 @@ const values = [
 type Box = { x: number; y: number; w: number; h: number; r: number }
 
 
-// Static line drawings for the value cards (Saad: minimal, line and circle strokes only, no motion).
-const stroke = { fill: 'none', stroke: '#eb5b27', strokeWidth: 1.5, vectorEffect: 'non-scaling-stroke', strokeLinecap: 'round' } as const
-const focus = { ...stroke, stroke: '#f0eee9' } as const
-const drawings: Record<string, ReactNode> = {
+// Line drawings for the value cards (Saad: minimal, line and circle strokes only). Still by default; the open card's
+// drawing eases into a slow seamless loop and eases back to the still pose when it closes.
+const strokeAttrs = { fill: 'none', stroke: '#eb5b27', strokeWidth: 1.5, vectorEffect: 'non-scaling-stroke', strokeLinecap: 'round' } as const
+const focusAttrs = { ...strokeAttrs, stroke: '#f0eee9' } as const
+type Shape = { tag: 'path' | 'circle'; focus?: boolean; o?: number; at: (t: number, a: number) => Record<string, number | string> }
+const TAU = Math.PI * 2
+const sin = (t: number, period: number, phase = 0) => Math.sin(t / period * TAU + phase)
+const ring = (i: number) => (t: number, a: number) => {
+  // Rings drift outwards and fade at the edge, so the loop is seamless; a blends from the still rings.
+  const still = [34, 60, 86][i], f = ((t / 6 + i / 3) % 1), r = 14 + f * 76
+  return { r: still + (r - still) * a, 'stroke-opacity': ([1, .6, .3][i]) * (1 - a) + (Math.sin(f * Math.PI) * .9) * a }
+}
+const shapes: Record<string, Shape[]> = {
   // Many inputs narrow to one clear call.
-  judgment: <><path {...stroke} d="M30 40L150 100M30 160L150 100M30 100H150" strokeOpacity=".9" /><circle {...focus} cx="162" cy="100" r="12" /></>,
+  judgment: [
+    { tag: 'path', o: .9, at: (t, a) => { const y1 = 40 + 10 * a * sin(t, 5), y2 = 100 + 8 * a * sin(t, 5, 2.1), y3 = 160 + 10 * a * sin(t, 5, 4.2); return { d: `M30 ${y1}L150 100M30 ${y2}L150 100M30 ${y3}L150 100` } } },
+    { tag: 'circle', focus: true, at: (t, a) => ({ cx: 162, cy: 100, r: 12 + 2.5 * a * (sin(t, 5) * .5 + .5) }) },
+  ],
   // Overlapping circles: ideas combining into something new.
-  creativity: <><circle {...stroke} cx="84" cy="84" r="40" /><circle {...stroke} cx="116" cy="84" r="40" /><circle {...stroke} cx="100" cy="114" r="40" /><circle {...focus} cx="100" cy="94" r="6" /></>,
+  creativity: [0, 1, 2].map((i): Shape => ({ tag: 'circle', at: (t, a) => {
+    const base = [-135, -45, 90][i] * Math.PI / 180, spin = a * t / 14 * TAU, d = 22.6 * (1 + .18 * a * sin(t, 6))
+    return { cx: 100 + Math.cos(base + spin) * d, cy: 94 + Math.sin(base + spin) * d, r: 40 }
+  } })).concat([{ tag: 'circle', focus: true, at: () => ({ cx: 100, cy: 94, r: 6 }) }]),
   // Three people, connected.
-  relationships: <><path {...stroke} d="M61 62H139M55.3 71.6L94.7 142.4M144.7 71.6L105.3 142.4" strokeOpacity=".9" /><circle {...focus} cx="50" cy="62" r="11" /><circle {...focus} cx="150" cy="62" r="11" /><circle {...focus} cx="100" cy="152" r="11" /></>,
+  relationships: (() => {
+    const node = (i: number, t: number, a: number) => { const b = [[50, 62], [150, 62], [100, 152]][i]; return [b[0] + 7 * a * sin(t, 7, i * 2.1), b[1] + 7 * a * sin(t, 7, i * 2.1 + 1.57)] }
+    const edge = (p: number[], q: number[]) => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy); return `M${p[0] + dx / l * 11} ${p[1] + dy / l * 11}L${q[0] - dx / l * 11} ${q[1] - dy / l * 11}` }
+    return [
+      { tag: 'path', o: .9, at: (t, a) => { const [p, q, r] = [0, 1, 2].map((i) => node(i, t, a)); return { d: edge(p, q) + edge(p, r) + edge(q, r) } } } as Shape,
+      ...[0, 1, 2].map((i): Shape => ({ tag: 'circle', focus: true, at: (t, a) => { const [cx, cy] = node(i, t, a); return { cx, cy, r: 11 } } })),
+    ]
+  })(),
   // One contribution that ripples outwards.
-  'meaningful-contribution': <><circle {...focus} cx="100" cy="100" r="8" /><circle {...stroke} cx="100" cy="100" r="34" /><circle {...stroke} cx="100" cy="100" r="60" strokeOpacity=".6" /><circle {...stroke} cx="100" cy="100" r="86" strokeOpacity=".3" /></>,
+  'meaningful-contribution': [
+    { tag: 'circle', focus: true, at: () => ({ cx: 100, cy: 100, r: 8 }) },
+    ...[0, 1, 2].map((i): Shape => ({ tag: 'circle', at: (t, a) => ({ cx: 100, cy: 100, ...ring(i)(t, a) }) })),
+  ],
+}
+
+function Drawing({ kind, live, className }: { kind: string; live: boolean; className: string }) {
+  const svg = useRef<SVGSVGElement>(null)
+  const list = shapes[kind]
+  useEffect(() => {
+    const el = svg.current
+    if (!el) return
+    const nodes = [...el.children] as SVGElement[]
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let amp = Number(el.dataset.amp ?? 0), t = Number(el.dataset.t ?? 0), last = performance.now(), frame = 0
+    const target = live && !reduce ? 1 : 0
+    const step = (now: number) => {
+      const dt = Math.min(.05, (now - last) / 1000)
+      last = now
+      amp += (target - amp) * Math.min(1, dt * 2.2) // eases in and out over about a second
+      if (Math.abs(target - amp) < .002) amp = target
+      if (amp > 0) t += dt
+      el.dataset.amp = String(amp)
+      el.dataset.t = String(t)
+      const a = amp * amp * (3 - 2 * amp)
+      list.forEach((shape, i) => { for (const [k, v] of Object.entries(shape.at(t, a))) nodes[i]?.setAttribute(k, String(v)) })
+      if (amp !== target || target) frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [live, list])
+  return <svg ref={svg} aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" className={className}>
+    {list.map((shape, i) => {
+      const Tag = shape.tag
+      return <Tag key={i} {...(shape.focus ? focusAttrs : strokeAttrs)} strokeOpacity={shape.o} {...(shape.at(0, 0) as object)} />
+    })}
+  </svg>
 }
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -77,6 +135,8 @@ export default function HumanByDesign() {
   const deck = useRef<HTMLDivElement>(null)
   const cards = useRef<(HTMLDivElement | null)[]>([])
   const [active, setActive] = useState(0)
+  const [hovered, setHovered] = useState<number | null>(null)
+  const touch = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [wide, setWide] = useState(() => window.innerWidth >= 1024)
 
@@ -173,9 +233,10 @@ export default function HumanByDesign() {
           const open = active === i
           return <div key={title} ref={(node) => { cards.current[i] = node }}
             className={`relative min-h-0 min-w-0 overflow-hidden rounded-xl bg-[#242424] text-[#f0eee9] motion-safe:transition-[flex-grow] motion-safe:duration-500 motion-safe:ease-[var(--ease-reveal)] ${wide ? (open ? 'grow-[2.25] basis-0' : 'grow basis-0') : ''}`}
-            onPointerEnter={(event) => { if (event.pointerType === 'mouse') setActive(i) }}
+            onPointerEnter={(event) => { if (event.pointerType === 'mouse') { setActive(i); setHovered(i) } }}
+            onPointerLeave={(event) => { if (event.pointerType === 'mouse') setHovered(null) }}
           >
-            <svg aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" className={`pointer-events-none absolute inset-x-[12%] top-[26%] h-[52%] w-[76%] transition-opacity duration-300 ${!wide && open ? 'opacity-15' : ''}`}>{drawings[clip]}</svg>
+            <Drawing kind={clip} live={hovered === i || (touch && open)} className={`pointer-events-none absolute inset-x-[12%] top-[26%] h-[52%] w-[76%] transition-opacity duration-300 ${!wide && open ? 'opacity-15' : ''}`} />
             <button type="button" aria-expanded={open} aria-controls={`human-value-${i}`} onClick={() => setActive(i)}
               className="relative flex size-full flex-col justify-between gap-3 p-[clamp(14px,1.8vw,26px)] text-left outline-offset-[-4px]">
               <span className={`leading-[1.15] tracking-[-.01em] motion-safe:transition-[font-size] motion-safe:duration-500 ${wide && open ? 'text-[clamp(26px,2.8vw,40px)]' : 'text-[clamp(17px,1.95vw,28px)]'}`}>{title}</span>
