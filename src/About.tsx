@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Art, SectionHeading, Selection, asset, container, delay, display, ghost, glassCard, italic, padding, primaryArrow, textLink } from './ui'
+import BeliefOrbit from './BeliefOrbit'
 
 // About page (Saad, 2026-12-21). Same language as Home: dark sections, one Cloud Dancer section, glass cards,
 // Gelasio italic accents in Sunset Blaze. No eyebrows, no numbers on cards, every card in a row the same height.
@@ -157,6 +158,7 @@ function Careers() {
 export default function AboutPage({ closing }: { closing: ReactNode }) {
   return <main>
     <Hero />
+    <BeliefOrbit />
     <Story />
     <Philosophy />
     <Founders />
