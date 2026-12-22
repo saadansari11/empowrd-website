@@ -41,7 +41,7 @@ export default function FoundersReveal() {
       const st = stage.getBoundingClientRect(), s0 = slot.getBoundingClientRect(), hd = heading.getBoundingClientRect()
       const W = st.width, H = st.height, phone = W < 768
       // End panel: full width, from just under the heading to the bottom of the screen.
-      const top = hd.bottom - st.top + (phone ? 28 : 40)
+      const top = hd.bottom - st.top + (phone ? 24 : 32)
       const panel = { x: 0, y: top, w: W, h: Math.max(240, H - top) }
       const start = { x: s0.left - st.left, y: s0.top - st.top, w: s0.width, h: s0.height }
       const box = mix(start, panel, grow)
@@ -74,8 +74,8 @@ export default function FoundersReveal() {
 
   return <section ref={wrap} id="about-founders" aria-labelledby="about-founders-title" className="relative bg-[#242424] text-[#f0eee9] motion-safe:h-[280svh]">
     <div data-stage className="relative top-0 h-svh min-h-[640px] overflow-clip motion-safe:sticky">
-      <div className="mx-auto max-w-[1440px] px-[clamp(24px,6.3vw,91px)] pt-[clamp(104px,13vh,118px)]">
-        <h2 id="about-founders-title" className={`${light} text-[clamp(44px,7.78vw,112px)] leading-[1.08] tracking-[-.018em] [text-wrap:wrap]`}>
+      <div className="mx-auto max-w-[1440px] px-[clamp(24px,6.3vw,91px)] pt-[clamp(96px,12vh,112px)]">
+        <h2 id="about-founders-title" className={`${light} text-[clamp(38px,5vw,72px)] leading-[1.08] tracking-[-.018em] [text-wrap:wrap]`}>
           Meet the <span data-slot aria-hidden="true" className="mx-[.04em] inline-block h-[1.21em] w-[2.12em] align-baseline" /> people who started it all
         </h2>
       </div>
