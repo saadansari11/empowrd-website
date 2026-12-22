@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 // "Human by design": a pinned, full-viewport sequence driven by scroll.
 // 1. A small circular photo grows until it fills the screen and the headline appears.
@@ -17,6 +17,21 @@ const values = [
 ]
 
 type Box = { x: number; y: number; w: number; h: number; r: number }
+
+
+// Static line drawings for the value cards (Saad: minimal, line and circle strokes only, no motion).
+const stroke = { fill: 'none', stroke: '#eb5b27', strokeWidth: 1.5, vectorEffect: 'non-scaling-stroke', strokeLinecap: 'round' } as const
+const focus = { ...stroke, stroke: '#f0eee9' } as const
+const drawings: Record<string, ReactNode> = {
+  // Many inputs narrow to one clear call.
+  judgment: <><path {...stroke} d="M30 40L150 100M30 160L150 100M30 100H150" strokeOpacity=".9" /><circle {...focus} cx="162" cy="100" r="12" /></>,
+  // Overlapping circles: ideas combining into something new.
+  creativity: <><circle {...stroke} cx="84" cy="84" r="40" /><circle {...stroke} cx="116" cy="84" r="40" /><circle {...stroke} cx="100" cy="114" r="40" /><circle {...focus} cx="100" cy="94" r="6" /></>,
+  // Three people, connected.
+  relationships: <><path {...stroke} d="M61 62H139M55.3 71.6L94.7 142.4M144.7 71.6L105.3 142.4" strokeOpacity=".9" /><circle {...focus} cx="50" cy="62" r="11" /><circle {...focus} cx="150" cy="62" r="11" /><circle {...focus} cx="100" cy="152" r="11" /></>,
+  // One contribution that ripples outwards.
+  'meaningful-contribution': <><circle {...focus} cx="100" cy="100" r="8" /><circle {...stroke} cx="100" cy="100" r="34" /><circle {...stroke} cx="100" cy="100" r="60" strokeOpacity=".6" /><circle {...stroke} cx="100" cy="100" r="86" strokeOpacity=".3" /></>,
+}
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const span = (p: number, from: number, to: number) => clamp((p - from) / (to - from))
@@ -47,7 +62,7 @@ function layout(W: number, H: number, headingH: number) {
   const cornerW = wide ? width * .412 : width
   const cornerH = wide ? H * .207 : H * .15
   const corner: Box = { x: left + width - cornerW, y: wide ? top : below, w: cornerW, h: cornerH, r: cornerH / 2 }
-  const cardsY = wide ? below : below + cornerH + 12
+  const cardsY = wide ? top + headingH + 28 : below + cornerH + 12 // Saad: tighter gap between the headline and the cards
   const cards = { x: left, y: cardsY, w: width, h: H - cardsY - bottom }
   return { start, full, pill, corner, cards, left, wide, top }
 }
@@ -61,7 +76,6 @@ export default function HumanByDesign() {
   const word = useRef<HTMLSpanElement>(null)
   const deck = useRef<HTMLDivElement>(null)
   const cards = useRef<(HTMLDivElement | null)[]>([])
-  const clips = useRef<(HTMLVideoElement | null)[]>([])
   const [active, setActive] = useState(0)
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [wide, setWide] = useState(() => window.innerWidth >= 1024)
@@ -134,21 +148,6 @@ export default function HumanByDesign() {
     }
   }, [reduced])
 
-  // Play the card clips only while the section is on screen, and never with reduced motion.
-  useEffect(() => {
-    const el = section.current
-    if (!el) return
-    const watcher = new IntersectionObserver(([entry]) => {
-      clips.current.forEach((clip) => {
-        if (!clip) return
-        if (entry.isIntersecting && !reduced) clip.play().catch(() => {})
-        else clip.pause()
-      })
-    })
-    watcher.observe(el)
-    return () => watcher.disconnect()
-  }, [reduced])
-
   // A keyboard user tabbing into the cards jumps to the end of the sequence so the cards are visible.
   const revealCards = () => {
     const el = section.current
@@ -176,10 +175,7 @@ export default function HumanByDesign() {
             className={`relative min-h-0 min-w-0 overflow-hidden rounded-xl bg-[#242424] text-[#f0eee9] motion-safe:transition-[flex-grow] motion-safe:duration-500 motion-safe:ease-[var(--ease-reveal)] ${wide ? (open ? 'grow-[2.25] basis-0' : 'grow basis-0') : ''}`}
             onPointerEnter={(event) => { if (event.pointerType === 'mouse') setActive(i) }}
           >
-            <video ref={(node) => { clips.current[i] = node }} aria-hidden="true" muted loop playsInline preload="metadata"
-              poster={asset(`human-by-design/${clip}-poster.jpg`)} className="absolute inset-0 size-full object-cover">
-              <source src={asset(`human-by-design/${clip}.mp4`)} type="video/mp4" />
-            </video>
+            <svg aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" className={`pointer-events-none absolute inset-x-[12%] top-[26%] h-[52%] w-[76%] transition-opacity duration-300 ${!wide && open ? 'opacity-15' : ''}`}>{drawings[clip]}</svg>
             <button type="button" aria-expanded={open} aria-controls={`human-value-${i}`} onClick={() => setActive(i)}
               className="relative flex size-full flex-col justify-between gap-3 p-[clamp(14px,1.8vw,26px)] text-left outline-offset-[-4px]">
               <span className={`leading-[1.15] tracking-[-.01em] motion-safe:transition-[font-size] motion-safe:duration-500 ${wide && open ? 'text-[clamp(26px,2.8vw,40px)]' : 'text-[clamp(17px,1.95vw,28px)]'}`}>{title}</span>
