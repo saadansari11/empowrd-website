@@ -27,7 +27,7 @@ const team = [
 ]
 
 // Logomark path from Saad's Figma hero (About page, node 383:33741), 1527 x 1232.
-const heroMarkMotion: 'loop' | 'still' = 'loop'
+const heroMarkMotion: 'loop' | 'still' = 'still'
 const heroMarkPath = 'M1359.6 380.12L1364.14 394.35L1527.36 760.84L1227.23 894.51L928.33 223.37L873.18 200.94C866.62 198.43 859.26 198.12 853.23 200.81C841.16 206.18 832.3 222.76 838.35 236.35L984.09 563.61L493.13 370.2C486.57 367.68 479.21 367.38 473.18 370.07C461.11 375.44 453.74 391.35 459.79 404.94L768.75 1098.69L470.16 1231.67L0 175.96L15.06 169.26L543.08 376.87L378.53 7.38L395.11 0L1359.6 380.12ZM997.99 996.6C901.47 1039.58 785.95 995.23 742.96 898.72C699.3 800.67 743.62 685.16 840.15 642.17C938.19 598.51 1053.72 642.83 1097.38 740.87C1140.37 837.39 1096.03 952.93 997.99 996.6Z'
 
 function Hero() {
@@ -40,10 +40,10 @@ function Hero() {
     [1300, 520, 420, 'hero-blob-d', 'url(#hm-deep)'],
   ]
   return <section id="about-top" className="relative isolate overflow-clip bg-carbon [container-type:inline-size]">
-    {/* The mark travels slowly from top to bottom in a seamless loop: two copies stacked one period apart.
-        Set heroMarkMotion to 'still' to keep it in place. */}
-    <div aria-hidden="true" className={`pointer-events-none absolute top-[-2.29cqw] left-[50.14%] w-[106.04%] opacity-[.14] select-none max-lg:top-[38%] max-lg:left-[28%] max-lg:w-[150%] ${heroMarkMotion === 'loop' ? 'motion-safe:animate-[hero-mark-fall_60s_linear_infinite]' : ''}`}>
-      {[0, 1].map(n => <svg key={n} viewBox="0 0 1527 1232" className={`block h-auto w-full pb-[18%] ${n ? '' : 'absolute bottom-full left-0'}`}>
+    {/* Position from Saad's updated Figma hero (pattern 383:33737). Saad asked for it to stay still; heroMarkMotion
+        'loop' would make it drift top to bottom with a second copy one period apart. */}
+    <div aria-hidden="true" className={`pointer-events-none absolute top-[-6.94cqw] left-[42.5%] w-[81.11%] opacity-[.14] select-none max-lg:top-[38%] max-lg:left-[28%] max-lg:w-[150%] ${heroMarkMotion === 'loop' ? 'motion-safe:animate-[hero-mark-fall_60s_linear_infinite]' : ''}`}>
+      {(heroMarkMotion === 'loop' ? [0, 1] : [1]).map(n => <svg key={n} viewBox="0 0 1527 1232" className={`block h-auto w-full pb-[18%] ${n ? '' : 'absolute bottom-full left-0'}`}>
       <defs>
         <clipPath id={`hm-clip-${n}`}><path d={heroMarkPath} /></clipPath>
         <linearGradient id={`hm-base-${n}`} x1="0" y1="0" x2="1" y2="1">
@@ -59,7 +59,8 @@ function Hero() {
       </g>
     </svg>)}
     </div>
-    <div className={`${container} flex min-h-[520px] items-end pt-[clamp(140px,11.46cqw,165px)] pb-[clamp(64px,7.2cqw,104px)] lg:h-[651px]`}>
+    <div className={`${container} flex min-h-[520px] flex-col justify-end pt-[clamp(140px,11.46cqw,165px)] pb-[clamp(64px,7.2cqw,104px)] lg:h-[651px]`}>
+      <svg viewBox="0 0 58 58" aria-hidden="true" className="mb-[clamp(48px,7.4cqw,106px)] size-[clamp(44px,4.03cqw,58px)] fill-[#eb5b27] motion-safe:animate-[rise_820ms_var(--ease-reveal)_both]"><path d="M0 58V.18H.95L1.39.64 16.48 15.85V15.8L20.76 20.1V0H21.7L22.05.34 37.24 15.62 41.52 19.93 58 36.54V58H41.52V20.78L39.53 18.77C38.68 17.93 37.24 18.52 37.24 19.72V37.52L20.76 20.95 18.76 18.95C17.92 18.11 16.48 18.7 16.48 19.9V58H0Z" /></svg>
       <h1 className={`${light} max-w-[724px] text-[clamp(32px,3.62vw,52px)] leading-[1.05] tracking-[-1px] lg:[text-wrap:wrap] text-white motion-safe:animate-[rise_900ms_var(--ease-reveal)_80ms_both]`}>
         At empowrd, we believe people do their best work when the small stuff is out of their way.<br className="max-lg:hidden" /> So <span className={`${italic} text-[#eb5b27]`}>that's where we start.</span>
       </h1>
