@@ -2,14 +2,15 @@ import { useEffect, useRef } from 'react'
 import { container, italic } from './ui'
 
 // About, after the hero (Saad's screens belief1 to belief3, 2026-12-22). Pinned on Cloud Dancer.
-// The headline stays top left. Four dots light up one by one on scroll while the line below the headline
-// changes to match. Then the dots leave the stack for a thin orbit around a Blaze disc with the logomark,
-// keep circling slowly, and the closing statement eases in.
+// The headline stays top left. Four labelled blocks balance on each other (Saad, 2026-12-23); on scroll the block
+// for the current line turns Sunset Blaze while the line below the headline changes to match. Then the blocks
+// shrink into small dots that leave the stack for a thin orbit around a Blaze disc with the logomark, keep
+// circling slowly like a solar system, and the closing statement eases in.
 const items = [
-  { label: 'People', line: 'Without a clear process, good people spend their day chasing answers.', angle: -53, side: 0 },
-  { label: 'Processes', line: 'Without a clear workflow, every handoff adds another wait.', angle: -165, side: 1 },
-  { label: 'Problems', line: 'Small problems get patched, then come back bigger.', angle: 5, side: 0 },
-  { label: 'Challenges', line: 'New challenges land on teams that are already stretched.', angle: 94, side: 1 },
+  { label: 'People', line: 'Without a clear process, good people spend their day chasing answers.', angle: -53, side: 0, stack: [38, -80, 8] },
+  { label: 'Processes', line: 'Without a clear workflow, every handoff adds another wait.', angle: -165, side: 1, stack: [-37, -24, -3] },
+  { label: 'Problems', line: 'Small problems get patched, then come back bigger.', angle: 5, side: 0, stack: [67, 32, 8] },
+  { label: 'Challenges', line: 'New challenges land on teams that are already stretched.', angle: 94, side: 1, stack: [-56, 77, 0] },
 ]
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -26,7 +27,7 @@ export default function BeliefOrbit() {
     if (!section) return
     const q = <T extends Element>(s: string) => [...section.querySelectorAll<T>(s)]
     const box = section.querySelector<HTMLElement>('[data-diagram]')!
-    const dots = q<HTMLElement>('[data-dot]'), labels = q<HTMLElement>('[data-label]'), lines = q<HTMLElement>('[data-line]')
+    const dots = q<HTMLElement>('[data-dot]'), texts = q<HTMLElement>('[data-dot-text]'), labels = q<HTMLElement>('[data-label]'), lines = q<HTMLElement>('[data-line]')
     const ring = section.querySelector<SVGCircleElement>('[data-ring]')!, disc = section.querySelector<HTMLElement>('[data-disc]')!
     const comma = section.querySelector<HTMLElement>('[data-comma]')!, closing = section.querySelector<HTMLElement>('[data-closing]')!
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
@@ -52,17 +53,27 @@ export default function BeliefOrbit() {
       const d = R * .74 * fin
       disc.style.cssText = `width:${d}px;height:${d}px;left:${cx}px;top:${cy}px;opacity:${fin}`
 
+      // Block size measured once from its text; it shrinks to a dot as the orbit takes over.
+      const k = phone ? .7 : 1.12, shrink = ease(clamp(fin / .6))
       items.forEach((it, i) => {
         const a = (it.angle + spin * fin) * Math.PI / 180
         const ox = cx + Math.cos(a) * R, oy = cy + Math.sin(a) * R
-        const sx = cx, sy = cy + (i - 1.5) * gap
+        const [bx, by, rot] = it.stack
+        const sx = cx + bx * k, sy = cy + by * k
         const x = lerp(sx, ox, fin), y = lerp(sy, oy, fin)
         const size = phone ? 10 : 12
-        dots[i].style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;opacity:${.25 + .75 * lit[i]}`
-        // Labels sit on the outer side of the orbit so they never cross the ring or leave the screen.
-        const side = lerp(it.side, clamp(.5 - Math.cos(a) * 3), fin)
+        const t = texts[i], bw = t.offsetWidth + (phone ? 20 : 32), bh = t.offsetHeight + (phone ? 12 : 18)
+        const w = lerp(bw, size, shrink), h = lerp(bh, size, shrink)
+        const on = i === active && fin < .01 ? 1 : 0
+        // Blaze when it is the current line, a quiet grey block otherwise; every dot is Blaze in the orbit.
+        const blaze = Math.max(on, shrink)
+        dots[i].style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${lerp(phone ? 9 : 12, size / 2, shrink)}px;transform:translate(-50%,-50%) rotate(${rot * (1 - shrink)}deg) scale(${1 + on * .06});background:color-mix(in srgb,#eb5b27 ${blaze * 100}%,#c9c6bf);opacity:${still ? 1 : .55 + .45 * Math.max(lit[i], shrink)}`
+        t.style.opacity = `${1 - clamp(shrink * 2.2)}`
+        t.style.color = on ? '#242424' : 'rgb(36 36 36 / .5)'
+        // Orbit labels sit on the outer side of the ring so they never cross it or leave the screen.
+        const side = clamp(.5 - Math.cos(a) * 3)
         const font = phone ? 16 : 24
-        labels[i].style.cssText = `left:${x}px;top:${y}px;font-size:${font}px;transform:translate(calc(${-100 * side}% + ${(1 - 2 * side) * (size / 2 + 12)}px),-50%);opacity:${.3 + .7 * lit[i]}`
+        labels[i].style.cssText = `left:${x}px;top:${y}px;font-size:${font}px;transform:translate(calc(${-100 * side}% + ${(1 - 2 * side) * (size / 2 + 12)}px),-50%);opacity:${ease(clamp((fin - .55) / .35))}`
       })
       // Entries build a stack under the heading: the newest at full strength, earlier ones dimmed above it.
       // On phones only the newest line stays; earlier ones fold away to leave room for the orbit.
@@ -114,7 +125,7 @@ export default function BeliefOrbit() {
             </svg>
           </div>
           {items.map(it => <span key={it.label}>
-            <span data-dot className="absolute -translate-1/2 rounded-full bg-[#eb5b27]" />
+            <span data-dot className="absolute grid place-items-center overflow-hidden"><span data-dot-text className="leading-none whitespace-nowrap text-[clamp(18px,1.9vw,26px)] max-md:text-[15px]">{it.label}</span></span>
             <span data-label className="absolute leading-none whitespace-nowrap">{it.label}</span>
           </span>)}
         </div>
