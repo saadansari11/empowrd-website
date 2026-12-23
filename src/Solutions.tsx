@@ -43,8 +43,8 @@ function Overview() {
     </Band>
 
     <Band id="solutions-approach" className="bg-carbon">
-      <Title title="Three steps to real progress." href="#/process" label="Discover our approach" />
-      <Approach />
+      <Title title="Built around how your people work." href="#/process" label="Discover our approach" />
+      <Approach media="bento" />
     </Band>
 
     <Closing top="Not sure where" accent="to start?" sub="Bring one workflow. We will show you what could change." primary={['Discuss your priority workflow', '#/contact']} secondary={['See the case studies', '#/cases']} labels={['Start small', 'One workflow']} />
