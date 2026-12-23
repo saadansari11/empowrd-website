@@ -9,21 +9,7 @@ const cloud = '#f0eee9'
 const mono = 'font-[family-name:var(--mono)] font-normal'
 const at = (ms: number) => ({ animationDelay: `${ms}ms` }) as CSSProperties
 
-// Solutions page (Saad, 2026-12-23): the steps and panel carry the animated bento tiles that used to sit on Home.
-const tiles: Record<string, { src: string; fit: string }> = {
-  'People.': { src: 'people-v7', fit: 'h-full w-auto' },
-  'Processes.': { src: 'processes', fit: 'w-full h-auto' },
-  'Challenges.': { src: 'challenges', fit: 'w-full h-auto' },
-  'Intelligent systems.': { src: 'build-around', fit: 'w-full h-auto' },
-}
-const bentoSteps = [
-  { title: 'People.', body: 'We start with the people doing the work and how their day really runs.', Widget: Radar },
-  { title: 'Processes.', body: 'We map each workflow end to end and find where it slows down.', Widget: Radar },
-  { title: 'Challenges.', body: 'We bring every challenge into one view, so nothing gets patched twice.', Widget: Radar },
-  { title: 'Intelligent systems.', body: 'Then we build systems that fit the way your team already works.', Widget: Radar },
-]
-
-const widgetSteps = [
+const steps = [
   { title: 'Diagnose.', body: 'We scan how your teams really work and find where time and effort leak away.', Widget: Radar },
   { title: 'Blueprint.', body: 'We draw a clear plan for what changes, in what order and why it pays back.', Widget: Blueprint },
   { title: 'Implement & Evolve.', body: 'We put the systems live, bring your people with us and keep improving.', Widget: Implement },
@@ -31,8 +17,7 @@ const widgetSteps = [
 
 // Saad's layout (Figma 454:2375): the steps stack on the left, one large panel on the right plays the active step's widget.
 // Hovering or focusing a step (or tapping it) makes it active; its widget restarts from the beginning.
-export default function Approach({ media = 'widgets' }: { media?: 'widgets' | 'bento' }) {
-  const steps = media === 'bento' ? bentoSteps : widgetSteps
+export default function Approach() {
   const [active, setActive] = useState(0)
   const [play, setPlay] = useState(0)
   const panel = useRef<HTMLDivElement>(null)
@@ -70,28 +55,9 @@ export default function Approach({ media = 'widgets' }: { media?: 'widgets' | 'b
     </div>
     <div id="approach-panel" ref={panel} aria-live="polite" className="relative overflow-hidden border-t border-dashed border-white/12 md:min-h-[570px] md:overflow-visible md:border-t-0">
       <span className="sr-only">{steps[active].title} {steps[active].body}</span>
-      {media === 'bento' ? <Tile key={play} name={steps[active].title} run={run} /> : <div key={play} data-run={run} aria-hidden="true" className="approach relative aspect-[400/320] w-full animate-[approach-swap_.6s_cubic-bezier(.2,.8,.2,1)_both] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-auto motion-reduce:animate-none">
+      <div key={play} data-run={run} aria-hidden="true" className="approach relative aspect-[400/320] w-full animate-[approach-swap_.6s_cubic-bezier(.2,.8,.2,1)_both] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-auto motion-reduce:animate-none">
         <Widget />
-      </div>}
-    </div>
-  </div>
-}
-
-// One tile at a time, shown whole and centred in the panel. It plays only while the section is on screen,
-// restarts when its step becomes active, and holds its first frame with reduced motion.
-function Tile({ name, run }: { name: string; run: boolean }) {
-  const video = useRef<HTMLVideoElement>(null)
-  const { src, fit } = tiles[name]
-  useEffect(() => {
-    const v = video.current
-    if (!v) return
-    if (run && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {})
-    else v.pause()
-  }, [run])
-  const base = `${import.meta.env.BASE_URL}assets/solutions/${src}`
-  return <div aria-hidden="true" className="relative flex aspect-[686/570] w-full animate-[approach-swap_.6s_cubic-bezier(.2,.8,.2,1)_both] items-center justify-center p-[clamp(16px,2.2vw,32px)] md:absolute md:inset-0 md:aspect-auto md:pr-0 motion-reduce:animate-none">
-    <div className="flex size-full items-center justify-center overflow-hidden">
-      <video ref={video} src={`${base}.mp4`} poster={`${base}.jpg`} muted loop playsInline preload="auto" className={`block max-h-full max-w-full rounded-xl ${fit}`} />
+      </div>
     </div>
   </div>
 }
