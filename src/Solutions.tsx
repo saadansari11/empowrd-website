@@ -1,7 +1,7 @@
 import { Art, delay, glassCard, mono } from './ui'
 import { Band, Closing, Faq, PageHero, Photo, Primary, Tertiary, Title, cardTitle, light, lightCard, muted } from './PageKit'
 import { audiences, cases, services, type Service } from './content'
-import Approach from './Approach'
+import SolutionsBento from './SolutionsBento'
 
 // Solutions overview (#/solutions) and one detail template for each service (#/solutions/<slug>).
 
@@ -43,8 +43,8 @@ function Overview() {
     </Band>
 
     <Band id="solutions-approach" className="bg-carbon">
-      <Title title="Three steps to real progress." href="#/process" label="Discover our approach" />
-      <Approach />
+      <Title title="Start with the work." href="#/process" label="Discover our approach" />
+      <SolutionsBento />
     </Band>
 
     <Closing top="Not sure where" accent="to start?" sub="Bring one workflow. We will show you what could change." primary={['Discuss your priority workflow', '#/contact']} secondary={['See the case studies', '#/cases']} labels={['Start small', 'One workflow']} />

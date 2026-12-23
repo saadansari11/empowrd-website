@@ -8,3 +8,4 @@ assets/hero-object/* -filter -diff -merge -text
 assets/about/* -filter -diff -merge -text
 assets/pages/* -filter -diff -merge -text
 assets/about/founders/* -filter -diff -merge -text
+assets/solutions/* -filter -diff -merge -text
