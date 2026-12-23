@@ -3,12 +3,14 @@
 @font-face { font-family: 'Geist:Light'; src: url('/fonts/Geist-Light.woff2') format('woff2'); font-style: normal; font-weight: 300; font-display: swap; }
 @font-face { font-family: 'Geist:Regular'; src: url('/fonts/Geist-Regular.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Geist:Medium'; src: url('/fonts/Geist-Medium.woff2') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Geist:SemiBold'; src: url('https://static.figma.com/font/Geist_wght__1') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Geist:Thin'; src: url('https://static.figma.com/font/Geist_wght__1') format('woff2'); font-style: normal; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Geist:SemiBold'; src: url('/fonts/Geist-SemiBold.woff2') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Geist:Bold'; src: url('/fonts/Geist-Bold.woff2') format('woff2'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Geist:Thin'; src: url('/fonts/Geist-Thin.woff2') format('woff2'); font-style: normal; font-weight: 100; font-display: swap; }
 @font-face { font-family: 'Geist Mono:Light'; src: url('/fonts/Geist_Mono-Light.woff2') format('woff2'); font-style: normal; font-weight: 300; font-display: swap; }
 @font-face { font-family: 'Geist Mono:Regular'; src: url('/fonts/Geist_Mono-Regular.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Geist Mono:Medium'; src: url('/fonts/Geist_Mono-Medium.woff2') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Gelasio:Italic'; src: url('/fonts/Gelasio-Italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Gelasio:Regular'; src: url('/fonts/Gelasio-Regular.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Noto Sans Math:Regular'; src: url('https://static.figma.com/font/NotoSansMath-Regular_1') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Noto Sans Symbols2:Regular'; src: url('https://static.figma.com/font/NotoSansSymbols2-Regular_5') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Noto Sans Symbols:Light'; src: url('https://static.figma.com/font/NotoSansSymbols-VF_2') format('woff2'); font-style: normal; font-weight: 300; font-display: swap; }
@@ -111,12 +113,6 @@
   to { transform: translate3d(var(--drift-x), var(--drift-y), 0); }
 }
 
-@keyframes cta-glow {
-  0% { background-position: 0% 50%; box-shadow: inset 0 1px 0 #ffffff40, 0 4px 14px #eb5b274d; }
-  50% { background-position: 50% 50%; box-shadow: inset 0 1px 0 #ffffff59, 0 4px 24px #eb5b2799; }
-  100% { background-position: 100% 50%; box-shadow: inset 0 1px 0 #ffffff40, 0 4px 14px #eb5b274d; }
-}
-
 @keyframes selection-draw {
   0%, 100% { clip-path: inset(-5px 100% 100% -5px); }
   14%, 91% { clip-path: inset(-5px); }
@@ -138,6 +134,9 @@
 }
 
 @layer base {
+  /* No orphans anywhere (Saad, 2026-12-21): headings balance their lines, running text never ends on a lone word. */
+  h1, h2, h3, h4, h5, h6, blockquote, figcaption { text-wrap: balance }
+  p, li, dt, dd, label, q, td, th { text-wrap: pretty }
   html {
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;
@@ -238,3 +237,71 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
 
 [data-background-paused='true'] .ghost-stroke::before { animation-play-state: paused; }
 
+/* Primary CTAs: a Sunset Blaze gradient that flows left to right. The darker and lighter stops are
+   Sunset Blaze mixed with Obsidian and Cloud Dancer, so the button stays in the brand palette.
+   The pattern repeats every half tile, so moving the tile by one width loops seamlessly. */
+@keyframes cta-flow {
+  from { background-position: 100% 50%; }
+  to { background-position: 0% 50%; }
+}
+
+@utility cta-flow {
+  --blaze-deep: color-mix(in srgb, #eb5b27 80%, #242424);
+  --blaze-light: color-mix(in srgb, #eb5b27 78%, #f0eee9);
+  background-color: #eb5b27;
+  background-image: linear-gradient(90deg, #eb5b27 0%, var(--blaze-deep) 12.5%, #eb5b27 25%, var(--blaze-light) 37.5%, #eb5b27 50%, var(--blaze-deep) 62.5%, #eb5b27 75%, var(--blaze-light) 87.5%, #eb5b27 100%);
+  background-size: 200% 100%;
+  background-position: 100% 50%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cta-flow 3.6s linear infinite;
+  }
+}
+
+
+/* Testimonial card hover tilt, registered so it eases in and out. */
+@property --tx { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --ty { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* Our approach widgets (src/Approach.tsx). Loops start when the section is on screen; reduced motion shows the finished state. */
+@keyframes radar-turn { to { transform: rotate(360deg) } }
+@keyframes radar-blip { 0% { opacity: 1 } 70%, 100% { opacity: .3 } }
+@keyframes radar-ping { 0% { opacity: .9; transform: scale(.4) } 45%, 100% { opacity: 0; transform: scale(2.2) } }
+@keyframes bp-line { 0% { stroke-dashoffset: 1; opacity: 1 } 12% { stroke-dashoffset: 0 } 80% { stroke-dashoffset: 0; opacity: 1 } 88%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes approach-swap { from { opacity: 0; transform: scale(.985); filter: blur(6px) } to { opacity: 1; transform: none; filter: none } }
+@keyframes ap-in { 0% { opacity: 0; transform: var(--from, none) } 8% { opacity: 1; transform: none } 80% { opacity: 1; transform: none } 88%, 100% { opacity: 0; transform: none } }
+@keyframes bp-dot { 50% { opacity: .25 } }
+.approach .radar-sweep { animation: radar-turn linear infinite; transform-box: view-box }
+.approach .radar-blip { animation: radar-blip linear infinite both }
+.approach .radar-ping { animation: radar-ping ease-out infinite both; transform-box: view-box }
+.approach .bp-line { animation: bp-line 11s cubic-bezier(.45, 0, .2, 1) infinite both }
+.approach .bp-label, .approach .impl-in { animation: ap-in 11s cubic-bezier(.2, .8, .2, 1) infinite both; transform-box: view-box }
+.approach .bp-dot, .approach .impl-caret { animation: bp-dot 1.1s steps(2, jump-none) infinite }
+.approach[data-run="false"] * { animation-play-state: paused !important }
+@media (prefers-reduced-motion: reduce) {
+  .approach * { animation: none !important }
+  .approach .radar-blip { opacity: 1 }
+  .approach .radar-ping { opacity: 0 }
+}
+
+/* Mega menu links settle in one after another when a menu opens (src/SiteNav.tsx). */
+@keyframes mega-in { from { opacity: 0; transform: translateY(-6px) } }
+@media (prefers-reduced-motion: no-preference) {
+  .mega-in { animation: mega-in 420ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 35ms + 60ms) }
+}
+
+/* About hero: liquid gradient inside the logomark. Slow transform-only drifts, still for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-liquid { transform-box: fill-box; transform-origin: center; will-change: transform; }
+  .hero-blob-a { animation: hero-drift-a 19s ease-in-out infinite alternate; }
+  .hero-blob-b { animation: hero-drift-b 23s ease-in-out infinite alternate; }
+  .hero-blob-c { animation: hero-drift-c 17s ease-in-out infinite alternate; }
+  .hero-blob-d { animation: hero-drift-d 26s ease-in-out infinite alternate; }
+}
+@keyframes hero-drift-a { to { transform: translate(520px, 300px) scale(1.25); } }
+@keyframes hero-drift-b { to { transform: translate(-560px, -380px) scale(.85); } }
+@keyframes hero-drift-c { to { transform: translate(-300px, 420px) scale(1.3); } }
+@keyframes hero-drift-d { to { transform: translate(-420px, 340px) scale(1.15); } }
+
+/* About hero: the logomark drifts down one period (its height plus gap) and repeats. */
+@keyframes hero-mark-fall { from { transform: translateY(0) } to { transform: translateY(100%) } }

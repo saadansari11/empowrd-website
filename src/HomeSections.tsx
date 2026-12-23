@@ -149,72 +149,77 @@ export function BeliefMosaic() {
 }
 
 const cases = [
-  { image: '0930871f79bf1f84.png', client: 'Northfield Mutual', sector: 'Insurance', year: '2026', title: 'Claims triage cut from four days to four hours', story: 'Adjusters sorted every claim by hand before work could start. We rebuilt triage around an AI model with clear sign-off rules, then trained 140 staff to run it.', metrics: [['4h', 'Average triage time'], ['−62%', 'Manual handling'], ['$3.4M', 'Annual savings']] },
-  { image: '119a4f29fd6f706e.png', client: 'Halden Group', sector: 'Manufacturing', year: '2026', title: 'Month-end close in three days, not nine', story: 'Finance pulled data from six plants into spreadsheets every month. We automated reconciliation and kept controllers in charge of every exception.', metrics: [['3 days', 'Month-end close'], ['85%', 'Reconciliations automated'], ['0', 'Audit findings']] },
-  { image: '278472049914e7a6.png', client: 'Carrow & Pike', sector: 'Professional services', year: '2025', title: 'Proposals out in a day, win rate up by a third', story: 'Partners spent evenings rebuilding proposals from old files. We built an assistant on the firm’s own past work and pricing, with a partner sign-off on every draft.', metrics: [['1 day', 'Proposal turnaround'], ['+34%', 'Win rate'], ['1,900', 'Partner hours back a year']] },
+  { image: '0930871f79bf1f84.png', client: 'Northfield Mutual', sector: 'Insurance', year: '2026', title: 'Claims triage cut from four days to four hours', story: 'Adjusters sorted every claim by hand before work could start. We rebuilt triage around an AI model with clear sign-off rules, then trained 140 staff to run it.', metrics: [['4h', 'Triage time'], ['−62%', 'Manual work'], ['$3.4M', 'Annual savings']] },
+  { image: '119a4f29fd6f706e.png', client: 'Halden Group', sector: 'Manufacturing', year: '2026', title: 'Month-end close in three days, not nine', story: 'Finance pulled data from six plants into spreadsheets every month. We automated reconciliation and kept controllers in charge of every exception.', metrics: [['3 days', 'Close time'], ['85%', 'Automated'], ['0', 'Audit findings']] },
+  { image: '278472049914e7a6.png', client: 'Carrow & Pike', sector: 'Professional services', year: '2025', title: 'Proposals out in a day, win rate up by a third', story: 'Partners spent evenings rebuilding proposals from old files. We built an assistant on the firm’s own past work and pricing, with a partner sign-off on every draft.', metrics: [['1 day', 'Turnaround'], ['+34%', 'Win rate'], ['1,900', 'Hours saved']] },
 ]
 
-function CaseStudy({ item, onRead }: { item: (typeof cases)[number]; onRead: (title: string, copy: string) => void }) {
-  return <article data-reveal className="group grid overflow-hidden rounded-[28px] border border-white/12 bg-white/[.04] lg:min-h-[560px] lg:grid-cols-[1.37fr_1fr] xl:min-h-[640px]">
-    <div className="relative isolate aspect-[4/3] overflow-hidden bg-carbon lg:aspect-auto">
-      <Artwork name={item.image} className="absolute inset-0 -z-10 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.04]" />
-      <p className={`${mono} relative m-6 w-fit rounded-[10px] bg-carbon/90 px-4 py-2.5 text-sm`}>{item.client}</p>
-    </div>
-    <div className="flex min-w-0 flex-col gap-6 p-[clamp(24px,3.4vw,48px)]">
-      <p className={`${mono} text-sm text-ember uppercase`}>{item.sector} <span aria-hidden="true">/</span> {item.year}</p>
-      <h3 className="text-[clamp(30px,3.1vw,46px)] leading-[1.07] tracking-[-.03em]">{item.title}</h3>
-      <p className="text-lg leading-relaxed text-sand">{item.story}</p>
-      <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-3">
-        {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse gap-2" key={label}><dt className="text-sm text-sand">{label}</dt><dd className="text-[clamp(24px,2.5vw,36px)] leading-none">{value}</dd></div>)}
-      </dl>
-      <button className="tertiary-fill inline-flex min-h-11 items-center gap-2 self-start text-base text-ember" type="button" onClick={() => onRead(item.title, `${item.story} ${item.metrics.map(([value, label]) => `${label}: ${value}.`).join(' ')}`)}><span data-cta-label>Read the case study</span></button>
-    </div>
-  </article>
+// Each case study fills the viewport under the nav and pins; the next one slides up and stacks over it,
+// while the one underneath settles back a little.
+const stackTop = 'clamp(84px, 11svh, 104px)'
+const stackStep = 14
+
+function CaseStudy({ item, index, onRead }: { item: (typeof cases)[number]; index: number; onRead: (title: string, copy: string) => void }) {
+  return <div data-stack-card className="sticky" style={{ top: `calc(${stackTop} + ${index * stackStep}px)` }}>
+    <article style={{ height: `calc(100svh - ${stackTop} - ${(cases.length - 1) * stackStep + 24}px)` }} className="group relative flex max-h-[760px] min-h-[540px] origin-top flex-col overflow-hidden rounded-[28px] border border-white/12 bg-[#242424] shadow-[0_-24px_48px_#0006] [transform:scale(var(--settle,1))] lg:grid lg:min-h-[500px] lg:grid-cols-[1.37fr_1fr]">
+      <div className="relative isolate min-h-0 shrink-0 basis-[36%] overflow-hidden bg-carbon lg:basis-auto">
+        <Artwork name={item.image} className="absolute inset-0 -z-10 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.04]" />
+        <p className={`${mono} relative m-4 w-fit rounded-[10px] bg-carbon/90 px-4 py-2.5 text-sm sm:m-6`}>{item.client}</p>
+      </div>
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 p-[clamp(20px,3.4vw,48px)] lg:gap-6">
+        <h3 className="text-[clamp(26px,3.1vw,46px)] leading-[1.07] tracking-[-.03em] text-pretty">{item.title}</h3>
+        <p className="text-base leading-relaxed text-sand lg:text-lg">{item.story}</p>
+        <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-white/15 pt-4 sm:gap-4 lg:pt-6">
+          {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse justify-end gap-2" key={label}><dt className="text-[12px] whitespace-nowrap text-sand sm:text-[13px] xl:text-sm">{label}</dt><dd className="text-[clamp(22px,2.5vw,36px)] leading-none">{value}</dd></div>)}
+        </dl>
+        <a className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base text-ember" href={`#/cases/${['claims-triage', 'month-end-close', 'proposals'][index]}`}><span data-cta-label>Read the case study</span></a>
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] bg-[#000] opacity-[var(--dim,0)]" />
+    </article>
+  </div>
 }
 
 export function CaseStudies({ onRead }: { onRead: (title: string, copy: string) => void }) {
+  const stack = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = stack.current
+    if (!el) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const cards = [...el.querySelectorAll<HTMLElement>('[data-stack-card]')]
+    let frame = 0
+    const update = () => {
+      frame = 0
+      cards.forEach((card, i) => {
+        const article = card.firstElementChild as HTMLElement
+        const next = cards[i + 1]
+        let p = 0
+        if (next && !reduce.matches) {
+          const pinned = parseFloat(getComputedStyle(next).top)
+          p = Math.min(1, Math.max(0, 1 - (next.getBoundingClientRect().top - pinned) / article.offsetHeight))
+        }
+        article.style.setProperty('--settle', String(1 - p * .05))
+        article.style.setProperty('--dim', String(p * .45))
+      })
+    }
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update) }
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    reduce.addEventListener('change', queue)
+    update()
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+      reduce.removeEventListener('change', queue)
+    }
+  }, [])
+
   return <>
     <header data-reveal className="mb-12 grid items-end gap-8 lg:mb-[72px] lg:grid-cols-[1fr_minmax(230px,28%)]">
       <h2 className="text-[clamp(47px,6.67vw,96px)] leading-none tracking-[-.03em]">Outcomes, measured<br className="hidden xl:block" /> in your numbers.</h2>
-      <div className="grid justify-items-start gap-5"><p className="text-lg leading-relaxed text-sand">Three recent engagements. Each one tied to a number the client already reported to their board.</p><a href="#case-studies" className="group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">All case studies <Artwork name="309911382fa3807c.svg" className="w-[18px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[var(--ease-reveal)] group-hover:rotate-45 group-focus-visible:rotate-45" /></a></div>
+      <div className="grid justify-items-start gap-5"><p className="text-lg leading-relaxed text-pretty text-sand">Three recent engagements. Each one tied to a number the client already reported to their&nbsp;board.</p><a href="#/cases" className="group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">All case studies <Artwork name="309911382fa3807c.svg" className="w-[18px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[var(--ease-reveal)] group-hover:rotate-45 group-focus-visible:rotate-45" /></a></div>
     </header>
-    <div id="case-studies" className="grid gap-6">{cases.map((item) => <CaseStudy key={item.client} item={item} onRead={onRead} />)}</div>
+    <div ref={stack} id="case-studies" className="grid gap-[12svh]">{cases.map((item, i) => <CaseStudy key={item.client} item={item} index={i} onRead={onRead} />)}</div>
   </>
-}
-
-const reviews = [
-  ['PR', 'Priya Raman', 'COO, Halden Logistics', 'We cut 40 approval steps to 9. Nobody lost their job. Everyone got their Fridays back.', 'bg-[radial-gradient(at_bottom_left,#a64624,#242424_60%)] text-chalk lg:-rotate-7 lg:col-span-6'],
-  ['SL', 'Sofia Lindqvist', 'COO, Tarn Manufacturing', 'They talked to our floor managers before our board. It showed.', 'bg-transparent text-carbon lg:col-span-5 lg:col-start-8'],
-  ['MF', 'Marcus Feld', 'CFO, Norland Foods Group', 'Month-end close went from eleven days to six. The agents do the matching. My team does the judgement.', 'bg-linear-to-br from-[#eb5b27] to-carbon text-white lg:rotate-6 lg:col-span-5 lg:col-start-5 lg:-mt-16'],
-  ['AK', 'Aisha Karim', 'CHRO, Meridian Health Partners', 'They spent the first two weeks with our recruiters, not our data. That is why adoption stuck.', 'bg-[#f5f3f0] text-carbon lg:-rotate-4 lg:col-span-3'],
-  ['TI', 'Tomás Ibarra', 'Head of IT, Castell Insurance', 'Clear scope, clear guardrails, no black boxes. Security signed off in one meeting.', 'bg-linear-to-br from-[#242424] to-[#4a423e] text-white lg:rotate-3 lg:col-span-4 lg:-mt-16'],
-  ['DO', 'Daniel Osei', 'MD Commercial Banking, Brightwater Bank', 'One workflow, live in nine weeks, measured in hours saved. Then we funded the next three.', 'bg-linear-to-br from-[#242424] to-[#3b3937] text-chalk lg:-rotate-3 lg:col-span-5'],
-  ['EV', 'Elena Varga', 'Head of Professional Services, Kestrel Advisory', 'Proposal turnaround dropped from five days to two. Our partners noticed before the numbers did.', 'bg-linear-to-br from-[#f5f3f0] to-[#ffc4a8] text-carbon lg:rotate-5 lg:col-span-4'],
-] as const
-
-export function Testimonials() {
-  return <section aria-labelledby="reviews-heading" className="overflow-clip bg-[#f0eee9] text-carbon">
-    <div className="mx-auto w-full max-w-[1440px] px-[clamp(24px,5.56vw,80px)] py-[clamp(76px,8.9vw,128px)]">
-      <div className="grid items-start gap-8 lg:grid-cols-[1fr_auto]">
-        <div data-reveal className="grid gap-5">
-          <h2 id="reviews-heading" className="text-[clamp(54px,6.67vw,96px)] leading-none tracking-[-.03em]">In their words.</h2>
-          <p className="max-w-[520px] text-xl leading-[1.4] text-[#4d4843]">Operations, finance, people and technology leaders on what changed once the first workflow went live.</p>
-        </div>
-        <div data-reveal className="grid justify-items-start lg:justify-items-end">
-          <p className="font-[family-name:'Geist:Thin'] text-[clamp(112px,16.67vw,240px)] leading-none font-thin tracking-[-.04em]">4.9</p>
-          <p className="text-lg">Average across 18 client reviews</p>
-          <a href="#contact" className="tertiary-fill inline-flex min-h-11 items-center text-base text-[#eb5b27]"><span data-cta-label>Discuss your priority workflow</span></a>
-        </div>
-      </div>
-      <div className="mt-12 grid gap-5 md:grid-cols-2 lg:mt-28 lg:grid-cols-12 lg:items-start lg:gap-x-4 lg:gap-y-14 xl:gap-y-20">
-        {reviews.map(([initials, name, role, quote, style]) => <figure key={name} data-reveal className={`relative grid gap-8 rounded-2xl p-[clamp(24px,3vw,44px)] ${style} ${initials === 'SL' ? '' : 'shadow-[0_20px_48px_#21191125]'}`}>
-          <blockquote className="text-[clamp(20px,2.3vw,33px)] leading-[1.16] tracking-[-.025em]"><span aria-hidden="true" className="mr-1">“</span>{quote}</blockquote>
-          <figcaption className="flex items-center gap-3 text-sm leading-snug">
-            <span aria-hidden="true" className={`${mono} grid size-10 shrink-0 place-items-center rounded-lg border border-current`}>{initials}</span>
-            <span><strong className="block font-medium">{name}</strong>{role}</span>
-          </figcaption>
-        </figure>)}
-      </div>
-    </div>
-  </section>
 }
