@@ -80,12 +80,11 @@ export default function SiteNav({ onSoon, ctaArrow, logo }: { onSoon: (label: st
             {items.map((item) => <li key={item.label} onMouseEnter={() => enter(item.menu ? item.label : null)}>
               {item.menu
                 ? item.href
-                  // A menu with its own page: the label goes to the page (top of the hero), the chevron opens the menu for keyboard users.
+                  // A menu with its own page: the label goes to the page; hover or keyboard focus opens its menu (Saad: no chevrons, hover is enough).
                   ? <div className={`flex items-center rounded-xl transition-colors ${open === item.label ? 'bg-white/10' : 'hover:bg-white/10'}`}>
-                    <a href={item.href} onClick={toTop(item.href)} className="flex min-h-11 items-center pl-3 2xl:pl-3.5">{item.label}</a>
-                    <button type="button" aria-label={`${item.label} menu`} aria-expanded={open === item.label} aria-controls="mega-panel" onClick={() => setOpen(open === item.label ? null : item.label)} className="group grid min-h-11 place-items-center pr-3 pl-2 2xl:pr-3.5">{chevron}</button>
+                    <a href={item.href} onClick={toTop(item.href)} onFocus={() => setOpen(item.label)} className="flex min-h-11 items-center px-3 2xl:px-3.5">{item.label}</a>
                   </div>
-                  : <button type="button" aria-expanded={open === item.label} aria-controls="mega-panel" onClick={() => setOpen(open === item.label ? null : item.label)} className={`group gap-2 ${linkBase} ${open === item.label ? 'bg-white/10' : ''}`}>{item.label}{chevron}</button>
+                  : <button type="button" aria-expanded={open === item.label} aria-controls="mega-panel" onClick={() => setOpen(open === item.label ? null : item.label)} className={`group ${linkBase} ${open === item.label ? 'bg-white/10' : ''}`}>{item.label}</button>
                 : <a href={item.href || '#'} aria-current={item.current ? 'page' : undefined} onClick={go(item.label, item.href ?? '')} className={`${linkBase} relative`}>
                   {item.label}{item.tag && <span className={tagClass}>{item.tag}<span className="sr-only"> case studies</span></span>}
                   {item.current && <span aria-hidden="true" className="absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-[#eb5b27]" />}

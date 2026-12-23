@@ -6,7 +6,7 @@ import { audiences, roles, services } from './content'
 
 export default function WhoWeHelpPage() {
   return <main>
-    <PageHero top="Built for the leaders" accent="who own the outcome." sub="We work with enterprise leaders and with founders of professional services firms. Different scale, the same need: progress you can measure." label="People at the centre"
+    <PageHero icon="who" top="Built for the leaders" accent="who own the outcome." sub="We work with enterprise leaders and with founders of professional services firms. Different scale, the same need: progress you can measure." label="People at the centre"
       actions={<><Primary href="#/contact">Discuss your priority workflow</Primary><Tertiary href="#/solutions">Explore solutions</Tertiary></>} />
 
     {audiences.map((a, i) => {

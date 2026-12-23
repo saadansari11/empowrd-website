@@ -34,25 +34,12 @@ function Hero() {
     [760, 560, 460, 'hero-blob-c', 'url(#hm-light)'],
     [1300, 520, 420, 'hero-blob-d', 'url(#hm-deep)'],
   ]
-  return <section id="about-top" className="relative isolate overflow-clip bg-carbon [container-type:inline-size]">
+  return <section id="about-top" className="relative isolate overflow-clip border-b border-[#f0eee9]/12 bg-carbon [container-type:inline-size]">
     {/* Position from Saad's updated Figma hero (pattern 383:33737). Saad asked for it to stay still; heroMarkMotion
         'loop' would make it drift top to bottom with a second copy one period apart. */}
-    <div aria-hidden="true" className={`pointer-events-none absolute top-[-6.94cqw] left-[42.5%] w-[81.11%] opacity-[.14] select-none max-lg:top-[38%] max-lg:left-[28%] max-lg:w-[150%] ${heroMarkMotion === 'loop' ? 'motion-safe:animate-[hero-mark-fall_60s_linear_infinite]' : ''}`}>
-      {(heroMarkMotion === 'loop' ? [0, 1] : [1]).map(n => <svg key={n} viewBox="0 0 1527 1232" className={`block h-auto w-full pb-[18%] ${n ? '' : 'absolute bottom-full left-0'}`}>
-      <defs>
-        <clipPath id={`hm-clip-${n}`}><path d={heroMarkPath} /></clipPath>
-        <linearGradient id={`hm-base-${n}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f0eee9" stopOpacity=".55" /><stop offset=".45" stopColor="#eb5b27" /><stop offset="1" stopColor="#242424" stopOpacity=".6" />
-        </linearGradient>
-        <radialGradient id={`hm-light-${n}`}><stop offset="0" stopColor="#f0eee9" stopOpacity=".95" /><stop offset="1" stopColor="#f0eee9" stopOpacity="0" /></radialGradient>
-        <radialGradient id={`hm-deep-${n}`}><stop offset="0" stopColor="#242424" stopOpacity=".95" /><stop offset="1" stopColor="#242424" stopOpacity="0" /></radialGradient>
-      </defs>
-      <g clipPath={`url(#hm-clip-${n})`}>
-        <rect width="1527" height="1232" fill="#eb5b27" />
-        <rect width="1527" height="1232" fill={`url(#hm-base-${n})`} className="hero-liquid-base" />
-        {blobs.map(([cx, cy, r, anim, fill]) => <circle key={anim} cx={cx} cy={cy} r={r} fill={fill.replace(")", `-${n})`)} className={`hero-liquid ${anim}`} />)}
-      </g>
-    </svg>)}
+    <div aria-hidden="true" className={`pointer-events-none absolute top-[-6.94cqw] left-[42.5%] w-[81.11%] select-none max-lg:top-[38%] max-lg:left-[28%] max-lg:w-[150%] ${heroMarkMotion === 'loop' ? 'motion-safe:animate-[hero-mark-fall_60s_linear_infinite]' : ''}`}>
+      {/* Saad (2026-12-23): an outline of the mark instead of the filled liquid version, like the other pages' heroes. */}
+      <svg viewBox="0 0 1527 1232" className="block h-auto w-full fill-none stroke-[#f0eee9]/[.09]"><path d={heroMarkPath} strokeWidth="1" vectorEffect="non-scaling-stroke" /></svg>
     </div>
     <div className={`${container} flex min-h-[520px] flex-col justify-end pt-[clamp(140px,11.46cqw,165px)] pb-[clamp(64px,7.2cqw,104px)] lg:h-[651px]`}>
       <svg viewBox="0 0 58 58" aria-hidden="true" className="mb-[clamp(48px,7.4cqw,106px)] size-[clamp(44px,4.03cqw,58px)] fill-[#eb5b27] motion-safe:animate-[rise_820ms_var(--ease-reveal)_both]"><path d="M0 58V.18H.95L1.39.64 16.48 15.85V15.8L20.76 20.1V0H21.7L22.05.34 37.24 15.62 41.52 19.93 58 36.54V58H41.52V20.78L39.53 18.77C38.68 17.93 37.24 18.52 37.24 19.72V37.52L20.76 20.95 18.76 18.95C17.92 18.11 16.48 18.7 16.48 19.9V58H0Z" /></svg>

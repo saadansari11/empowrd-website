@@ -67,7 +67,7 @@ function Booking() {
 
 export default function ContactPage() {
   return <main>
-    <PageHero top="Discuss your" accent="priority workflow." sub="Tell us about one workflow that is slowing the business down. We reply within two working days." aside={<Enquiry />} />
+    <PageHero icon="contact" top="Discuss your" accent="priority workflow." sub="Tell us about one workflow that is slowing the business down. We reply within two working days." aside={<Enquiry />} />
 
     <Band id="contact-book" tone="light">
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-20">

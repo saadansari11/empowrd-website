@@ -44,7 +44,7 @@ function Hub({ part }: { part?: string }) {
   const reports = resources.filter((r) => r.kind === 'Report')
   const guides = resources.filter((r) => r.kind === 'Guide')
   return <main>
-    <PageHero top="Research and ideas" accent="for leaders." sub="Articles, reports and sessions on making AI pay off in the work." label="Human by design"
+    <PageHero icon="resources" top="Research and ideas" accent="for leaders." sub="Articles, reports and sessions on making AI pay off in the work." label="Human by design"
       actions={<div role="group" aria-label="Filter resources" className="flex flex-wrap gap-2">
         {filters.map(([id, label]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`min-h-10 rounded-full border px-4 text-sm transition-colors ${filter === id ? 'border-[#eb5b27] bg-[#eb5b27] text-white' : 'border-white/20 text-[#f0eee9]/80 hover:border-white/40'}`}>{label}</button>)}
       </div>} />

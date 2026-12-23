@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { pageIcons, type PageIcon } from './pageIcons'
 import { Art, Selection, asset, container, delay, ghost, glassCard, gradientDrift, glowingCta, italic, padding, primaryArrow, textLink } from './ui'
 
 // Shared building blocks for the inner pages, in the same language as Home and About:
@@ -10,24 +11,23 @@ export const cardTitle = `${light} text-[clamp(22px,2vw,28px)] leading-[1.15] tr
 export const lightCard = 'rounded-2xl border border-[#242424]/10 bg-[#242424]/[.03]'
 export const muted = 'text-[#f0eee9]/70'
 
-// A shorter hero with the brand mark outline and one soft gradient, like the About hero.
-export function PageHero({ top, accent, sub, actions, label, aside, compact = false, full = false }: {
-  top: string; accent: string; sub?: string; actions?: ReactNode; label?: string; aside?: ReactNode; compact?: boolean; full?: boolean
+// Inner page hero after the About hero (Saad, 2026-12-23): the page's icon top left, one short statement below
+// with its last part in Blaze Gelasio italic, and the same icon drawn very large as a faint outline behind.
+// No CTAs and no floating labels. sub, actions and label are accepted but no longer shown.
+export function PageHero({ top, accent, icon, aside, compact = false, full = false }: {
+  top: string; accent: string; icon?: PageIcon; sub?: string; actions?: ReactNode; label?: string; aside?: ReactNode; compact?: boolean; full?: boolean
 }) {
-  return <section className="relative isolate overflow-clip bg-carbon [container-type:inline-size]">
-    <img src={asset('about/hero-mark.svg')} alt="" aria-hidden="true" draggable={false} className="pointer-events-none absolute top-[-7.08cqw] left-[42.85%] h-auto w-[125.6%] max-w-none opacity-[.12] select-none max-lg:top-[30%] max-lg:left-[30%] max-lg:w-[180%]" />
-    <div aria-hidden="true" className="pointer-events-none absolute top-[-30%] right-[-10%] -z-10 aspect-square w-[min(70vw,900px)] rounded-full bg-[radial-gradient(circle,#eb5b2733,transparent_62%)]" />
-    <div className={`${container} grid items-center gap-12 pt-[clamp(130px,11cqw,165px)] pb-[clamp(64px,7cqw,104px)] ${aside ? 'lg:grid-cols-[1fr_minmax(0,.95fr)]' : ''} ${full ? 'min-h-[calc(100svh-60px)]' : compact ? '' : 'min-h-[520px] lg:min-h-[600px]'}`}>
-      <div className="relative max-w-[920px] text-white">
-        <h1 className="grid">
-          <span className={`${light} text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]`}>{top}</span>
-          <span className={`${italic} text-[clamp(48px,6.67vw,96px)] leading-[.98] tracking-[-.02em] motion-safe:animate-[rise_980ms_var(--ease-reveal)_190ms_both]`}>{accent}</span>
-        </h1>
-        {sub && <p className={`${light} mt-8 max-w-[520px] text-[20px] leading-[30px] text-sand motion-safe:animate-[rise_820ms_var(--ease-reveal)_365ms_both]`}>{sub}</p>}
-        {actions && <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2 motion-safe:animate-[rise_820ms_var(--ease-reveal)_480ms_both]">{actions}</div>}
+  const art = icon && pageIcons[icon]
+  return <section className="relative isolate overflow-clip border-b border-[#f0eee9]/12 bg-carbon [container-type:inline-size]">
+    {art && <svg viewBox={art.box} aria-hidden="true" preserveAspectRatio="xMidYMid meet" className="pointer-events-none absolute top-[-12%] right-[-14%] h-[135%] w-auto fill-none stroke-[#f0eee9]/[.09] max-lg:top-[18%] max-lg:right-[-40%] max-lg:h-[95%]">
+      {art.d.map((d, i) => <path key={i} d={d} strokeWidth="1" vectorEffect="non-scaling-stroke" />)}
+    </svg>}
+    <div className={`${container} grid items-end gap-12 pt-[clamp(130px,11cqw,165px)] pb-[clamp(64px,7cqw,104px)] ${aside ? 'lg:grid-cols-[1fr_minmax(0,.95fr)]' : ''} ${full ? 'min-h-[calc(100svh-60px)]' : compact ? '' : 'min-h-[520px]'}`}>
+      <div className="relative flex h-full max-w-[724px] flex-col justify-end text-[#f0eee9]">
+        {art && <svg viewBox={art.box} aria-hidden="true" className="mb-[clamp(48px,7.4cqw,106px)] h-[clamp(44px,4.03cqw,58px)] w-auto self-start fill-[#eb5b27] motion-safe:animate-[rise_820ms_var(--ease-reveal)_both]">{art.d.map((d, i) => <path key={i} d={d} />)}</svg>}
+        <h1 className={`${light} text-[clamp(32px,3.62vw,52px)] leading-[1.15] tracking-[-1px] motion-safe:animate-[rise_900ms_var(--ease-reveal)_120ms_both]`}>{top} <span className={`${italic} text-[#eb5b27]`}>{accent}</span></h1>
       </div>
       {aside && <div className="relative motion-safe:animate-[rise_900ms_var(--ease-reveal)_300ms_both]">{aside}</div>}
-      {label && !aside && <Selection drag className="absolute right-[12%] bottom-[22%] hidden text-white lg:block" stagger={1200} cycle={9}>{label}</Selection>}
     </div>
   </section>
 }
