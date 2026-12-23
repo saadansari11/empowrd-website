@@ -18,7 +18,7 @@ export function PageHero({ top, accent, icon, aside, compact = false, full = fal
   top: string; accent: string; icon?: PageIcon; sub?: string; actions?: ReactNode; label?: string; aside?: ReactNode; compact?: boolean; full?: boolean
 }) {
   const art = icon && pageIcons[icon]
-  return <section className="relative isolate overflow-clip bg-carbon [container-type:inline-size]">
+  return <section className="relative isolate overflow-clip border-b border-[#f0eee9]/12 bg-carbon [container-type:inline-size]">
     {art && <svg viewBox={art.box} aria-hidden="true" preserveAspectRatio="xMidYMid meet" className="pointer-events-none absolute top-[-12%] right-[-14%] h-[135%] w-auto fill-none stroke-[#f0eee9]/[.09] max-lg:top-[18%] max-lg:right-[-40%] max-lg:h-[95%]">
       {art.d.map((d, i) => <path key={i} d={d} strokeWidth="1" vectorEffect="non-scaling-stroke" />)}
     </svg>}
