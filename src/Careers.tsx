@@ -33,7 +33,7 @@ export default function CareersPage() {
   const [team, setTeam] = useState('All teams')
   const list = jobs.filter(([, t]) => team === 'All teams' || t === team)
   return <main>
-    <PageHero top="Do the most" accent="human work." sub="Join a small team helping organisations use AI to free people for the work that needs them." label="Built together"
+    <PageHero icon="about" top="Do the most" accent="human work." sub="Join a small team helping organisations use AI to free people for the work that needs them." label="Built together"
       actions={<><Primary href="#careers-roles">See open roles</Primary><Tertiary href="#/about">About Empowrd</Tertiary></>} />
 
     <Band id="careers-values" tone="light">

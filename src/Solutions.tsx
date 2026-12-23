@@ -7,7 +7,7 @@ import SolutionsBento from './SolutionsBento'
 
 function Overview() {
   return <main>
-    <PageHero top="AI that shows up" accent="in the numbers." sub="Three engagements for leaders who need AI to change how work gets done."
+    <PageHero icon="solutions" top="AI that shows up" accent="in the numbers." sub="Three engagements for leaders who need AI to change how work gets done."
       actions={<><Primary href="#/contact">Discuss your priority workflow</Primary><Tertiary href="#/process">How we work</Tertiary></>} />
 
     <Band id="solutions-list">
@@ -55,7 +55,7 @@ function Detail({ s }: { s: Service }) {
   const study = cases.find((c) => c.slug === s.caseSlug)!
   const others = services.filter((o) => o.slug !== s.slug)
   return <main>
-    <PageHero top={s.hero[0]} accent={s.hero[1]} sub={s.hero[2]} label={s.title.split(' ')[0]}
+    <PageHero icon="solutions" top={s.hero[0]} accent={s.hero[1]} sub={s.hero[2]} label={s.title.split(' ')[0]}
       actions={<><Primary href="#/contact">Discuss your priority workflow</Primary><Tertiary href={`#/cases/${study.slug}`}>Read a case study</Tertiary></>} />
 
     <Band id="solution-stalls">

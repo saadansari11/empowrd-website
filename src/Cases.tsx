@@ -15,7 +15,7 @@ function Metrics({ items, large = false }: { items: [string, string][]; large?: 
 
 function Hub() {
   return <main>
-    <PageHero top="Progress you can" accent="measure." sub="Three recent engagements. Each one tied to a number the client already reported to their board." label="Practical progress"
+    <PageHero icon="cases" top="Progress you can" accent="measure." sub="Three recent engagements. Each one tied to a number the client already reported to their board." label="Practical progress"
       actions={<><Primary href="#/contact">Discuss your priority workflow</Primary><Tertiary href="#/process">How we work</Tertiary></>} />
 
     <Band id="cases-list">
