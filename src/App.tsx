@@ -352,7 +352,6 @@ function Hero() {
       <CodeCard enable />
       <div className="pointer-events-none absolute inset-x-[clamp(24px,5.56vw,80px)] bottom-6 z-[2] h-[160px] lg:inset-0 lg:h-auto"><CodeCard /></div>
       <div className="relative z-[3] max-w-[790px] text-white">
-        <Selection drag className="absolute -top-[49px] left-[10px] hidden lg:block" stagger={900} cycle={8}>Start with the work</Selection>
         <Selection drag className="absolute top-[min(13.19vw,190px)] left-[min(31.94vw,460px)] z-[1] hidden lg:block" stagger={3200} cycle={11}>Human by design</Selection>
         <h1 className="grid gap-0">
           <span className="text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]">Turn AI ambition into</span>

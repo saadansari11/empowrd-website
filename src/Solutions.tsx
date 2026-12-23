@@ -7,7 +7,7 @@ import Approach from './Approach'
 
 function Overview() {
   return <main>
-    <PageHero top="AI that shows up" accent="in the numbers." sub="Three engagements for leaders who need AI to change how work gets done." label="Start with the work"
+    <PageHero top="AI that shows up" accent="in the numbers." sub="Three engagements for leaders who need AI to change how work gets done."
       actions={<><Primary href="#/contact">Discuss your priority workflow</Primary><Tertiary href="#/process">How we work</Tertiary></>} />
 
     <Band id="solutions-list">

@@ -5,7 +5,7 @@ import { mono } from './ui'
 
 export function NotFoundPage() {
   return <main>
-    <PageHero full top="Page not found." accent="Lost the thread?" sub="This page has moved or does not exist." label="Start with the work"
+    <PageHero full top="Page not found." accent="Lost the thread?" sub="This page has moved or does not exist."
       actions={<><Primary href="#home">Back to home</Primary><Tertiary href="#/contact">Contact us</Tertiary></>} />
   </main>
 }

@@ -26,7 +26,7 @@ const faq: [string, string][] = [
 
 export default function ProcessPage() {
   return <main>
-    <PageHero top="Three steps to" accent="real progress." sub="Diagnose, blueprint, implement. A simple path from the first conversation to change you can measure." label="Start with the work"
+    <PageHero top="Three steps to" accent="real progress." sub="Diagnose, blueprint, implement. A simple path from the first conversation to change you can measure."
       actions={<><Primary href="#/contact">Discuss your priority workflow</Primary><Tertiary href="#/cases">See the results</Tertiary></>} />
 
     <Band id="process-steps" className="bg-carbon">
