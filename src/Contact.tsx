@@ -7,17 +7,19 @@ import { icon } from './content'
 // Nothing is sent from this preview.
 
 const topics = ['HR & People', 'Finance', 'Operations', 'Client delivery', 'Not sure yet']
+// Saad (2026-12-23): heavier liquid glass so the background lines don't read through the form.
+const liquidGlass = 'relative isolate overflow-hidden rounded-[28px] border border-white/20 bg-[#242424]/80 bg-[radial-gradient(120%_80%_at_0%_0%,#f0eee926,transparent_55%),radial-gradient(90%_70%_at_100%_100%,#eb5b2714,transparent_60%)] shadow-[0_30px_80px_#0008,inset_0_1px_0_#f0eee966,inset_1px_0_0_#f0eee926,inset_0_-1px_0_#f0eee91a,inset_0_0_40px_#f0eee90d] backdrop-blur-[60px] backdrop-saturate-[1.6] before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-[linear-gradient(160deg,#f0eee91f_0%,transparent_28%,transparent_72%,#f0eee90f_100%)]'
 const field = 'min-h-12 w-full rounded-xl border border-white/14 bg-white/[.04] px-4 text-base text-white outline-none transition-colors placeholder:text-[#f0eee9]/45 focus:border-[#eb5b27]'
 
 function Enquiry() {
   const [topic, setTopic] = useState(topics[0])
   const [sent, setSent] = useState(false)
-  if (sent) return <div role="status" className={`${glassCard} grid gap-4 p-[clamp(24px,3vw,40px)] text-[#f0eee9]`}>
+  if (sent) return <div role="status" className={`${liquidGlass} grid gap-4 p-[clamp(24px,3vw,40px)] text-[#f0eee9]`}>
     <h2 className="text-[28px] leading-tight">Thank you.</h2>
     <p className="text-lg text-[#f0eee9]/75">In the live site a real person reads every note and replies within two working days. This preview does not send anything.</p>
     <button type="button" onClick={() => setSent(false)} className="w-fit text-[#eb5b27] underline decoration-dotted underline-offset-4">Write another note</button>
   </div>
-  return <form onSubmit={(e) => { e.preventDefault(); setSent(true) }} className={`${glassCard} grid gap-4 p-[clamp(20px,2.6vw,36px)] text-[#f0eee9]`}>
+  return <form onSubmit={(e) => { e.preventDefault(); setSent(true) }} className={`${liquidGlass} grid gap-4 p-[clamp(20px,2.6vw,36px)] text-[#f0eee9]`}>
     <h2 className="text-[clamp(24px,2vw,28px)] leading-tight">Send an enquiry</h2>
     <div className="grid gap-3 sm:grid-cols-2">
       <label className="grid gap-1.5 text-sm text-[#f0eee9]/70">Name<input required autoComplete="name" className={field} /></label>
@@ -30,7 +32,7 @@ function Enquiry() {
       <div className="flex flex-wrap gap-2">{topics.map((t) => <button key={t} type="button" aria-pressed={topic === t} onClick={() => setTopic(t)} className={`min-h-10 rounded-full border px-4 text-sm transition-colors ${topic === t ? 'border-[#eb5b27] bg-[#eb5b27]/15 text-[#eb5b27]' : 'border-white/20 hover:border-white/40'}`}>{t}</button>)}</div>
     </fieldset>
     <label className="grid gap-1.5 text-sm text-[#f0eee9]/70">Message<textarea rows={4} placeholder="What is the workflow, and what would better look like?" className={`${field} py-3`} /></label>
-    <label className="flex items-center gap-3 text-sm text-[#f0eee9]/70"><input required type="checkbox" className="size-4 accent-[#eb5b27]" />I agree to the <a href="#/privacy" className="underline decoration-dotted underline-offset-4">privacy policy</a>.</label>
+    <label className="flex items-center gap-3 text-sm text-[#f0eee9]/70"><input required type="checkbox" className="size-4 accent-[#eb5b27]" /><span>I agree to the <a href="#/privacy" className="underline decoration-dotted underline-offset-4">privacy policy</a>.</span></label>
     <button type="submit" className="cta-flow mt-2 min-h-12 w-fit rounded-xl bg-[#eb5b27] px-6 text-base whitespace-nowrap max-sm:px-4 max-sm:text-[15px] text-white shadow-[inset_0_1px_0_#ffffff40,0_4px_18px_#eb5b2759]">Discuss your priority workflow <span aria-hidden="true">↗</span></button>
   </form>
 }
