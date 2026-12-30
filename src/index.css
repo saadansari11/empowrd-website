@@ -330,9 +330,6 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
   .who-panel { position: sticky; top: min(0px, calc(100svh - var(--panel))); height: var(--panel); }
   .who-card { transform-origin: 50% 40%; will-change: transform; }
   .who-hold { height: var(--hold); }
-  .who-target-0, .who-target-1 { scroll-margin-top: -84px; } /* cancels the page's scroll padding */
-  .who-target-0 { top: 0; }
-  .who-target-1 { top: calc(var(--panel) + var(--hold)); }
   .who-mark { top: calc(var(--my) * var(--u)); left: calc(var(--mx) * 100vw / 1440); width: calc(1629 * var(--u)); }
   .who-grid { display: grid; grid-template-columns: 1fr 1fr; align-content: start; padding-top: calc(100px + 14 * var(--u)); }
   .who-label { font-size: max(12px, calc(14 * var(--u))); line-height: 1.3; }

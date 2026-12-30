@@ -23,14 +23,9 @@ import { asset, container, padding, display, italic, mono, medium, grid, ctaBase
 
 const sections = [
   ['home', 'Home'], ['human', 'Human by Design'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
-  ['services', 'What we do'], ['approach', 'Our approach'], ['who', 'Who we help'],
+  ['who', 'Who we help'], ['approach', 'Our approach'],
   ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'Start a conversation'],
 ]
-const services = [
-  ['01a9411064633d1a.svg', 'Enterprise AI Transformation', 'Create greater capacity, reduce dependency on key individuals and build a business that can grow beyond its founders.', 'ai'],
-  ['c4af4d1c02b8a6a8.svg', 'Workflow & Operational Transformation', 'Improve the systems and processes that connect your people, operations and business performance.', 'workflow'],
-  ['edbe90cbfb370a79.svg', 'Professional Services Growth', 'Create greater capacity, reduce dependency on key individuals and build a business that can grow beyond its founders.', 'growth'],
-] as const
 const cases = [
   { image: 'our-work-team.png', alt: 'Empowrd colleagues gathered around an outdoor table with laptops', title: 'Rethinking month-end close', tag: 'Finance operations', extras: ['Enterprise AI', 'Reconciliation'], objectPosition: '44% center' },
   { image: '6feb840a3ee506bc.png', alt: 'Colleagues working on laptops at a shared table', title: 'A simpler start for new hires', tag: 'People & HR', extras: ['Onboarding', 'Workflow design'] },
@@ -171,72 +166,6 @@ function Eyebrow({ n, light = false }: { n: number; light?: boolean }) {
   return <p className={`${mono} text-[13px] leading-[21px] tracking-[.04em] uppercase ${light ? 'text-[#eb5b27]' : 'text-ember'}`}>{index(n)} / {sections[n - 1][1]}</p>
 }
 
-
-const serviceLinks = { ai: 'enterprise-ai', workflow: 'workflow', growth: 'growth' } as const
-// Back-of-card copy. Enterprise uses its Solutions page line, since its old copy repeated Professional Services Growth.
-const serviceBacks = {
-  ai: 'We help leadership teams move AI from pilots into daily operations, with clear owners and measures.',
-} as const
-
-// Saad's "What we do card" (Figma 288:2311): dark glass front with the Blaze icon, Blaze back with the icon in Cloud Dancer.
-// It turns over like a physical card: on hover with a mouse, or with the View details button on touch and keyboard.
-function ServiceCard({ service: [icon, title, description, kind], i }: {
-  service: (typeof services)[number]
-  i: number
-}) {
-  const [pinned, setPinned] = useState(false)
-  const [hovered, setHovered] = useState(false)
-  const flipped = pinned || hovered
-  const frontButton = useRef<HTMLButtonElement>(null)
-  const backButton = useRef<HTMLButtonElement>(null)
-  const moveFocus = useRef(false)
-  const detailsId = `service-details-${i + 1}`
-  const face = 'col-start-1 row-start-1 flex min-w-0 flex-col rounded-2xl border border-white/16 p-[clamp(20px,2.25vw,32px)] text-[#f0eee9] motion-safe:backface-hidden'
-  const heading = "font-[family-name:'Geist:Light'] text-[clamp(24px,2.5vw,30px)] leading-[1.15] font-light tracking-[-.01em] text-pretty"
-  const mark = (color: string) => <div aria-hidden="true" className="mb-auto flex justify-end pt-6">
-    <span className={`block h-[clamp(64px,6.5vw,93px)] w-[clamp(70px,7.1vw,102px)] mask-contain mask-right-top mask-no-repeat ${color}`} style={{ maskImage: `url(${asset(icon)})` }} />
-  </div>
-  const toggle = () => {
-    moveFocus.current = true
-    setPinned((value) => !value)
-  }
-  useEffect(() => {
-    if (!moveFocus.current) return
-    moveFocus.current = false
-    const button = pinned ? backButton.current : frontButton.current
-    button?.focus({ preventScroll: true })
-  }, [pinned])
-
-  return <article
-    id={`service-${i + 1}`}
-    data-reveal
-    style={delay(i * 95)}
-    className="group/card relative grid min-w-0 perspective-[1400px] focus-within:z-10"
-    onPointerEnter={({ pointerType }) => { if (pointerType === 'mouse') setHovered(true) }}
-    onPointerLeave={({ pointerType }) => { if (pointerType === 'mouse') { setHovered(false); setPinned(false) } }}
-    onKeyDown={(event) => { if (event.key === 'Escape' && pinned) { event.stopPropagation(); toggle() } }}
-  >
-    <div className={`grid min-h-[405px] rounded-2xl shadow-[0_14px_38px_#0005] motion-safe:transform-3d motion-safe:transition-[transform,box-shadow] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.2,.85,.25,1.08)] lg:min-h-[440px] ${flipped ? 'shadow-[0_28px_60px_-12px_#eb5b2759] motion-safe:[transform:translateY(-6px)_rotateY(180deg)]' : 'motion-safe:[transform:rotateY(0deg)]'}`}>
-      <div
-        inert={flipped}
-        className={`${face} relative isolate gap-5 bg-white/[.055] bg-[linear-gradient(148.5deg,#fff2_7.735%,transparent_41.547%,transparent_66.9%,#fff1_92.265%)] shadow-[inset_0_1px_0_#fff4,inset_0_-1px_0_#fff1] backdrop-blur-[24px] ${flipped ? 'motion-reduce:invisible' : ''}`}
-      >
-        {mark('bg-[#eb5b27]')}
-        <h3 className={`${heading} ${kind === 'workflow' ? '' : 'max-w-[297px]'}`}>{title}</h3>
-        <button ref={frontButton} type="button" aria-label={`View details about ${title}`} aria-expanded={flipped} aria-controls={detailsId} onClick={toggle} className="tertiary-fill -mt-3 inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-base font-normal text-ember"><span data-cta-label>View details</span></button>
-      </div>
-      <div id={detailsId} inert={!flipped} className={`${face} gap-5 bg-[#eb5b27] shadow-[inset_0_1px_0_#fff5] motion-safe:rotate-y-180 ${!flipped ? 'motion-reduce:invisible' : ''}`}>
-        {mark('bg-[#f0eee9]')}
-        <h3 className={heading}>{title}</h3>
-        <p className="font-[family-name:var(--regular)] text-base leading-[1.35] font-normal">{kind in serviceBacks ? serviceBacks[kind as keyof typeof serviceBacks] : description}</p>
-        <div className="-my-2 flex flex-wrap items-center gap-x-6">
-          <a href={`#/solutions/${serviceLinks[kind]}`} className="tertiary-fill inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-sm font-normal text-[#f0eee9]"><span data-cta-label>Explore the service</span></a>
-          <button ref={backButton} type="button" aria-label={`Back to ${title} overview`} aria-expanded={flipped} aria-controls={detailsId} onClick={toggle} className="tertiary-fill inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-sm font-normal text-[#242424] [@media(hover:hover)]:hidden"><span data-cta-label>Back</span></button>
-        </div>
-      </div>
-    </div>
-  </article>
-}
 
 const vennDiscs = [
   { left: 11.11, top: 4.17, labelX: 27, labelY: 27, title: 'People & organisations', label: ['People &', 'organisations'], detail: 'Help teams adopt new ways of working while keeping human judgement where it matters.' },
@@ -491,22 +420,14 @@ export default function App() {
 
       <Challenge />
 
-      <Section n={5}>
-        <SectionHeading title={<>We put AI to work.<br />Where it matters most.</>} href="#solutions" label="Explore our solutions" />
-        <div id="solutions" className="relative grid gap-[27px] md:grid-cols-3">
-          <div aria-hidden="true" className="pointer-events-none absolute -inset-y-16 inset-x-0 bg-[radial-gradient(ellipse_at_40%_82%,#a73c1e28,transparent_66%)]" />
-          {services.map((service, i) => <ServiceCard key={service[1]} service={service} i={i} />)}
-        </div>
-      </Section>
+      <WhoStack id="who" />
 
       <Section n={6} className="bg-carbon">
         <SectionHeading approach title="Three steps to real progress." href="#work" label="Discover our approach" />
         <Approach />
       </Section>
 
-      <WhoStack id="who" />
-
-      <Section n={8}>
+      <Section n={7}>
         <CaseStudies onRead={show} />
       </Section>
 
@@ -527,7 +448,7 @@ export default function App() {
             try { await navigator.clipboard.writeText(value); setCopyStatus('Draft copied.') }
             catch { draft.current?.select(); setCopyStatus('Copy unavailable. Your draft is selected so you can copy it manually.') }
           }}>Copy draft</button><p role="status" className="text-sm text-sand">{copyStatus}</p></div>
-        </> : services.some(([, title]) => title === detail.title) && <a className={`${textLink} tertiary-fill text-ember`} href="#contact" onClick={() => dialog.current?.close()}><span data-cta-label>Discuss your priority workflow</span></a>}
+        </> : null}
       </div>
     </dialog>
   </div>

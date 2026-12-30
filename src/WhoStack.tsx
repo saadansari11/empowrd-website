@@ -74,8 +74,6 @@ export default function WhoStack({ id }: { id: string }) {
 
   return <section id={id} aria-label="Who we help" className="who-stack relative bg-[#171615] text-[#f0eee9]">
     {panels.map((panel, i) => <div key={panel.id} className="contents">
-      {/* Link targets sit outside the pinned panels, so links land where the panel is fully in place. */}
-      <span id={`${id}-${panel.id}`} aria-hidden="true" className={`who-target-${i} absolute left-0`} />
       <div className="who-panel">
         <article ref={(node) => { cards.current[i] = node }} aria-labelledby={`${id}-${panel.id}-title`} data-shown={shown[i]} className={`who-card relative h-full overflow-hidden bg-[#242424] ${i ? 'border-t border-[#f0eee9]/14' : ''}`}>
           <svg ref={(node) => { marks.current[i] = node }} aria-hidden="true" viewBox="0 0 1527 1232" className="who-mark pointer-events-none absolute max-w-none fill-none stroke-[#f0eee9]/[.09]" style={{ '--mx': panel.mark.x, '--my': panel.mark.y } as CSSProperties}>
