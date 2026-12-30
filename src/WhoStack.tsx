@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { heroMarkPath } from './About'
-import { asset, container, medium } from './ui'
+import { asset, container, ghost, medium } from './ui'
 
 // "Who we help" (Saad's frames, Figma 543:13936 and 543:13993, 2026-12-30): two full-screen panels that stack.
 // Enterprise Leaders holds the screen, then Professional Services Firms slides up over it while the first one steps back.
@@ -9,14 +9,14 @@ import { asset, container, medium } from './ui'
 
 const panels = [
   {
-    id: 'enterprise', title: ['Enterprise', 'Leaders'],
+    id: 'enterprise', action: 'For enterprise leaders', title: ['Enterprise', 'Leaders'],
     copy: ['Move beyond experimentation and make AI useful across the organisation.', 'Connect strategy, workflow redesign, workforce enablement and implementation to measurable business priorities.'],
     image: 'who/enterprise.webp', alt: 'Two colleagues in tailored suits leaning back against a canyon wall',
     words: [['Strategy', 'Vision', 'Priorities', 'Investment', 'Governance', 'Alignment'], ['Workflows', 'Operations', 'Processes', 'Decisions'], ['People', 'Leadership', 'Skills', 'Culture']],
     mark: { x: 596, y: -141 },
   },
   {
-    id: 'firms', title: ['Professional', 'Services Firms'],
+    id: 'firms', action: 'For professional services firms', title: ['Professional', 'Services Firms'],
     copy: ['Build capacity without compromising expertise, quality or client relationships.', 'Create systems and workflows that help the business grow without everything depending on the founder.'],
     image: 'who/firms.webp', alt: 'The same two colleagues sitting side by side on a mossy rock',
     words: [['Expertise', 'Knowledge', 'Advisory', 'Judgement'], ['Clients', 'Relationships', 'Proposals', 'Onboarding', 'Service'], ['Projects', 'Research', 'Reporting', 'Collaboration']],
@@ -72,6 +72,14 @@ export default function WhoStack({ id }: { id: string }) {
     }
   }, [])
 
+  // The panels cover each other, so tabbing to a button moves the page to where its panel is in place.
+  const revealPanel = (link: HTMLElement, i: number) => {
+    const section = link.closest('section')
+    if (!section || !link.matches(':focus-visible')) return
+    const each = section.offsetHeight / panels.length
+    window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY + each * i + (i ? 2 : 0), behavior: 'instant' })
+  }
+
   return <section id={id} aria-label="Who we help" className="who-stack relative bg-[#171615] text-[#f0eee9]">
     {panels.map((panel, i) => <div key={panel.id} className="contents">
       <div className="who-panel">
@@ -94,6 +102,7 @@ export default function WhoStack({ id }: { id: string }) {
                 {panel.words.map((list, c) => <ul key={list[0]}>{list.map((word, r) => <li key={word} className="who-rise" style={{ '--i': 6 + c * 1.2 + r * .6 } as CSSProperties}>{word}</li>)}</ul>)}
               </div>
             </div>
+            <div className="who-action who-rise" style={{ '--i': 5 } as CSSProperties}><a href={`#/who-we-help/${panel.id}`} onFocus={(event) => revealPanel(event.currentTarget, i)} className={ghost}>{panel.action}</a></div>
           </div>
         </article>
       </div>

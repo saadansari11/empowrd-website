@@ -112,10 +112,10 @@ export default function SharedBelief() {
       const box = el.getBoundingClientRect()
       const travel = box.height - window.innerHeight
       const p = reduce.matches ? 1 : clamp(travel > 0 ? -box.top / travel : 1)
-      // The headline comes up alone in the middle of the screen. Scrolling lifts it and brings in the line, then the
-      // button (Saad, 2026-12-30). They hold for a moment, then the pieces gather around them.
+      // The headline comes up alone in the middle of the screen. Scrolling lifts it while the line, the button and
+      // the pieces all arrive in one movement (Saad, 2026-12-30).
       const enter = reduce.matches ? 1 : ease(clamp((1 - box.top / window.innerHeight - .3) / .6))
-      const q = clamp((p - .4) / .6)
+      const q = clamp((p - .08) / .92)
       items.forEach((item, i) => {
         const piece = pieces[i]
         const t = ease(clamp((q - i * .05) / .55))
@@ -125,12 +125,12 @@ export default function SharedBelief() {
         item.style.scale = String(.82 + .18 * t)
         item.style.opacity = String(clamp(t * 1.6))
       })
-      const lift = reduce.matches ? 1 : 1 - Math.pow(1 - clamp((p - .06) / .22), 3)
+      const lift = reduce.matches ? 1 : 1 - Math.pow(1 - clamp(q / .5), 3)
       if (title && below) {
         title.style.opacity = String(enter)
         title.style.translate = `0 ${((1 - enter) * 40 + (1 - lift) * (below.offsetTop + below.offsetHeight - title.offsetTop - title.offsetHeight) / 2).toFixed(1)}px`
       }
-      steps.forEach((step, i) => show(step, reduce.matches ? 1 : ease(clamp((p - .09 - i * .06) / .13)), 36))
+      steps.forEach((step, i) => show(step, reduce.matches ? 1 : ease(clamp((q - .12 - i * .14) / .4)), 36))
       // On small screens nothing is pinned, so each step follows its own place on the screen.
       stacked.forEach((step) => {
         const top = step.parentElement!.getBoundingClientRect().top / window.innerHeight
@@ -154,13 +154,13 @@ export default function SharedBelief() {
   const revealAction = () => {
     const el = wrap.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const target = el.getBoundingClientRect().top + window.scrollY + (el.offsetHeight - window.innerHeight) * .38
+    const target = el.getBoundingClientRect().top + window.scrollY + (el.offsetHeight - window.innerHeight) * .75
     if (window.scrollY < target - 4) window.scrollTo({ top: target, behavior: 'instant' })
   }
 
   return <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-clip bg-[#171615] text-[#f0eee9]">
     {/* Desktop: pinned board */}
-    <div ref={wrap} className="hidden h-[380svh] [container-type:inline-size] motion-reduce:h-auto lg:block">
+    <div ref={wrap} className="hidden h-[300svh] [container-type:inline-size] motion-reduce:h-auto lg:block">
       <div className="sticky top-0 flex h-svh items-center [--u:min(calc(100cqw/1440),calc(100svh/900))] motion-reduce:static">
         <div className="relative mx-auto" style={{ width: u(1440), height: u(900) } as CSSProperties}>
           <div className="absolute inset-0 grid place-content-center justify-items-center text-center">
