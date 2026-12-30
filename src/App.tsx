@@ -21,9 +21,9 @@ import { Closing } from './PageKit'
 import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, primaryArrow, arrow, gradientDrift, stopLoop, textLink, index, delay, Art, Link, SectionHeading } from './ui'
 
 const sections = [
-  ['home', 'Home'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
+  ['home', 'Home'], ['human', 'Human by Design'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
   ['services', 'What we do'], ['approach', 'Our approach'],
-  ['human', 'Human by Design'], ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'Start a conversation'],
+  ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'Start a conversation'],
 ]
 const services = [
   ['01a9411064633d1a.svg', 'Enterprise AI Transformation', 'Create greater capacity, reduce dependency on key individuals and build a business that can grow beyond its founders.', 'ai'],
@@ -468,7 +468,7 @@ export default function App() {
 
   return <div className="group/site bg-carbon text-chalk" data-background-paused={backgroundPaused}>
     <PointerAndScroll />
-    <a href="#challenge" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
+    <a href="#human" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
     <SiteNav logo={asset('1f25ea150df77674.svg')} ctaArrow={primaryArrow} onSoon={soon} />
     {page === 'home' && <Rail active={active} />}
     {page === 'about' && <AboutPage closing={closing} />}
@@ -484,11 +484,13 @@ export default function App() {
     {page === 'home' && <main>
       <VideoHero paused={backgroundPaused} />
 
+      <HumanByDesign />
+
       <SharedBelief />
 
       <Challenge />
 
-      <Section n={4}>
+      <Section n={5}>
         <SectionHeading title={<>We put AI to work.<br />Where it matters most.</>} href="#solutions" label="Explore our solutions" />
         <div id="solutions" className="relative grid gap-[27px] md:grid-cols-3">
           <div aria-hidden="true" className="pointer-events-none absolute -inset-y-16 inset-x-0 bg-[radial-gradient(ellipse_at_40%_82%,#a73c1e28,transparent_66%)]" />
@@ -496,12 +498,10 @@ export default function App() {
         </div>
       </Section>
 
-      <Section n={5} className="bg-carbon">
+      <Section n={6} className="bg-carbon">
         <SectionHeading approach title="Three steps to real progress." href="#work" label="Discover our approach" />
         <Approach />
       </Section>
-
-      <HumanByDesign />
 
       <Section n={7}>
         <CaseStudies onRead={show} />

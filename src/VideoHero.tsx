@@ -30,6 +30,7 @@ export default function VideoHero({ paused }: { paused: boolean }) {
   const safe = useRef<HTMLDivElement>(null)
   const film = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  const melt = useRef<HTMLDivElement>(null)
   const shade = useRef<HTMLDivElement>(null)
   const block = useRef<HTMLDivElement>(null)
   const mark = useRef<SVGSVGElement>(null)
@@ -141,6 +142,9 @@ export default function VideoHero({ paused }: { paused: boolean }) {
         action.current.style.pointerEvents = t > .5 ? 'auto' : 'none'
       }
 
+      // Leaving the hero, the gradient melts into Cloud Dancer so the next section follows without a seam.
+      if (melt.current) melt.current.style.opacity = String(clamp((-host.getBoundingClientRect().top - travel) / (full * .22)))
+
       // The section rail stays out of the film and joins once the page underneath is showing.
       root.style.setProperty('--rail-in', String(span(p, .6, .78)))
       // The nav is clear glass over the film and firms up over the light page so its labels stay readable.
@@ -175,6 +179,7 @@ export default function VideoHero({ paused }: { paused: boolean }) {
     <div ref={stage} className="sticky top-0 isolate h-lvh overflow-hidden" style={minHeight}>
       <div ref={safe} aria-hidden="true" className="pointer-events-none invisible absolute inset-x-0 top-0 h-svh" style={minHeight} />
       <LiquidGradient className="absolute inset-0" />
+      <div ref={melt} aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-[#f0eee9] to-[#f0eee900] opacity-0" />
 
       <div ref={block} className="absolute">
         <svg ref={mark} aria-hidden="true" viewBox="41 41 66.5 66.5" className="mb-6 block size-7 origin-bottom-left fill-[#eb5b27]">
