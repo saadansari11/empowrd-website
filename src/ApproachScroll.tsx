@@ -4,7 +4,7 @@ import { container, medium } from './ui'
 
 // "Our approach" on Home (Saad's frames, Figma 454:2375 and 548:14039, 2026-12-30): the section holds the screen while
 // scrolling moves through the three steps. The line fills with the scroll itself; the step name, widget and words change
-// over when the line passes into the next third. The Process page keeps the hover version in Approach.tsx.
+// over when the line passes into the next third. The Our Approach page (Process.tsx) shows the same widgets step by step.
 
 const steps = [
   { name: ['We diagnose'], title: 'We scan how your teams really work', body: 'Understand business priorities, people, workflows and operational constraints. Identify where meaningful opportunities exist.', Widget: Radar },

@@ -18,14 +18,14 @@ import ResourcesPage from './Resources'
 import CareersPage from './Careers'
 import ContactPage from './Contact'
 import { NotFoundPage, PrivacyPage } from './Legal'
-import { Closing } from './PageKit'
+import { BlueprintClosing } from './PageKit'
 import WhoStack from './WhoStack'
 import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, gradientDrift, stopLoop, textLink, index, delay, Art, Link } from './ui'
 
 const sections = [
   ['home', 'Home'], ['human', 'Human by Design'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
   ['who', 'Who we help'], ['approach', 'Our approach'],
-  ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'Start a conversation'],
+  ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'Book your Diagnostic Blueprint'],
 ]
 const cases = [
   { image: 'our-work-team.png', alt: 'Empowrd colleagues gathered around an outdoor table with laptops', title: 'Rethinking month-end close', tag: 'Finance operations', extras: ['Enterprise AI', 'Reconciliation'], objectPosition: '44% center' },
@@ -278,9 +278,11 @@ function Rail({ active }: { active: number }) {
 
 const footerLinks = [
   ['Solutions', '#/solutions'],
-  ['Cases', '#/cases'],
-  ['Resources', '#/resources'],
-  ['About', '#/about'],
+  ['Who We Help', '#/who-we-help'],
+  ['Our Approach', '#/process'],
+  ['Our Work', '#/cases'],
+  ['Insights', '#/resources'],
+  ['About Us', '#/about'],
   ['Careers', '#/careers'],
   ['Contact', '#/contact'],
   ['LinkedIn', 'https://www.linkedin.com/company/empowrd/'],
@@ -329,7 +331,7 @@ export default function App() {
     dialog.current?.showModal()
   }
   const soon = (label: string) => label === 'Careers' ? show('Careers', 'Current openings are not listed in this preview.') : show(label, 'This page is coming next. It is not part of this preview yet.')
-  const closing = <Closing top="What could your business do with" accent="more capacity?" sub="Let's understand what's holding you back and explore what could change." primary={['Start a conversation', '#/contact']} secondary={['Explore what we do', '#/solutions']} />
+  const closing = <BlueprintClosing />
 
   // Simple hash routes: #/about (optionally #/about/<part>) is the About page; any other hash is a Home section.
   useEffect(() => {

@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Art, delay, glassCard, italic, mono } from './ui'
-import { Band, Closing, PageHero, Photo, Primary, Tertiary, Title, cardTitle, light, lightCard, muted } from './PageKit'
+import { Band, BlueprintClosing, Lead, PageHero, Photo, Title, cardTitle, light, lightCard, muted } from './PageKit'
 import { icon, resources, type Resource } from './content'
 
 // Resources hub (#/resources, #/resources/<articles|research|guides>) and an article template (#/resources/<slug>).
 
-const filters = [['all', 'All'], ['articles', 'Articles & Perspectives'], ['research', 'Research & Reports'], ['guides', 'Guides & Masterclasses']] as const
+const filters = [['all', 'All'], ['articles', 'Articles & Perspectives'], ['research', 'Research & Reports'], ['guides', 'Practical Guides & Masterclasses']] as const
 const kindOf = { articles: 'Article', research: 'Report', guides: 'Guide' } as const
 type Filter = (typeof filters)[number][0]
 
@@ -44,10 +44,13 @@ function Hub({ part }: { part?: string }) {
   const reports = resources.filter((r) => r.kind === 'Report')
   const guides = resources.filter((r) => r.kind === 'Guide')
   return <main>
-    <PageHero icon="resources" top="Research and ideas" accent="for leaders." sub="Articles, reports and sessions on making AI pay off in the work." label="Human by design"
-      actions={<div role="group" aria-label="Filter resources" className="flex flex-wrap gap-2">
-        {filters.map(([id, label]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`min-h-10 rounded-full border px-4 text-sm transition-colors ${filter === id ? 'border-[#eb5b27] bg-[#eb5b27] text-white' : 'border-white/20 text-[#f0eee9]/80 hover:border-white/40'}`}>{label}</button>)}
-      </div>} />
+    <PageHero icon="resources" top="Better questions lead to" accent="better ways of working." />
+
+    <Lead id="resources-lead" text="Our insights explore the practical decisions, operational realities, and system designs shaping the relationship between people, work, and intelligent systems.">
+      <div role="group" aria-label="Filter insights" className="flex flex-wrap gap-2">
+        {filters.map(([id, label]) => <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`min-h-10 rounded-full border px-4 text-sm transition-colors ${filter === id ? 'border-[#eb5b27] bg-[#eb5b27] text-white' : 'border-[#242424]/25 text-[#242424]/80 hover:border-[#242424]/50'}`}>{label}</button>)}
+      </div>
+    </Lead>
 
     {filter === 'all' && <Band id="resources-featured" tight>
       <a href={`#/resources/${reports[0].slug}`} data-reveal className={`${glassCard} group grid overflow-hidden lg:grid-cols-[1.1fr_1fr]`}>
@@ -63,12 +66,12 @@ function Hub({ part }: { part?: string }) {
     </Band>}
 
     {show('Article') && <Band id="resources-articles">
-      <Title title="Articles and perspectives." line="Short reads on the work behind AI progress." />
+      <Title title="Articles & Perspectives" line="Thought leadership on founder bottlenecks, capacity traps, and category positioning." />
       <div className="grid auto-rows-fr gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{articles.map((r, i) => <ArticleCard key={r.slug} r={r} i={i} />)}</div>
     </Band>}
 
     {show('Report') && <Band id="resources-research" tone="light">
-      <Title tone="light" title="Research and reports." line="Evidence for your next decision." />
+      <Title tone="light" title="Research & Reports" line="Empirical data on AI adoption gaps and EBIT impact." />
       <div className="grid auto-rows-fr gap-6 md:grid-cols-2">
         {reports.map((r, i) => <a key={r.slug} href={`#/resources/${r.slug}`} data-reveal style={delay(i * 90)} className={`${lightCard} group flex h-full flex-col gap-4 p-[clamp(20px,2.2vw,30px)] transition-colors hover:bg-[#242424]/[.06]`}>
           <div className="aspect-[16/6] rounded-xl bg-linear-to-b from-[#242424] to-[#eb5b27]" />
@@ -80,7 +83,7 @@ function Hub({ part }: { part?: string }) {
     </Band>}
 
     {show('Guide') && <Band id="resources-guides">
-      <Title title="Guides and masterclasses." line="Practical sessions for leadership teams." />
+      <Title title="Practical Guides & Masterclasses" line="Step-by-step guides for standardizing delivery and building prompt libraries." />
       <ul className="border-t border-white/12">
         {guides.map((r) => <li key={r.slug} data-reveal className="border-b border-white/12">
           <a href={`#/resources/${r.slug}`} className="group grid items-center gap-3 py-7 md:grid-cols-[1fr_auto] md:gap-10">
@@ -93,7 +96,7 @@ function Hub({ part }: { part?: string }) {
     </Band>}
 
     <Newsletter />
-    <Closing top="Ready to put it" accent="to work?" sub="Bring one priority workflow and we will map what could change." primary={['Discuss your priority workflow', '#/contact']} secondary={['Read the case studies', '#/cases']} />
+    <BlueprintClosing secondary={['Explore Our Case Studies', '#/cases']} />
   </main>
 }
 
@@ -110,7 +113,7 @@ function Article({ r }: { r: Resource }) {
   return <main>
     <section className="relative isolate overflow-clip bg-carbon">
       <div className="mx-auto w-full max-w-[1440px] px-[clamp(24px,5.56vw,80px)] pt-[clamp(120px,10vw,150px)]">
-        <a href="#/resources" className="mb-8 inline-block text-sm text-[#f0eee9]/70 hover:text-[#eb5b27]"><span aria-hidden="true">←</span> All resources</a>
+        <a href="#/resources" className="mb-8 inline-block text-sm text-[#f0eee9]/70 hover:text-[#eb5b27]"><span aria-hidden="true">←</span> All insights</a>
         <div className="max-w-[920px] lg:pl-[264px]">
           <h1 className={`${light} text-[clamp(40px,4.9vw,72px)] leading-[1.04] tracking-[-.025em] text-white motion-safe:animate-[rise_980ms_var(--ease-reveal)_120ms_both]`}>{r.title}</h1>
           <p className={`${mono} mt-6 text-xs text-[#f0eee9]/55`}>Empowrd · {r.meta} · Sample article</p>
@@ -135,11 +138,11 @@ function Article({ r }: { r: Resource }) {
     </Band>
 
     <Band id="article-more" className="border-t border-white/10">
-      <Title title="Keep reading." href="#/resources" label="All resources" />
+      <Title title="Keep reading." href="#/resources" label="All insights" />
       <div className="grid auto-rows-fr gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{more.map((x, i) => <ArticleCard key={x.slug} r={x} i={i} />)}</div>
     </Band>
     <Newsletter />
-    <Closing top="Ready to put it" accent="to work?" sub="Bring one priority workflow and we will map what could change." primary={['Discuss your priority workflow', '#/contact']} secondary={['Read the case studies', '#/cases']} />
+    <BlueprintClosing secondary={['Explore Our Case Studies', '#/cases']} />
   </main>
 }
 

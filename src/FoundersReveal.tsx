@@ -2,19 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import { asset, textLink } from './ui'
 
 // About, founders (Saad's Figma "Founders & Leadership1" 465:35526 and "2" 465:35672, updated 2026-12-22).
-// Pinned: "Meet the [pill] people who started it all" with both founders in a small Blaze pill inside the line.
+// Pinned: "Different [pill] perspectives. A shared belief in what's possible." (V2 copy) with both founders in a small Blaze pill inside the line.
 // On scroll the pill grows into a full-width Blaze panel and the heading shrinks to one 44px line above it.
 // Hover, focus or tap on a founder's half: their text turns Obsidian, the portrait shrinks a little and the bio
 // plus a LinkedIn link appear. Portraits are Saad's B&W cutouts from Figma, only scaled and cropped.
 // Founder bios (from the earlier founders section), shown on hover.
 const founders = [
   {
-    name: 'Zoe Walters', role: 'Co-founder, People & Organisations', photo: 'about/founder-zoe.jpg',
-    bio: ['Nearly 30 years in HR, from coordinator to Chief People Officer, across sectors and organisations.', 'Understands workforce realities, organisational behaviour and the transition from corporate leadership to building an independent business.'],
+    name: 'Zoë Walters', role: 'HR & Human Dynamics Lead', photo: 'about/founder-zoe.jpg',
+    bio: ['Brings nearly 30 years of senior HR credibility and organizational experience.', 'Having experienced the friction of founder burnout firsthand, Zoë ensures that every system protects human relationships, employee trust, and professional standards.'],
   },
   {
-    name: 'Aman Singh', role: 'Co-founder, Systems & Execution', photo: 'about/founder-aman.jpg',
-    bio: ['Brings operations, business-building, AI systems and commercial thinking.', 'Understands the capacity ceiling of a founder-led business and the difference between building a tool and changing how work gets done.'],
+    name: 'Aman Singh', role: 'Systems & Commercial Growth Lead', photo: 'about/founder-aman.jpg',
+    bio: ['Operations and software architecture specialist.', 'Aman designs backend workflows, data tracking, and automation pipelines that eliminate manual grunt work and restore operational freedom.'],
   },
 ]
 
@@ -22,8 +22,8 @@ type Box = { x: number; y: number; w: number; h: number }
 const PILL_W = 237
 const PANEL = { w: 1440, h: 529 }
 const people = [
-  { key: 'zoe', name: 'Zoe Walters', area: 'People & Organisations', small: { x: 6, y: 16, w: 119, h: 134 }, large: { x: 348, w: 328, aspect: 610 / 541 }, edge: 92, bioW: 300, shrink: .9 },
-  { key: 'aman', name: 'Aman Singh', area: 'Systems & Execution', small: { x: 98, y: 10, w: 134, h: 144.5 }, large: { x: 900, w: 362, aspect: 633 / 587 }, edge: 740, bioW: 236, shrink: .8 },
+  { key: 'zoe', name: 'Zoë Walters', area: 'HR & Human Dynamics Lead', small: { x: 6, y: 16, w: 119, h: 134 }, large: { x: 348, w: 328, aspect: 610 / 541 }, edge: 92, bioW: 300, shrink: .9 },
+  { key: 'aman', name: 'Aman Singh', area: 'Systems & Commercial Growth Lead', small: { x: 98, y: 10, w: 134, h: 144.5 }, large: { x: 900, w: 362, aspect: 633 / 587 }, edge: 740, bioW: 262, shrink: .8 },
 ]
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -109,11 +109,11 @@ export default function FoundersReveal() {
 
         const t = tags[i]
         const fs = phone
-          ? { name: Math.min(26, W / 15), role: 15, area: 12, bio: 13, gap: 6, width: W / 2 - 20 }
-          : { name: 96 * sc, role: Math.max(16, 32 * sc), area: Math.max(12, 20 * sc), bio: Math.max(14, 16 * sc), gap: 21 * sc, width: Math.max(190, f.bioW * sc) }
+          ? { name: Math.min(26, W / 15), role: 15, area: 12, bio: 13, gap: 6, width: W / 2 - 20, areaw: W / 2 - 20 }
+          : { name: 96 * sc, role: Math.max(16, 32 * sc), area: Math.max(12, 20 * sc), bio: Math.max(14, 16 * sc), gap: 21 * sc, width: Math.max(190, f.bioW * sc), areaw: Math.max(180, 300 * sc) }
         Object.entries(fs).forEach(([key, v]) => t.style.setProperty(`--${key}`, `${v}px`))
         const edge = phone ? (i ? W / 2 + 8 : 12) : ox + f.edge * sc
-        const ty = phone ? b.y - fs.name * .7 - fs.gap - 15 * 1.2 - 12 * 1.4 - 12 : base + 63 * sc
+        const ty = phone ? b.y - fs.name * .7 - fs.gap - 15 * 1.2 - 12 * 2.6 - 12 : base + 63 * sc - Math.max(0, 1 - sc) * 170
         t.style.top = `${ty}px`
         t.style.left = `${edge}px`
         t.style.opacity = `${reveal}`
@@ -139,10 +139,10 @@ export default function FoundersReveal() {
   return <section ref={wrap} id="about-founders" aria-labelledby="about-founders-title" className="relative bg-[#242424] text-[#f0eee9] motion-safe:h-[280svh]">
     <div data-stage className="relative top-0 h-svh min-h-[620px] overflow-clip motion-safe:sticky">
       <div className="relative z-10 mx-auto max-w-[1440px] px-[clamp(24px,6.25vw,90px)] pt-[clamp(96px,12vh,112px)] pointer-events-none">
-        <h2 id="about-founders-title" data-big className={`${light} relative z-10 text-[clamp(44px,7.78vw,112px)] leading-[1.08] tracking-[-.018em] [text-wrap:wrap]`}>
-          <span data-word className="inline-block origin-top-left will-change-transform">Meet</span> <span data-word className="inline-block origin-top-left will-change-transform">the</span> <span data-slot aria-hidden="true" className="mx-[.04em] inline-block h-[1.21em] w-[2.12em] align-baseline" /> <span data-word className="inline-block origin-top-left will-change-transform">people</span> <span data-word className="inline-block origin-top-left will-change-transform">who</span> <span data-word className="inline-block origin-top-left will-change-transform">started</span> <span data-word className="inline-block origin-top-left will-change-transform">it</span> <span data-word className="inline-block origin-top-left will-change-transform">all</span>
+        <h2 id="about-founders-title" data-big className={`${light} relative z-10 text-[clamp(38px,5.4vw,78px)] leading-[1.08] tracking-[-.018em] [text-wrap:wrap]`}>
+          <span data-word className="inline-block origin-top-left will-change-transform">Different</span> <span data-slot aria-hidden="true" className="mx-[.04em] inline-block h-[1.21em] w-[2.12em] align-baseline" /> <span data-word className="inline-block origin-top-left will-change-transform">perspectives.</span><br className="max-md:hidden" /> <span data-word className="inline-block origin-top-left will-change-transform">A</span> <span data-word className="inline-block origin-top-left will-change-transform">shared</span> <span data-word className="inline-block origin-top-left will-change-transform">belief</span> <span data-word className="inline-block origin-top-left will-change-transform">in</span> <span data-word className="inline-block origin-top-left will-change-transform">what’s</span> <span data-word className="inline-block origin-top-left will-change-transform">possible.</span>
         </h2>
-        <p data-small aria-hidden="true" className={`${light} pointer-events-none invisible absolute top-[clamp(96px,12vh,112px)] right-[clamp(24px,6.25vw,90px)] left-[clamp(24px,6.25vw,90px)] text-[clamp(28px,3.06vw,44px)] leading-[1.08] tracking-[-.018em]`}><span data-word>Meet</span> <span data-word>the</span> <span data-word>people</span> <span data-word>who</span> <span data-word>started</span> <span data-word>it</span> <span data-word>all</span></p>
+        <p data-small aria-hidden="true" className={`${light} pointer-events-none invisible absolute top-[clamp(96px,12vh,112px)] right-[clamp(24px,6.25vw,90px)] left-[clamp(24px,6.25vw,90px)] text-[clamp(28px,3.06vw,44px)] leading-[1.08] tracking-[-.018em]`}><span data-word>Different</span> <span data-word>perspectives.</span> <span data-word>A</span> <span data-word>shared</span> <span data-word>belief</span> <span data-word>in</span> <span data-word>what’s</span> <span data-word>possible.</span></p>
       </div>
       <div data-pill className="absolute overflow-hidden bg-[#eb5b27]"
         onPointerMove={e => { if (e.pointerType === 'mouse' && ready.current) setActive(half(e)) }}
@@ -156,7 +156,7 @@ export default function FoundersReveal() {
             className={`absolute grid motion-safe:transition-colors motion-safe:duration-500 justify-items-start text-left ${on ? 'text-[#242424]' : 'text-[#f0eee9]'}`}>
             <p className="font-[family-name:var(--medium)] text-(length:--name) leading-[.69] font-medium tracking-[-.01em] whitespace-nowrap">{f.name}</p>
             <p className={`${semibold} mt-(--gap) text-(length:--role) leading-[1.19] tracking-[-.01em] whitespace-nowrap`}>Co-founder</p>
-            <p className={`${semibold} text-(length:--area) leading-[1.4] whitespace-nowrap opacity-72`}>{f.area}</p>
+            <p className={`${semibold} text-(length:--area) max-w-(--areaw) leading-[1.3] opacity-72`}>{f.area}</p>
             <div className={`grid w-(--width) motion-safe:transition-[opacity,translate] motion-safe:duration-500 ${on ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'}`}>
               {bio.map(line => <p key={line} className="mt-3 font-[family-name:'Geist:Regular'] text-(length:--bio) leading-[1.5]">{line}</p>)}
               <a href="https://www.linkedin.com/company/empowrd/" target="_blank" rel="noreferrer" aria-label={`${f.name} on LinkedIn`}

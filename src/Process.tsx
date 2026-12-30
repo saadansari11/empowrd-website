@@ -1,65 +1,68 @@
-import { delay, glassCard } from './ui'
-import { Band, Closing, Faq, IconCards, PageHero, Primary, Tertiary, Title, cardTitle, muted } from './PageKit'
-import { icon } from './content'
-import Approach from './Approach'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
+import { italic } from './ui'
+import { Band, BlueprintClosing, Lead, PageHero, Primary, light, muted } from './PageKit'
+import { Blueprint, Implement, Radar } from './Approach'
+import { ValueIcon, values } from './ValuesCarousel'
 
-// Process (#/process): the three steps with their live widgets, what each step delivers, what we need from you.
+// Our Approach (#/process, #/process/<diagnose|blueprint|implement|human>). Copy from the client's V2 document.
 
-const delivers: [title: string, line: string, items: string[]][] = [
-  ['Diagnose', 'A shared picture of how the work really runs.', ['Workflow map, step by step', 'Where time and effort leak', 'A measured baseline']],
-  ['Blueprint', 'A plan leaders can sign off with confidence.', ['What changes, in what order', 'Owners, measures and governance', 'The business case']],
-  ['Implement & Evolve', 'Systems live, people on board, results tracked.', ['Build, integrate and launch', 'Training and adoption support', 'Reporting against the baseline']],
+const steps: { id: string; name: string; title: string; body: string; price?: string; Widget: ComponentType }[] = [
+  { id: 'diagnose', name: 'Diagnose', title: 'Look under the hood before changing how you operate.', body: 'We analyze your operations, interview key delivery staff, map workflow friction, and deliver a 90-day execution roadmap with verified baseline numbers.', price: '$2,500 / £2,000', Widget: Radar },
+  { id: 'blueprint', name: 'Blueprint & Build', title: 'Turn diagnostic insights into custom tools and standardized workflows.', body: "We translate the founder's delivery method into custom prompts, automated templates, and clear operational guidelines.", Widget: Blueprint },
+  { id: 'implement', name: 'Implement & Evolve', title: 'Embed systems into daily work and track auditable time returned.', body: 'We train your team on their actual deliverables, monitor weekly adoption, and refine systems to ensure ongoing ROI.', Widget: Implement },
 ]
 
-const asks: [string, string, string][] = [
-  [icon('target'), 'One priority workflow', 'The process that costs the most time or risk today.'],
-  ['about/pixel-person.svg', 'A sponsor who owns it', 'A leader who can make decisions and clear blockers.'],
-  [icon('clock'), 'Time with the team', 'Access to the people who do the work every day.'],
-]
+function Step({ step, flip }: { step: (typeof steps)[number]; flip: boolean }) {
+  const panel = useRef<HTMLDivElement>(null)
+  const [run, setRun] = useState(false)
+  useEffect(() => {
+    const el = panel.current
+    if (!el) return
+    const watch = new IntersectionObserver(([entry]) => setRun(entry.isIntersecting), { threshold: .3 })
+    watch.observe(el)
+    return () => watch.disconnect()
+  }, [])
+  const { Widget } = step
+  return <article id={`process-${step.id}`} className="grid scroll-mt-20 items-center gap-x-[clamp(40px,6vw,96px)] gap-y-8 border-t border-dashed border-[#f0eee9]/16 py-[clamp(48px,6vw,88px)] first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-2">
+    <div data-reveal className="grid justify-items-start gap-5">
+      <h2 className={`${light} text-[clamp(40px,4.45vw,64px)] leading-[1.05] tracking-[-.025em]`}>{step.name}</h2>
+      <p className={`${light} max-w-[540px] text-[clamp(22px,1.95vw,28px)] leading-[1.25] tracking-[-.01em]`}>{step.title}</p>
+      <p className={`max-w-[540px] text-lg leading-[1.55] ${muted}`}>{step.body}</p>
+      {step.price && <div className="grid justify-items-start gap-4 pt-2"><Primary href="#/contact">Book a Diagnostic Blueprint</Primary><p className="text-base text-[#f0eee9]/60">{step.price} one-off diagnostic. Credited in full toward month one.</p></div>}
+    </div>
+    <div ref={panel} data-run={run} aria-hidden="true" className={`approach relative aspect-[400/320] w-full ${flip ? 'lg:-order-1' : ''}`}><Widget /></div>
+  </article>
+}
 
-const faq: [string, string][] = [
-  ['How long does each step take?', 'It depends on the workflow. You get a clear timeline at the end of the diagnostic, before you commit to more.'],
-  ['Can we stop after the diagnostic?', 'Yes. The diagnostic stands on its own, with a map, a baseline and recommendations you keep.'],
-  ['Who does the work, you or our team?', 'Both. We lead and build, your people shape the change and run it after we step back.'],
-  ['What happens after launch?', 'We keep measuring against the baseline and improve the system with the people who use it.'],
-]
+function Principle({ v }: { v: (typeof values)[number] }) {
+  const [on, setOn] = useState(false)
+  return <li onPointerEnter={() => setOn(true)} onPointerLeave={() => setOn(false)} className="grid content-start justify-items-start gap-4 border-t border-[#242424]/18 pt-6">
+    <ValueIcon kind={v.icon} active={on} />
+    <h3 className="mt-4 text-xl leading-tight">{v.title}</h3>
+    <p className="text-base leading-[1.5] text-[#242424]/70">{v.body}</p>
+  </li>
+}
 
 export default function ProcessPage() {
   return <main>
-    <PageHero icon="process" top="Three steps to" accent="real progress." sub="Diagnose, blueprint, implement. A simple path from the first conversation to change you can measure."
-      actions={<><Primary href="#/contact">Discuss your priority workflow</Primary><Tertiary href="#/cases">See the results</Tertiary></>} />
+    <PageHero icon="process" top="Methodical," accent={"human\u2060-\u2060first transformation."} />
+
+    <Lead text="We don't sell generic software or drop off long strategy slide decks. We diagnose operational constraints, build custom workflow systems, and train teams until measurable results are achieved." />
 
     <Band id="process-steps" className="bg-carbon">
-      <Title title="One method, every engagement." href="#/solutions" label="Explore solutions" />
-      <Approach />
+      {steps.map((step, i) => <Step key={step.id} step={step} flip={i === 1} />)}
     </Band>
 
-    <Band id="process-delivers">
-      <Title title="What each step delivers." />
-      <div className="grid auto-rows-fr gap-6 md:grid-cols-3">
-        {delivers.map(([title, line, items], i) => <article key={title} data-reveal style={delay(i * 90)} className={`${glassCard} flex h-full flex-col gap-3 p-[clamp(22px,2.25vw,32px)]`}>
-          <span aria-hidden="true" className="h-px w-full bg-linear-to-r from-[#eb5b27] to-transparent" />
-          <h3 className={`${cardTitle} mt-4`}>{title}</h3>
-          <p className={`text-base leading-[1.45] ${muted}`}>{line}</p>
-          <ul className="mt-auto grid gap-2.5 border-t border-white/12 pt-5 text-base">
-            {items.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="text-[#eb5b27]">↗</span>{item}</li>)}
-          </ul>
-        </article>)}
+    <Band id="process-human" tone="light">
+      <div className="mb-[clamp(44px,5vw,72px)] flex flex-wrap items-end justify-between gap-8">
+        <div data-reveal className="grid max-w-[860px] gap-5">
+          <h2 className={`${light} text-[clamp(40px,4.45vw,64px)] leading-[1.05] tracking-[-.025em]`}>Human <span className={`${italic} text-[#eb5b27]`}>by Design</span></h2>
+          <p className={`${light} text-[clamp(22px,1.95vw,28px)] leading-[1.25] tracking-[-.01em]`}>Technology should work around people, not the other way around.</p>
+        </div>
       </div>
+      <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">{values.map((v) => <Principle key={v.title} v={v} />)}</ul>
     </Band>
 
-    <Band id="process-asks" tone="light">
-      <Title tone="light" title="What we need from you." line="Three things make every engagement work." />
-      <IconCards tone="light" items={asks} />
-    </Band>
-
-    <Band id="process-faq">
-      <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-20">
-        <Title title="Questions about the process." />
-        <div data-reveal><Faq items={faq} /></div>
-      </div>
-    </Band>
-
-    <Closing top="Not sure where" accent="to start?" sub="Bring one workflow. We will show you what could change." primary={['Discuss your priority workflow', '#/contact']} secondary={['Explore solutions', '#/solutions']} labels={['Start small', 'One workflow']} />
+    <BlueprintClosing secondary={['Explore Our Case Studies', '#/cases']} />
   </main>
 }

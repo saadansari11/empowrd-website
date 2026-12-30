@@ -3,11 +3,11 @@ import { useEffect, useRef, useState } from 'react'
 // "What we hold to" (Saad's reference, 2026-12-22): a slow endless carousel of value cards. It eases to a stop on hover
 // and can be dragged or swiped. Every card shares one layout so titles, icons and lines line up from card to card.
 // Icons are original 64-grid shapes with 45 degree cuts, drawn in the family of the Empowrd logomark.
-const values = [
-  { title: 'Workflow first', body: 'Design around how the work really happens, not around the tool.', icon: 'workflow' as const },
-  { title: 'Human judgement', body: 'Keep people in charge wherever experience and care matter.', icon: 'human' as const },
-  { title: 'Adoption built in', body: 'Plan for how teams will change from the first conversation.', icon: 'adoption' as const },
-  { title: 'Measured outcomes', body: 'Agree what success looks like, then measure it in the work.', icon: 'measured' as const },
+export const values = [
+  { title: 'Workflow-native design', body: 'We design around real work.', icon: 'workflow' as const },
+  { title: 'Human judgment preserved', body: 'We preserve human judgment where it matters.', icon: 'human' as const },
+  { title: 'Adoption built into delivery', body: 'We make adoption part of implementation.', icon: 'adoption' as const },
+  { title: 'Auditable proof', body: 'We focus on verified outcomes.', icon: 'measured' as const },
 ]
 type Kind = 'workflow' | 'human' | 'adoption' | 'measured'
 const parts: Record<Kind, string[]> = {
@@ -38,7 +38,7 @@ function pose(kind: Kind, p: number): [string, number][] {
 }
 
 // Still by default. While active it loops; when it stops being active it finishes the current turn and rests.
-function ValueIcon({ kind, active }: { kind: Kind; active: boolean }) {
+export function ValueIcon({ kind, active }: { kind: Kind; active: boolean }) {
   const refs = useRef<(SVGPathElement | null)[]>([])
   const on = useRef(active)
   const run = useRef(0)
@@ -60,7 +60,7 @@ function ValueIcon({ kind, active }: { kind: Kind; active: boolean }) {
   }, [active, kind])
   useEffect(() => () => cancelAnimationFrame(run.current), [])
   return <svg viewBox="0 0 64 64" aria-hidden="true" className={`size-[clamp(80px,6.67vw,96px)] self-center fill-[#eb5b27] ${kind === 'adoption' ? 'overflow-hidden' : 'overflow-visible'}`}>
-    {parts[kind].map((d, k) => <path key={k} ref={el => { refs.current[k] = el }} d={d} transform-origin={kind === 'measured' ? '30 34' : undefined} style={kind === 'adoption' && k === 3 ? { opacity: 0 } : undefined} />)}
+    {parts[kind].map((d, k) => <path key={k} ref={el => { refs.current[k] = el }} d={d} style={{ transformOrigin: kind === 'measured' ? '30px 34px' : undefined, opacity: kind === 'adoption' && k === 3 ? 0 : undefined }} />)}
   </svg>
 }
 
@@ -72,7 +72,7 @@ function ValueCard({ v, copy }: { v: typeof values[number]; copy: boolean }) {
   return <li aria-hidden={copy} onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(true) }} onPointerLeave={e => { if (e.pointerType === 'mouse') setActive(false) }}
     onClick={e => { if ((e.nativeEvent as PointerEvent).pointerType !== 'mouse') setActive(a => !a) }}
     className="grid h-[clamp(320px,26.4vw,380px)] w-[clamp(264px,21.5vw,310px)] grid-rows-[auto_1fr_3lh] justify-items-center rounded-2xl border border-[#f0eee9]/8 bg-[#f0eee9]/[.04] px-[clamp(20px,2vw,28px)] pt-[clamp(28px,2.6vw,36px)] pb-[clamp(24px,2.2vw,32px)] text-center leading-[1.45] text-[#f0eee9] motion-safe:transition-colors motion-safe:duration-500 hover:border-[#f0eee9]/16 hover:bg-[#f0eee9]/[.06]">
-    <h3 className="font-[family-name:var(--regular)] text-[clamp(20px,1.6vw,23px)] leading-[1.2] tracking-[-.01em] whitespace-nowrap">{v.title}</h3>
+    <h3 className="font-[family-name:var(--regular)] text-[clamp(18px,1.35vw,20px)] leading-[1.2] tracking-[-.01em] whitespace-nowrap">{v.title}</h3>
     <ValueIcon kind={v.icon} active={active} />
     <p className="max-w-[240px] self-start text-[15px] text-[#f0eee9]/64">{v.body}</p>
   </li>
@@ -117,7 +117,7 @@ export default function ValuesCarousel() {
       window.removeEventListener('pointercancel', up)
     }
   }, [])
-  return <div ref={track} className="touch-pan-y overflow-hidden select-none" aria-roledescription="carousel" aria-label="What we hold to"
+  return <div ref={track} className="touch-pan-y overflow-hidden select-none" aria-roledescription="carousel" aria-label="Human by Design principles"
     onPointerEnter={e => { if (e.pointerType === 'mouse') hover.current = true }} onPointerLeave={() => { hover.current = false }}>
     <ul ref={row} className="flex w-max gap-[clamp(16px,1.67vw,24px)] px-[clamp(24px,5.56vw,80px)] will-change-transform">
       {Array.from({ length: sets }, (_, s) => values.map(v => <ValueCard key={`${s}-${v.title}`} v={v} copy={s > 0} />))}

@@ -9,23 +9,26 @@ type Menu = { big: { label: string; links: Link[] }; small: { label: string; lin
 type Item = { label: string; href?: string; menu?: Menu; tag?: string; current?: boolean }
 
 const items: Item[] = [
-  { label: 'About', href: '#/about', menu: {
-    big: { label: 'About Empowrd', links: [['Our Story & Philosophy', '#/about/story'], ['Founders & Leadership', '#/about/founders'], ['Our Team', '#/about/team'], ['Careers', '#/careers']] },
-    small: [{ label: 'Work with us', links: [['Start a conversation', '#/contact'], ['Read the case studies', '#/cases']] }],
+  { label: 'About Us', href: '#/about', menu: {
+    big: { label: 'Get to know Empowrd', links: [['Our Story & Philosophy', '#/about/story'], ['Founders & Leadership', '#/about/founders'], ['Our Team', '#/about/team'], ['Careers', '#/careers']] },
+    small: [{ label: 'Work with us', links: [['Book a Diagnostic Blueprint', '#/contact'], ['Explore our case studies', '#/cases']] }],
   } },
   { label: 'Solutions', href: '#/solutions', menu: {
     big: { label: 'Explore solutions', links: [['Enterprise AI Transformation', '#/solutions/enterprise-ai'], ['Workflow & Operational Transformation', '#/solutions/workflow'], ['Professional Services Growth', '#/solutions/growth']] },
-    small: [{ label: 'Get started', links: [['Discuss your priority workflow', '#/contact'], ['See how we work', '#/process'], ['Read the case studies', '#/cases']] }],
+    small: [{ label: 'Get started', links: [['Book a Diagnostic Blueprint', '#/contact'], ['Explore our approach', '#/process'], ['Explore our case studies', '#/cases']] }],
   } },
   { label: 'Who We Help', href: '#/who-we-help', menu: {
-    big: { label: 'Who we help', links: [['Enterprise Leaders', '#/who-we-help/enterprise'], ['Professional Services Firms', '#/who-we-help/firms']] },
-    small: [{ label: 'By role', links: [['Operations leaders', '#/who-we-help/roles'], ['People and HR leaders', '#/who-we-help/roles'], ['Finance leaders', '#/who-we-help/roles'], ['Technology leaders', '#/who-we-help/roles']] }],
+    big: { label: 'Who we help', links: [['Enterprise Leaders', '#/who-we-help/enterprise'], ['Founder-Led Professional Services Firms', '#/who-we-help/firms']] },
+    small: [{ label: 'Find your starting point', links: [['Explore solutions', '#/solutions'], ['Explore our approach', '#/process'], ['Explore our case studies', '#/cases']] }],
   } },
-  { label: 'Process', href: '#/process' },
-  { label: 'Cases', href: '#/cases', tag: '3' },
-  { label: 'Resources', href: '#/resources', menu: {
-    big: { label: 'Explore resources', links: [['Articles & Perspectives', '#/resources/articles'], ['Research & Reports', '#/resources/research'], ['Guides & Masterclasses', '#/resources/guides']] },
-    small: [{ label: 'More from Empowrd', links: [['Case studies', '#/cases'], ['Our process', '#/process']] }],
+  { label: 'Our Approach', href: '#/process', menu: {
+    big: { label: 'Explore our approach', links: [['Diagnose', '#/process/diagnose'], ['Blueprint & Build', '#/process/blueprint'], ['Implement & Evolve', '#/process/implement'], ['Human by Design', '#/process/human']] },
+    small: [{ label: 'Get started', links: [['Book a Diagnostic Blueprint', '#/contact'], ['Explore our case studies', '#/cases']] }],
+  } },
+  { label: 'Our Work', href: '#/cases', tag: '5' },
+  { label: 'Insights', href: '#/resources', menu: {
+    big: { label: 'Explore insights', links: [['Articles & Perspectives', '#/resources/articles'], ['Research & Reports', '#/resources/research'], ['Practical Guides & Masterclasses', '#/resources/guides']] },
+    small: [{ label: 'More from Empowrd', links: [['Our case studies', '#/cases'], ['Our approach', '#/process']] }],
   } },
 ]
 
@@ -91,7 +94,7 @@ export default function SiteNav({ onSoon, logo }: { onSoon: (label: string) => v
                 </a>}
             </li>)}
           </ul>
-          <a href="#/contact" onClick={close} onMouseEnter={() => enter(null)} className="group hidden min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 whitespace-nowrap transition-colors hover:bg-white/16 xl:ml-3 xl:flex">Start a conversation</a>
+          <a href="#/contact" onClick={close} onMouseEnter={() => enter(null)} className="group hidden min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 whitespace-nowrap transition-colors hover:bg-white/16 xl:ml-3 xl:flex">Book a Diagnostic Blueprint</a>
 
           <button ref={toggle} type="button" aria-expanded={sheet} aria-controls="mobile-menu" onClick={() => setSheet(!sheet)} className="min-h-11 rounded-xl bg-white/10 px-4 xl:hidden">{sheet ? 'Close' : 'Menu'} <span aria-hidden="true">{sheet ? '×' : '≡'}</span></button>
         </div>
@@ -133,7 +136,7 @@ export default function SiteNav({ onSoon, logo }: { onSoon: (label: string) => v
               </ul>}
             </div>
             : <a key={item.label} href={item.href || '#'} aria-current={item.current ? 'page' : undefined} onClick={go(item.label, item.href ?? '')} className={`${linkBase} ${item.current ? 'bg-white/8' : ''}`}>{item.label}{item.tag && <span className={tagClass}>{item.tag}</span>}</a>)}
-          <a href="#/contact" onClick={close} className="group mt-1 flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 hover:bg-white/16">Start a conversation</a>
+          <a href="#/contact" onClick={close} className="group mt-1 flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 hover:bg-white/16">Book a Diagnostic Blueprint</a>
         </div>
       </nav>
     </header>

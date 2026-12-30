@@ -186,7 +186,7 @@ export default function Testimonials() {
         <div className="grid justify-items-start lg:-mt-[50px] lg:justify-items-end">
           <p className="font-[family-name:'Geist:Thin'] text-[clamp(120px,16.67vw,240px)] leading-none font-thin tracking-[-.04em]"><Odometer value="4.9" /></p>
           <p className="mt-4 text-lg text-[#242424]/75">Average across 18 client reviews</p>
-          <a href="#contact" className="tertiary-fill mt-2 inline-flex min-h-11 items-center text-base text-[#eb5b27]"><span data-cta-label>Discuss your priority workflow</span></a>
+          <a href="#contact" className="tertiary-fill mt-2 inline-flex min-h-11 items-center text-base text-[#eb5b27]"><span data-cta-label>Book a Diagnostic Blueprint</span></a>
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
+import { cases as allCases } from './content'
 
 const asset = (name: string) => `/assets/${name}`
 const mono = 'font-[family-name:var(--mono)] font-normal'
@@ -148,11 +149,9 @@ export function BeliefMosaic() {
   </div>
 }
 
-const cases = [
-  { image: '0930871f79bf1f84.png', client: 'Northfield Mutual', sector: 'Insurance', year: '2026', title: 'Claims triage cut from four days to four hours', story: 'Adjusters sorted every claim by hand before work could start. We rebuilt triage around an AI model with clear sign-off rules, then trained 140 staff to run it.', metrics: [['4h', 'Triage time'], ['−62%', 'Manual work'], ['$3.4M', 'Annual savings']] },
-  { image: '119a4f29fd6f706e.png', client: 'Halden Group', sector: 'Manufacturing', year: '2026', title: 'Month-end close in three days, not nine', story: 'Finance pulled data from six plants into spreadsheets every month. We automated reconciliation and kept controllers in charge of every exception.', metrics: [['3 days', 'Close time'], ['85%', 'Automated'], ['0', 'Audit findings']] },
-  { image: '278472049914e7a6.png', client: 'Carrow & Pike', sector: 'Professional services', year: '2025', title: 'Proposals out in a day, win rate up by a third', story: 'Partners spent evenings rebuilding proposals from old files. We built an assistant on the firm’s own past work and pricing, with a partner sign-off on every draft.', metrics: [['1 day', 'Turnaround'], ['+34%', 'Win rate'], ['1,900', 'Hours saved']] },
-]
+// Three of the V2 case studies; the full list is on Our Work.
+const images = ['0930871f79bf1f84.png', '119a4f29fd6f706e.png', '278472049914e7a6.png']
+const cases = allCases.slice(0, 3).map((item, i) => ({ ...item, image: images[i] }))
 
 // Each case study fills the viewport under the nav and pins; the next one slides up and stacks over it,
 // while the one underneath settles back a little.
@@ -168,11 +167,11 @@ function CaseStudy({ item, index, onRead }: { item: (typeof cases)[number]; inde
       </div>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 p-[clamp(20px,3.4vw,48px)] lg:gap-6">
         <h3 className="text-[clamp(26px,3.1vw,46px)] leading-[1.07] tracking-[-.03em] text-pretty">{item.title}</h3>
-        <p className="text-base leading-relaxed text-sand lg:text-lg">{item.story}</p>
-        <dl className="mt-auto grid grid-cols-3 gap-3 border-t border-white/15 pt-4 sm:gap-4 lg:pt-6">
+        <div className="grid gap-3 text-base leading-relaxed text-sand lg:text-lg"><p>{item.challenge}</p><p className="text-[#f0eee9]">{item.outcome}</p></div>
+        <dl className={`mt-auto grid ${item.metrics.length > 2 ? 'grid-cols-3' : 'grid-cols-2'} gap-3 border-t border-white/15 pt-4 sm:gap-4 lg:pt-6`}>
           {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse justify-end gap-2" key={label}><dt className="text-[12px] whitespace-nowrap text-sand sm:text-[13px] xl:text-sm">{label}</dt><dd className="text-[clamp(22px,2.5vw,36px)] leading-none">{value}</dd></div>)}
         </dl>
-        <a className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base text-ember" href={`#/cases/${['claims-triage', 'month-end-close', 'proposals'][index]}`}><span data-cta-label>Read the case study</span></a>
+        <a className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base text-ember" href={`#/cases/${item.slug}`}><span data-cta-label>Read the case study</span></a>
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] bg-[#000] opacity-[var(--dim,0)]" />
     </article>
@@ -217,8 +216,8 @@ export function CaseStudies({ onRead }: { onRead: (title: string, copy: string) 
 
   return <>
     <header data-reveal className="mb-12 grid items-end gap-8 lg:mb-[72px] lg:grid-cols-[1fr_minmax(230px,28%)]">
-      <h2 className="text-[clamp(47px,6.67vw,96px)] leading-none tracking-[-.03em]">Outcomes, measured<br className="hidden xl:block" /> in your numbers.</h2>
-      <div className="grid justify-items-start gap-5"><p className="text-lg leading-relaxed text-pretty text-sand">Three recent engagements. Each one tied to a number the client already reported to their&nbsp;board.</p><a href="#/cases" className="group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">All case studies</a></div>
+      <h2 className="text-[clamp(47px,6.67vw,96px)] leading-none tracking-[-.03em]">The difference is in<br className="hidden xl:block" /> what changes.</h2>
+      <div className="grid justify-items-start gap-5"><p className="text-lg leading-relaxed text-pretty text-sand">Explore how we approach real business challenges, design intelligent systems, and turn opportunities into practical progress. Each case study details the starting point, what changed, and the auditable evidence.</p><a href="#/cases" className="group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">Explore Our Case Studies</a></div>
     </header>
     <div ref={stack} id="case-studies" className="grid gap-[12svh]">{cases.map((item, i) => <CaseStudy key={item.client} item={item} index={i} onRead={onRead} />)}</div>
   </>

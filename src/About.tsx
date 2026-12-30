@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { SectionHeading, Selection, asset, container, delay, display, ghost, glassCard, italic, padding, textLink } from './ui'
+import { Lead } from './PageKit'
 import BeliefOrbit from './BeliefOrbit'
 import ValuesCarousel from './ValuesCarousel'
 import FoundersReveal from './FoundersReveal'
@@ -44,7 +45,7 @@ function Hero() {
     <div className={`${container} flex min-h-[520px] flex-col justify-end pt-[clamp(140px,11.46cqw,165px)] pb-[clamp(64px,7.2cqw,104px)] lg:h-[651px]`}>
       <svg viewBox="0 0 58 58" aria-hidden="true" className="mb-[clamp(48px,7.4cqw,106px)] size-[clamp(44px,4.03cqw,58px)] fill-[#eb5b27] motion-safe:animate-[rise_820ms_var(--ease-reveal)_both]"><path d="M0 58V.18H.95L1.39.64 16.48 15.85V15.8L20.76 20.1V0H21.7L22.05.34 37.24 15.62 41.52 19.93 58 36.54V58H41.52V20.78L39.53 18.77C38.68 17.93 37.24 18.52 37.24 19.72V37.52L20.76 20.95 18.76 18.95C17.92 18.11 16.48 18.7 16.48 19.9V58H0Z" /></svg>
       <h1 className={`${light} max-w-[724px] text-[clamp(32px,3.62vw,52px)] leading-[1.05] tracking-[-1px] lg:[text-wrap:wrap] text-white motion-safe:animate-[rise_900ms_var(--ease-reveal)_80ms_both]`}>
-        At empowrd, we believe people do their best work when the small stuff is out of their way.<br className="max-lg:hidden" /> So <span className={`${italic} text-[#eb5b27]`}>that's where we start.</span>
+        A more human way to think about <span className={`${italic} inline-block text-[#eb5b27]`}>business transformation.</span>
       </h1>
     </div>
   </section>
@@ -54,9 +55,9 @@ function Story() {
   // Layout after Saad's reference: headline top left, a short line top right, a wide photo of happy people under it.
   return <section id="about-story" className="relative isolate overflow-clip bg-[#f0eee9] text-[#242424]">
     <div className={`${container} ${padding} grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-x-[8%]`}>
-      <h2 data-reveal className={`${light} text-[clamp(40px,4.45vw,64px)] leading-[1.08] tracking-[-.025em] text-[#eb5b27]`}>More capable,<br />not just busier.</h2>
+      <h2 data-reveal className={`${light} text-[clamp(40px,4.45vw,64px)] leading-[1.08] tracking-[-.025em] text-[#eb5b27]`}>AI transformation<br />through human<br />experience.</h2>
       <div className="grid gap-10 lg:gap-[clamp(96px,11vw,160px)]">
-        <p data-reveal style={delay(100)} className={`${light} max-w-[480px] text-xl leading-[1.5] text-[#242424]/80`}>Too many businesses add technology without becoming more capable. We bring people, operations and AI together so progress shows up in the work.</p>
+        <p data-reveal style={delay(100)} className={`${light} max-w-[480px] text-xl leading-[1.5] text-[#242424]/80`}>Empowrd brings together experience in people, operations, and technology to help organizations rethink what's possible and build the capability to make it happen.</p>
         <div data-reveal style={delay(180)} className="aspect-[734/450] overflow-hidden rounded-xl">
           <img src={asset('our-work-team.png')} alt="Empowrd colleagues laughing and talking around an outdoor table" loading="lazy" className="size-full object-cover object-[38%_center]" />
         </div>
@@ -68,7 +69,7 @@ function Story() {
 function Philosophy() {
   return <section id="about-philosophy" className="relative isolate overflow-clip">
     <div className={`${container} pt-[clamp(76px,8.9vw,128px)]`}>
-      <SectionHeading title="What we hold to." href="#/about/founders" label="Meet the founders" />
+      <SectionHeading title="Human by Design" href="#/process/human" label="Explore Our Approach" />
     </div>
     <div data-reveal className="pb-[clamp(76px,8.9vw,128px)]"><ValuesCarousel /></div>
   </section>
@@ -80,7 +81,7 @@ function Team() {
   const [active, setActive] = useState(0)
   return <section id="about-team" className="relative isolate overflow-clip">
     <div className={`${container} ${padding}`}>
-      <SectionHeading title="The people behind the work." href="#/about/careers" label="Join the team" />
+      <SectionHeading title="Our Team" href="#/about/careers" label="Join the team" />
       <div className="grid items-start gap-[clamp(24px,3.3vw,48px)] lg:grid-cols-[minmax(0,1fr)_clamp(300px,27vw,388px)]">
         <ul className="border-t border-[#f0eee9]/16">
           {team.map(([photo, name, role], i) => {
@@ -112,8 +113,7 @@ function Careers() {
   return <section id="about-careers" className="relative isolate overflow-clip border-y border-white/10">
     <div className={`${container} flex flex-wrap items-end justify-between gap-x-10 gap-y-6 py-[clamp(56px,6vw,88px)]`}>
       <div data-reveal className="grid max-w-[640px] gap-4">
-        <h2 className={`${light} ${display} text-[#f0eee9]`}>Want to build this <span className={`${italic} text-[#eb5b27]`}>with us?</span></h2>
-        <p className="text-lg leading-[1.5] text-[#f0eee9]/70">We look for people who care about how work feels, not only how it runs.</p>
+        <h2 className={`${light} ${display} text-[#f0eee9]`}>Help shape a better <span className={`${italic} text-[#eb5b27]`}>way of working.</span></h2>
       </div>
       <a href="#/careers" data-reveal className={ghost}>See open roles</a>
     </div>
@@ -123,6 +123,7 @@ function Careers() {
 export default function AboutPage({ closing }: { closing: ReactNode }) {
   return <main>
     <Hero />
+    <Lead text="We believe intelligent technology should expand what people and businesses are capable of. That starts by understanding how work happens, recognizing the people behind it, and designing better ways for them to work with intelligent systems." />
     <BeliefOrbit />
     <Story />
     <Philosophy />
