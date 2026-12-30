@@ -176,7 +176,7 @@ function Carousel() {
 }
 
 export default function Testimonials() {
-  return <section aria-labelledby="reviews-heading" className="overflow-clip bg-[#f0eee9] text-[#242424]">
+  return <section id="reviews" aria-labelledby="reviews-heading" className="overflow-clip bg-[#f0eee9] text-[#242424]">
     <div className="mx-auto w-full max-w-[1440px] px-[clamp(24px,5.56vw,80px)] pt-[clamp(64px,8.3vw,120px)]">
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_auto]">
         <div data-reveal className="grid gap-[34px] lg:pt-0">

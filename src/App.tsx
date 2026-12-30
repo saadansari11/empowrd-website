@@ -1,5 +1,6 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
+import VideoHero from './VideoHero'
 import HumanByDesign from './HumanByDesign'
 import { CaseStudies } from './HomeSections'
 import Challenge from './Challenge'
@@ -17,14 +18,12 @@ import CareersPage from './Careers'
 import ContactPage from './Contact'
 import { NotFoundPage, PrivacyPage } from './Legal'
 import { Closing } from './PageKit'
-import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, primaryArrow, arrow, gradientDrift, stopLoop, textLink, index, delay, Art, Link, SectionHeading, Selection } from './ui'
-
-const HeroObject = lazy(() => import('./HeroObject'))
+import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, primaryArrow, arrow, gradientDrift, stopLoop, textLink, index, delay, Art, Link, SectionHeading } from './ui'
 
 const sections = [
   ['home', 'Home'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
   ['services', 'What we do'], ['approach', 'Our approach'],
-  ['human', 'Human by Design'], ['work', 'Our work'], ['contact', 'Start a conversation'],
+  ['human', 'Human by Design'], ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'Start a conversation'],
 ]
 const services = [
   ['01a9411064633d1a.svg', 'Enterprise AI Transformation', 'Create greater capacity, reduce dependency on key individuals and build a business that can grow beyond its founders.', 'ai'],
@@ -316,68 +315,34 @@ function HumanValueCards() {
 }
 
 
-function CodeCard({ enable = false }: { enable?: boolean }) {
-  const lines = enable ? ['✓  roles mapped to new workflow', '✓  adoption plan drafted', '→  rollout in 3 phases'] : ['✓  14 manual handoffs mapped', '✓  3 duplicate systems found', '→  blueprint ready for review']
-  const command = enable ? 'people' : 'workflow'
-  const call = enable ? '.enable( "ops-team" )' : '.diagnose( "finance-ops" )'
-  const lineMotion = [
-    'motion-safe:animate-[type-first_14s_linear_var(--delay)_infinite_both]',
-    'motion-safe:animate-[type-second_14s_linear_var(--delay)_infinite_both]',
-    'motion-safe:animate-[type-third_14s_linear_var(--delay)_infinite_both]',
-    'motion-safe:animate-[type-fourth_14s_linear_var(--delay)_infinite_both]',
-  ]
-  return <div style={delay(enable ? 1200 : 600)} className={`${mono} pointer-events-none absolute z-[2] grid gap-2.5 rounded-[14px] border border-white/16 bg-[#fff]/[.035] px-5 py-[18px] text-[13px] text-white shadow-[0_20px_30px_#0004,inset_0_1px_#fff3] backdrop-blur-[3px] group-data-[background-paused=true]/site:[animation-play-state:running,paused] ${enable
-    ? 'top-[16%] right-[4.7%] hidden w-[270px] px-[18px] py-4 text-[12px] [--drift-x:0px] [--drift-y:-12px] motion-safe:animate-[rise_900ms_var(--ease-reveal)_350ms_both,gradient-drift_5s_ease-in-out_calc(var(--delay)+1s)_infinite_alternate] lg:grid'
-    : 'bottom-[2%] left-0 w-[min(340px,100%)] motion-safe:animate-[rise_900ms_var(--ease-reveal)_350ms_both,code-float_5s_ease-in-out_calc(var(--delay)+1s)_infinite_alternate] sm:bottom-[10%] lg:bottom-auto lg:top-[67.8%] lg:left-[47.15%]'}`}>
-    <p style={{ '--chars': command.length + call.length } as CSSProperties} className={`w-fit ${lineMotion[0]} ${stopLoop}`}>{enable ? command : <span className="text-ember">{command}</span>}{call}</p>
-    {lines.map((line, i) => <p key={line} style={{ '--chars': [...line].length } as CSSProperties} className={`w-fit whitespace-pre-wrap font-[family-name:var(--mono-light)] font-light ${lineMotion[i + 1]} ${stopLoop}`}>{line}</p>)}
-    {!enable && <div aria-hidden="true" className="h-[3px] overflow-hidden rounded bg-white/10"><div className={`h-full w-[72%] rounded bg-linear-to-r from-[#eb5b27] to-[#eb5b27] [--chars:30] ${lineMotion[3]} ${stopLoop}`} /></div>}
-  </div>
-}
-
-function Hero() {
-  return <section id="home" className="relative isolate overflow-clip bg-black">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <Art name="cbcc710fdd04a918.svg" className="absolute top-0 left-1/2 w-[max(1350px,115%)] -translate-x-[52%] lg:w-[max(1657px,115%)]" />
-      <div className={`absolute inset-0 [--drift-duration:19s] [--drift-delay:-7s] [--drift-x:max(-13vw,-140px)] [--drift-y:62px] ${gradientDrift}`}>
-        <Art name="0044a7e9a7459b1f.svg" className="absolute top-[57%] left-[77%] w-[min(72vw,784px)] -translate-1/2" />
-      </div>
-    </div>
-    <div className={`${container} min-h-[830px] pt-[clamp(142px,15.97vw,230px)] pb-[350px] lg:h-[900px] lg:pb-0`}>
-      <div aria-hidden="true" className="pointer-events-none absolute right-[-6%] bottom-[22px] w-[min(84vw,580px)] scale-95 lg:top-[9.2%] lg:right-[-2%] lg:bottom-auto lg:w-[51%]">
-        <div className="motion-safe:animate-[object-in_1300ms_var(--ease-reveal)_100ms_both]">
-          <Suspense fallback={<Art name="747e784af33c3003.png" className="w-full" />}><HeroObject src={asset('747e784af33c3003.png')} mask={asset('hero-object/glass-mask.png')} /></Suspense>
-        </div>
-      </div>
-      <CodeCard enable />
-      <div className="pointer-events-none absolute inset-x-[clamp(24px,5.56vw,80px)] bottom-6 z-[2] h-[160px] lg:inset-0 lg:h-auto"><CodeCard /></div>
-      <div className="relative z-[3] max-w-[790px] text-white">
-        <Selection drag className="absolute top-[min(13.19vw,190px)] left-[min(31.94vw,460px)] z-[1] hidden lg:block" stagger={3200} cycle={11}>Human by design</Selection>
-        <h1 className="grid gap-0">
-          <span className="text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]">Turn AI ambition into</span>
-          <span className={`${italic} text-[clamp(51px,6.67vw,96px)] leading-[.92] tracking-[-.02em] motion-safe:animate-[rise_980ms_var(--ease-reveal)_190ms_both]`}>practical business<br className="hidden sm:block" /> progress.</span>
-        </h1>
-        <p className="mt-8 max-w-[500px] text-[20px] leading-[30px] text-sand motion-safe:animate-[rise_820ms_var(--ease-reveal)_365ms_both]">People, operations and intelligent technology, brought together to rethink how work gets done.</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2 motion-safe:animate-[rise_820ms_var(--ease-reveal)_480ms_both]"><Link primary href="#contact">Start a conversation</Link><a href="#services" className={`${textLink} tertiary-fill`}><span data-cta-label>Explore what we do</span></a></div>
-      </div>
-    </div>
-  </section>
-}
-
 function Section({ n, children, className = '' }: { n: number; children: ReactNode; className?: string }) {
   return <section id={sections[n - 1][0]} className={`relative isolate overflow-clip ${className}`}><div className={`${container} ${padding}`}>{children}</div></section>
 }
 
 
+// Lines blend against whatever is behind them (dark on light sections, light on dark ones). The Sunset Blaze marker sits
+// in its own layer so the blend never shifts its colour. VideoHero sets --rail-in so the rail joins after the film folds.
+const railBox = 'fixed top-1/2 right-1 z-30 hidden h-[clamp(396px,58vh,520px)] w-11 -translate-y-1/2 opacity-[var(--rail-in,1)] [@media(min-width:1100px)_and_(min-height:480px)]:block'
+
 function Rail({ active }: { active: number }) {
-  return <nav aria-label="Page sections" className="fixed top-1/2 right-1 z-30 hidden h-[clamp(396px,58vh,520px)] w-11 -translate-y-1/2 text-white mix-blend-difference [@media(min-width:1100px)_and_(min-height:480px)]:block">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-2 w-px bg-current opacity-45" />
-    <span aria-hidden="true" className="pointer-events-none absolute top-0 right-2 h-[11.111%] w-[2px] bg-current motion-safe:transition-transform motion-safe:duration-500" style={{ transform: `translateY(${active * 100}%)` }} />
-    {sections.map(([id, label], i) => <a href={`#${id}`} key={id} title={label} aria-label={`${index(i + 1)}. ${label}`} aria-current={active === i ? 'location' : undefined} className="group relative flex h-[11.111%] min-h-11 items-start justify-end rounded-md pr-2">
-      <span aria-hidden="true" className={`mt-0.5 h-px bg-current opacity-75 group-hover:w-3 group-hover:opacity-100 group-focus-visible:w-3 group-focus-visible:opacity-100 ${i % 3 === 0 ? 'w-2' : 'w-1'}`} />
-      {active === i && <span aria-hidden="true" className={`${mono} absolute top-1 left-1 text-xs`}>{index(i + 1)}</span>}
-    </a>)}
-  </nav>
+  const step = 100 / sections.length
+  const last = sections.length - 1
+  return <>
+    <nav aria-label="Page sections" className={`${railBox} text-white mix-blend-difference`}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3 w-px bg-current opacity-80" />
+      <span aria-hidden="true" className="pointer-events-none absolute right-3 bottom-0 h-px w-2 bg-current" />
+      {active !== last && <span aria-hidden="true" className={`${mono} pointer-events-none absolute right-[26px] bottom-0 text-[10px] leading-none`}>{index(last + 1)}</span>}
+      {sections.map(([id, label], i) => <a href={`#${id}`} key={id} title={label} aria-label={`${index(i + 1)}. ${label}`} aria-current={active === i ? 'location' : undefined} style={{ height: `${step}%` }} className="group relative flex items-start justify-end rounded-md pr-2">
+        <span aria-hidden="true" className={`h-px bg-current opacity-80 group-hover:w-4 group-hover:opacity-100 group-focus-visible:w-4 group-focus-visible:opacity-100 ${i % 3 === 0 ? 'w-2' : 'w-1'} mr-1`} />
+      </a>)}
+    </nav>
+    <div aria-hidden="true" className={`${railBox} pointer-events-none text-[#eb5b27]`}>
+      <div className="absolute inset-x-0 top-0 motion-safe:transition-transform motion-safe:duration-500" style={{ height: `${step}%`, transform: `translateY(${active * 100}%)` }}>
+        <span className="absolute inset-y-0 right-3 w-[2px] bg-current" />
+        <span className={`${mono} absolute top-1.5 right-[26px] text-[10px] leading-none`}>{index(active + 1)}</span>
+      </div>
+    </div>
+  </>
 }
 
 const footerLinks = [
@@ -517,7 +482,7 @@ export default function App() {
     {page === 'privacy' && <PrivacyPage />}
     {page === 'missing' && <NotFoundPage />}
     {page === 'home' && <main>
-      <Hero />
+      <VideoHero paused={backgroundPaused} />
 
       <SharedBelief />
 

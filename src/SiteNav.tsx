@@ -71,7 +71,7 @@ export default function SiteNav({ onSoon, ctaArrow, logo }: { onSoon: (label: st
   return <>
     <div aria-hidden="true" onMouseEnter={() => enter(null)} className={`fixed inset-0 z-30 bg-[#242424]/40 backdrop-blur-md transition-opacity duration-300 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`} />
     <header onMouseLeave={leave} className="fixed top-5 left-1/2 z-40 w-[calc(100%-32px)] max-w-[890px] -translate-x-1/2 xl:w-max xl:max-w-[calc(100%-48px)]">
-      <nav aria-label="Main navigation" className="relative rounded-[18px] border border-white/10 bg-carbon/90 p-1.5 font-[family-name:var(--regular)] font-normal text-[#f0eee9] backdrop-blur-lg">
+      <nav aria-label="Main navigation" className="relative rounded-[18px] border border-white/16 bg-[rgb(23_22_21/var(--nav-solid,.9))] p-1.5 font-[family-name:var(--regular)] font-normal text-[#f0eee9] backdrop-blur-lg">
         <div className="flex items-center justify-between gap-1 xl:justify-start">
           <a href="#home" aria-label="Empowrd home" onClick={close} onMouseEnter={() => enter(null)} className="grid min-h-11 place-items-center rounded-xl px-2 xl:px-4"><img src={logo} alt="Empowrd" className="h-auto w-[157px]" /></a>
 
