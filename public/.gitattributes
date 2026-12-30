@@ -10,3 +10,4 @@ assets/pages/* -filter -diff -merge -text
 assets/about/founders/* -filter -diff -merge -text
 assets/solutions/* -filter -diff -merge -text
 assets/hero/* -filter -diff -merge -text
+assets/who/* -filter -diff -merge -text

@@ -18,11 +18,12 @@ import CareersPage from './Careers'
 import ContactPage from './Contact'
 import { NotFoundPage, PrivacyPage } from './Legal'
 import { Closing } from './PageKit'
+import WhoStack from './WhoStack'
 import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, gradientDrift, stopLoop, textLink, index, delay, Art, Link, SectionHeading } from './ui'
 
 const sections = [
   ['home', 'Home'], ['human', 'Human by Design'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
-  ['services', 'What we do'], ['approach', 'Our approach'],
+  ['services', 'What we do'], ['approach', 'Our approach'], ['who', 'Who we help'],
   ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'Start a conversation'],
 ]
 const services = [
@@ -503,7 +504,9 @@ export default function App() {
         <Approach />
       </Section>
 
-      <Section n={7}>
+      <WhoStack id="who" />
+
+      <Section n={8}>
         <CaseStudies onRead={show} />
       </Section>
 
