@@ -4,7 +4,7 @@ import VideoHero from './VideoHero'
 import HumanByDesign from './HumanByDesign'
 import { CaseStudies } from './HomeSections'
 import Challenge from './Challenge'
-import Approach from './Approach'
+import ApproachScroll from './ApproachScroll'
 import SiteNav from './SiteNav'
 import SharedBelief from './SharedBelief'
 import Testimonials from './Testimonials'
@@ -19,7 +19,7 @@ import ContactPage from './Contact'
 import { NotFoundPage, PrivacyPage } from './Legal'
 import { Closing } from './PageKit'
 import WhoStack from './WhoStack'
-import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, gradientDrift, stopLoop, textLink, index, delay, Art, Link, SectionHeading } from './ui'
+import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, gradientDrift, stopLoop, textLink, index, delay, Art, Link } from './ui'
 
 const sections = [
   ['home', 'Home'], ['human', 'Human by Design'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
@@ -422,10 +422,7 @@ export default function App() {
 
       <WhoStack id="who" />
 
-      <Section n={6} className="bg-carbon">
-        <SectionHeading approach title="Three steps to real progress." href="#work" label="Discover our approach" />
-        <Approach />
-      </Section>
+      <ApproachScroll id="approach" />
 
       <Section n={7}>
         <CaseStudies onRead={show} />

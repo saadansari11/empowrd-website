@@ -378,3 +378,50 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
     [data-shown='false'] .who-rule { transform: scaleX(0); }
   }
 }
+
+/* Our approach on Home (ApproachScroll.tsx): pinned, three steps on scroll. --u is one pixel of Saad's 1440 frame,
+   scaled so everything fits under the navigation. */
+@layer components {
+  .steps { height: 380svh; font-family: var(--regular); font-weight: 400; --u: clamp(.6px, min(calc(100vw / 1440), calc((100svh - 124px) / 730)), 1.12px); --ease: cubic-bezier(.2, .8, .2, 1); }
+  .steps-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .steps-grid { display: grid; height: 100%; padding-top: 100px; padding-bottom: calc(24px + 24 * var(--u)); grid-template-columns: 36% 1fr; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .steps-label { grid-area: 1 / 1; font-size: max(12px, calc(14 * var(--u))); line-height: 1.3; }
+  .steps-names { grid-area: 2 / 1 / span 2; margin-top: calc(40 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(34 * var(--u)); }
+  .steps-name { display: block; text-align: left; font-family: 'Geist:Light'; font-weight: 300; font-size: calc(56 * var(--u)); line-height: 1.08; letter-spacing: -.02em; white-space: nowrap; opacity: .4; cursor: pointer; transition: opacity 600ms var(--ease); }
+  .steps-name:hover { opacity: .7; }
+  .steps-name[aria-current] { opacity: 1; }
+  .steps-name:focus-visible { outline: 2px solid #eb5b27; outline-offset: 6px; border-radius: 4px; }
+  .steps-arrow { display: inline-block; width: .75em; margin: 0 .29em .02em .02em; vertical-align: -.02em; fill: none; stroke: currentColor; stroke-width: 3; }
+  .steps-line { grid-area: 2 / 2 / span 2; position: relative; width: 1px; margin-top: calc(32 * var(--u)); background: repeating-linear-gradient(rgb(240 238 233 / .2) 0 4px, transparent 4px 8px); }
+  .steps-line > span { position: absolute; inset: 0; background: #f0eee9; transform: scaleY(0); transform-origin: 50% 0; }
+  .steps-widget { grid-area: 2 / 2; position: relative; justify-self: end; margin: calc(32 * var(--u)) calc(45 * var(--u)) calc(28 * var(--u)) 0; width: calc(563 * var(--u)); height: calc(450 * var(--u)); max-height: calc(100% - 60 * var(--u)); }
+  .steps-swap { position: absolute; inset: 0; }
+  .steps-copy { grid-area: 3 / 2; display: grid; margin-left: calc(41 * var(--u)); font-size: max(16px, calc(24 * var(--u))); line-height: 1.5; }
+  .steps-text { grid-area: 1 / 1; max-width: 21.6em; }
+  .steps-text p { margin-top: .5em; color: rgb(240 238 233 / .6); }
+  .steps-swap:not([data-state='on']), .steps-text:not([data-state='on']) :is(h3, p) { opacity: 0; }
+
+  @media (width < 1024px) {
+    .steps { --u: 1px; }
+    .steps-grid { padding-top: 98px; padding-bottom: clamp(20px, 4svh, 48px); grid-template-columns: 1px 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: clamp(18px, 4vw, 36px); }
+    .steps-label { grid-area: 1 / 1 / auto / span 2; }
+    .steps-names { grid-area: 2 / 2; margin-top: clamp(14px, 2.6svh, 28px); gap: clamp(4px, 1.1svh, 14px); }
+    .steps-name { padding-block: 2px; font-size: clamp(25px, min(7.6vw, 4.9svh), 52px); }
+    .steps-name br { display: none; }
+    .steps-line { grid-area: 2 / 1 / span 3; margin-top: clamp(14px, 2.6svh, 28px); }
+    .steps-widget { grid-area: 3 / 2; justify-self: stretch; width: auto; height: auto; max-height: none; max-width: 620px; margin: clamp(10px, 2.4svh, 32px) 0; }
+    .steps-copy { grid-area: 4 / 2; margin-left: 0; font-size: clamp(16px, min(4.5vw, 2.5svh), 22px); line-height: 1.42; }
+    .steps-text p { margin-top: .35em; }
+  }
+
+  /* The outgoing words clear first, then the new ones arrive, so two sentences never sit on top of each other. */
+  @media (prefers-reduced-motion: no-preference) {
+    .steps-swap { transition: opacity 700ms ease 180ms, transform 900ms var(--ease) 180ms, filter 700ms ease 180ms; }
+    .steps-swap:not([data-state='on']) { transform: scale(.97); filter: blur(8px); transition-duration: 380ms; transition-delay: 0ms; }
+    .steps-text :is(h3, p) { transition: opacity 560ms ease 240ms, transform 800ms var(--ease) 240ms, filter 560ms ease 240ms; }
+    .steps-text p { transition-delay: 330ms; }
+    .steps-text:not([data-state='on']) :is(h3, p) { filter: blur(4px); transition-duration: 260ms; transition-delay: 0ms; }
+    .steps-text[data-state='next'] :is(h3, p) { transform: translateY(26px); }
+    .steps-text[data-state='past'] :is(h3, p) { transform: translateY(-26px); }
+  }
+}
