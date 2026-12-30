@@ -30,6 +30,7 @@ const mixBox = (a: Box, b: Box, t: number): Box => ({ x: mix(a.x, b.x, t), y: mi
 const photoRatio = 16 / 9
 const lineHeight = 1.3
 const pill = { w: 2.4, h: 1.47, gap: .27 } // the photo inside the sentence, in em of the headline
+const buttonHeight = 44
 const openWeight = 2.25 // the open card is this many times as wide as a closed one
 
 // Key frames in pixels, from the 1440-wide Figma frames scaled to the viewport.
@@ -44,9 +45,12 @@ function layout(W: number, H: number) {
   const font = Math.min(96, width / 10.95, H * .1067)
   const small = wide ? .73 : .86 // headline size at the end, relative to the start
   const full: Box = { x: 0, y: 0, w: W, h: H }
-  const deckY = top + font * lineHeight * 2 * small + (wide ? 28 : 20)
+  const headEnd = top + font * lineHeight * 2 * small
+  // The button sits top right, level with the first line; small screens have no room there, so it goes under the headline.
+  const action = wide ? { x: (W + width) / 2, y: top + (font * lineHeight * small - buttonHeight) / 2 } : { x: (W - width) / 2, y: headEnd + 14 }
+  const deckY = wide ? headEnd + 28 : action.y + buttonHeight + 18
   const deck: Box = { x: (W - width) / 2, y: deckY, w: width, h: H - deckY - bottom }
-  return { full, deck, wide, top, font, small, gap: wide ? 24 : 12 }
+  return { full, deck, action, wide, top, font, small, gap: wide ? 24 : 12 }
 }
 
 // Cuts a box into the four card windows: a row on wide screens, two by two on small ones.
@@ -89,6 +93,7 @@ export default function HumanByDesign() {
   const heading = useRef<HTMLHeadingElement>(null)
   const light = useRef<HTMLParagraphElement>(null)
   const deck = useRef<HTMLDivElement>(null)
+  const action = useRef<HTMLAnchorElement>(null)
   const cards = useRef<(HTMLDivElement | null)[]>([])
   const weights = useRef<number[]>(values.map((_, i) => (i ? 1 : openWeight)))
   const [active, setActive] = useState(0)
@@ -167,6 +172,11 @@ export default function HumanByDesign() {
         const open = L.wide ? (L.deck.w - L.gap * 3) / (openWeight + 3) * openWeight : (L.deck.w - L.gap) / 2
         deck.current.style.setProperty('--open', `${open}px`)
       }
+      if (action.current) {
+        const t = ease(span(p, .68, .84))
+        action.current.style.opacity = String(t)
+        action.current.style.transform = `translate3d(${L.action.x}px, ${L.action.y + (1 - t) * 12}px, 0)${L.wide ? ' translateX(-100%)' : ''}`
+      }
       cards.current.forEach((card, i) => {
         if (!card) return
         const cell = cells[i]
@@ -218,6 +228,7 @@ export default function HumanByDesign() {
       </div>
 
       <div ref={deck} onFocus={revealCards} className="absolute inset-0">
+        <a ref={action} href="#/resources/human-by-design-in-practice" className="ghost-stroke absolute top-0 left-0 inline-flex items-center rounded-xl px-[18px] font-[family-name:var(--medium)] text-sm font-medium whitespace-nowrap text-[#242424] transition-colors duration-300 [--stroke-ends:#eb5b27] [--stroke-glint:#242424] hover:bg-[#eb5b27]/10" style={{ height: buttonHeight }}>Discover Human by Design</a>
         {values.map(({ title, detail }, i) => {
           const shown = active === i
           return <div key={title} ref={(node) => { cards.current[i] = node }}
