@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { Art, SectionHeading, Selection, asset, container, delay, display, ghost, glassCard, italic, padding, primaryArrow, textLink } from './ui'
+import { SectionHeading, Selection, asset, container, delay, display, ghost, glassCard, italic, padding, textLink } from './ui'
 import BeliefOrbit from './BeliefOrbit'
 import ValuesCarousel from './ValuesCarousel'
 import FoundersReveal from './FoundersReveal'
@@ -23,7 +23,7 @@ const team = [
 
 // Logomark path from Saad's Figma hero (About page, node 383:33741), 1527 x 1232.
 const heroMarkMotion: 'loop' | 'still' = 'still'
-const heroMarkPath = 'M1359.6 380.12L1364.14 394.35L1527.36 760.84L1227.23 894.51L928.33 223.37L873.18 200.94C866.62 198.43 859.26 198.12 853.23 200.81C841.16 206.18 832.3 222.76 838.35 236.35L984.09 563.61L493.13 370.2C486.57 367.68 479.21 367.38 473.18 370.07C461.11 375.44 453.74 391.35 459.79 404.94L768.75 1098.69L470.16 1231.67L0 175.96L15.06 169.26L543.08 376.87L378.53 7.38L395.11 0L1359.6 380.12ZM997.99 996.6C901.47 1039.58 785.95 995.23 742.96 898.72C699.3 800.67 743.62 685.16 840.15 642.17C938.19 598.51 1053.72 642.83 1097.38 740.87C1140.37 837.39 1096.03 952.93 997.99 996.6Z'
+export const heroMarkPath = 'M1359.6 380.12L1364.14 394.35L1527.36 760.84L1227.23 894.51L928.33 223.37L873.18 200.94C866.62 198.43 859.26 198.12 853.23 200.81C841.16 206.18 832.3 222.76 838.35 236.35L984.09 563.61L493.13 370.2C486.57 367.68 479.21 367.38 473.18 370.07C461.11 375.44 453.74 391.35 459.79 404.94L768.75 1098.69L470.16 1231.67L0 175.96L15.06 169.26L543.08 376.87L378.53 7.38L395.11 0L1359.6 380.12ZM997.99 996.6C901.47 1039.58 785.95 995.23 742.96 898.72C699.3 800.67 743.62 685.16 840.15 642.17C938.19 598.51 1053.72 642.83 1097.38 740.87C1140.37 837.39 1096.03 952.93 997.99 996.6Z'
 
 function Hero() {
   // Saad's Figma "01 · Hero" (383:33731): one statement lower left, the logomark at 14% running off the right edge.
@@ -115,7 +115,7 @@ function Careers() {
         <h2 className={`${light} ${display} text-[#f0eee9]`}>Want to build this <span className={`${italic} text-[#eb5b27]`}>with us?</span></h2>
         <p className="text-lg leading-[1.5] text-[#f0eee9]/70">We look for people who care about how work feels, not only how it runs.</p>
       </div>
-      <a href="#/careers" data-reveal className={ghost}>See open roles <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
+      <a href="#/careers" data-reveal className={ghost}>See open roles</a>
     </div>
   </section>
 }

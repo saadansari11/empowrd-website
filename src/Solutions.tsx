@@ -36,7 +36,7 @@ function Overview() {
           <div className="flex flex-col gap-3 p-[clamp(22px,2.4vw,34px)]">
             <h3 className={cardTitle}>{a.title}</h3>
             <p className="text-base leading-[1.5] text-[#242424]/70">{a.line}</p>
-            <span className="mt-auto pt-2 text-[#eb5b27]">Talk to us <span aria-hidden="true">→</span></span>
+            <span className="mt-auto pt-2 text-[#eb5b27]">Talk to us</span>
           </div>
         </a>)}
       </div>
@@ -99,7 +99,7 @@ function Detail({ s }: { s: Service }) {
         <a href={`#/cases/${study.slug}`} data-reveal className="group grid content-start gap-4">
           <Photo src={study.image} alt={study.alt} className="aspect-[4/3]" />
           <h3 className="text-[clamp(20px,1.8vw,24px)] leading-snug">{study.title}</h3>
-          <span className="text-[#eb5b27]">Read the case study <span aria-hidden="true">→</span></span>
+          <span className="text-[#eb5b27]">Read the case study</span>
         </a>
         <div data-reveal style={delay(100)} className="grid content-start gap-8">
           <h2 className={`${light} text-[clamp(32px,3vw,44px)] leading-[1.08] tracking-[-.02em]`}>Questions leaders ask.</h2>

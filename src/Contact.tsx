@@ -33,7 +33,7 @@ function Enquiry() {
     </fieldset>
     <label className="grid gap-1.5 text-sm text-[#f0eee9]/70">Message<textarea rows={4} placeholder="What is the workflow, and what would better look like?" className={`${field} py-3`} /></label>
     <label className="flex items-center gap-3 text-sm text-[#f0eee9]/70"><input required type="checkbox" className="size-4 accent-[#eb5b27]" /><span>I agree to the <a href="#/privacy" className="underline decoration-dotted underline-offset-4">privacy policy</a>.</span></label>
-    <button type="submit" className="cta-flow mt-2 min-h-12 w-fit rounded-xl bg-[#eb5b27] px-6 text-base whitespace-nowrap max-sm:px-4 max-sm:text-[15px] text-white shadow-[inset_0_1px_0_#ffffff40,0_4px_18px_#eb5b2759]">Discuss your priority workflow <span aria-hidden="true">↗</span></button>
+    <button type="submit" className="cta-flow mt-2 min-h-12 w-fit rounded-xl bg-[#eb5b27] px-6 text-base whitespace-nowrap max-sm:px-4 max-sm:text-[15px] text-white shadow-[inset_0_1px_0_#ffffff40,0_4px_18px_#eb5b2759]">Discuss your priority workflow</button>
   </form>
 }
 

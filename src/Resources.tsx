@@ -57,7 +57,7 @@ function Hub({ part }: { part?: string }) {
         <div className="flex flex-col justify-center gap-5 p-[clamp(24px,3.4vw,52px)]">
           <h2 className={`${light} text-[clamp(28px,2.8vw,40px)] leading-[1.1] tracking-[-.02em]`}>Where AI is paying back: a survey of leaders</h2>
           <p className={`text-lg leading-[1.5] ${muted}`}>Which workflows return value first, and what the leaders behind them did differently.</p>
-          <span className="text-[#eb5b27]">Read the summary <span aria-hidden="true">→</span></span>
+          <span className="text-[#eb5b27]">Read the summary</span>
         </div>
       </a>
     </Band>}
@@ -85,7 +85,7 @@ function Hub({ part }: { part?: string }) {
         {guides.map((r) => <li key={r.slug} data-reveal className="border-b border-white/12">
           <a href={`#/resources/${r.slug}`} className="group grid items-center gap-3 py-7 md:grid-cols-[1fr_auto] md:gap-10">
             <div className="grid gap-1.5"><h3 className="text-[clamp(20px,1.8vw,26px)] leading-snug transition-colors group-hover:text-[#eb5b27]">{r.title}</h3><p className={`${mono} text-xs text-[#f0eee9]/50`}>{r.meta}</p></div>
-            <span className="w-fit rounded-xl border border-[#eb5b27]/70 px-4 py-2.5 text-sm text-[#f0eee9] transition-colors group-hover:bg-[#eb5b27]">{r.meta.startsWith('Guide') ? 'Get the guide' : 'Register'} <span aria-hidden="true">↗</span></span>
+            <span className="w-fit rounded-xl border border-[#eb5b27]/70 px-4 py-2.5 text-sm text-[#f0eee9] transition-colors group-hover:bg-[#eb5b27]">{r.meta.startsWith('Guide') ? 'Get the guide' : 'Register'}</span>
           </a>
         </li>)}
       </ul>

@@ -76,7 +76,7 @@ const blips = [
   { deg: 318, r: 52 },
 ]
 
-function Radar() {
+export function Radar() {
   return <svg viewBox="0 0 400 320" className="absolute inset-0 h-full w-full">
     <defs>
       <radialGradient id="radar-fade" cx="50%" cy="61%" r="62%"><stop offset="70%" stopColor="#fff" /><stop offset="100%" stopColor="#fff" stopOpacity="0" /></radialGradient>
@@ -126,7 +126,7 @@ const plan = [
 ]
 const planLabels: [number, number, string][] = [[116, 132, 'Intake'], [284, 132, 'Review'], [200, 248, 'Approve'], [120, 50, 'Phase 1'], [280, 50, 'Phase 2']]
 
-function Blueprint() {
+export function Blueprint() {
   return <svg viewBox="0 0 400 320" className="absolute inset-0 h-full w-full">
     <g stroke={blaze} strokeOpacity=".09">
       {Array.from({ length: 11 }, (_, i) => <path key={`v${i}`} d={`M${24 + i * 35.2} 36V306`} />)}
@@ -135,7 +135,7 @@ function Blueprint() {
     <g className={mono} fontSize="11">
       {[14, 28, 42].map((x) => <circle key={x} cx={x} cy="16" r="4" fill={cloud} fillOpacity=".16" />)}
       <text x="200" y="20" textAnchor="middle" fill={cloud} fillOpacity=".8">roadmap.blueprint</text>
-      <g transform="translate(318 5)"><rect width="70" height="22" rx="5" fill="#242424" stroke={blaze} strokeOpacity=".45" />
+      <g transform="translate(312 5)"><rect width="76" height="22" rx="5" fill="#242424" stroke={blaze} strokeOpacity=".45" />
         <circle className="bp-dot" cx="12" cy="11" r="3" fill={blaze} /><text x="21" y="15" fill={cloud} fontSize="10">Drafting</text></g>
     </g>
     <circle className="bp-line" style={at(300)} pathLength={1} cx="200" cy="184" r="78" fill="none" stroke={blaze} strokeOpacity=".3" strokeDasharray="1" />
@@ -157,7 +157,7 @@ const actions = [
 ]
 const steps2 = 'M28 292H74V280H120V284H166V262H212V248H258V226H304V204H350V186H372'
 
-function Implement() {
+export function Implement() {
   return <svg viewBox="0 0 400 320" className="absolute inset-0 h-full w-full">
     <defs>
       <linearGradient id="impl-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={blaze} stopOpacity=".28" /><stop offset="1" stopColor={blaze} stopOpacity="0" /></linearGradient>
@@ -179,7 +179,7 @@ function Implement() {
     {actions.map(({ label, y, from }, i) => <g key={label} className="impl-in" style={{ ...at(1500 + i * 280), '--from': from, transformOrigin: `320px ${y + 14}px` } as CSSProperties}>
       <rect x="258" y={y} width="122" height="28" rx="8" fill="#242424" stroke={blaze} strokeOpacity=".55" />
       <circle cx="272" cy={y + 14} r="3.5" fill={blaze} />
-      <text x="282" y={y + 18} fill={cloud} fontSize="10.5" className={mono}>{label}</text>
+      <text x="282" y={y + 18} fill={cloud} fontSize="10" className={mono}>{label}</text>
     </g>)}
     <g className="impl-in" style={{ ...at(3300), '--from': 'translateY(6px)' } as CSSProperties}>
       <rect x="250" y="164" width="126" height="24" rx="6" fill="#242424" stroke={blaze} strokeOpacity=".45" />

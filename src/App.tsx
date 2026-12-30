@@ -1,9 +1,11 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
+import VideoHero from './VideoHero'
 import HumanByDesign from './HumanByDesign'
 import { CaseStudies } from './HomeSections'
 import Challenge from './Challenge'
-import Approach from './Approach'
+import ApproachScroll from './ApproachScroll'
+import ClientLogos from './ClientLogos'
 import SiteNav from './SiteNav'
 import SharedBelief from './SharedBelief'
 import Testimonials from './Testimonials'
@@ -17,20 +19,14 @@ import CareersPage from './Careers'
 import ContactPage from './Contact'
 import { NotFoundPage, PrivacyPage } from './Legal'
 import { Closing } from './PageKit'
-import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, primaryArrow, arrow, gradientDrift, stopLoop, textLink, index, delay, Art, Link, SectionHeading, Selection } from './ui'
-
-const HeroObject = lazy(() => import('./HeroObject'))
+import WhoStack from './WhoStack'
+import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, gradientDrift, stopLoop, textLink, index, delay, Art, Link } from './ui'
 
 const sections = [
-  ['home', 'Home'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
-  ['services', 'What we do'], ['approach', 'Our approach'],
-  ['human', 'Human by Design'], ['work', 'Our work'], ['contact', 'Start a conversation'],
+  ['home', 'Home'], ['human', 'Human by Design'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
+  ['who', 'Who we help'], ['approach', 'Our approach'],
+  ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'Start a conversation'],
 ]
-const services = [
-  ['01a9411064633d1a.svg', 'Enterprise AI Transformation', 'Create greater capacity, reduce dependency on key individuals and build a business that can grow beyond its founders.', 'ai'],
-  ['c4af4d1c02b8a6a8.svg', 'Workflow & Operational Transformation', 'Improve the systems and processes that connect your people, operations and business performance.', 'workflow'],
-  ['edbe90cbfb370a79.svg', 'Professional Services Growth', 'Create greater capacity, reduce dependency on key individuals and build a business that can grow beyond its founders.', 'growth'],
-] as const
 const cases = [
   { image: 'our-work-team.png', alt: 'Empowrd colleagues gathered around an outdoor table with laptops', title: 'Rethinking month-end close', tag: 'Finance operations', extras: ['Enterprise AI', 'Reconciliation'], objectPosition: '44% center' },
   { image: '6feb840a3ee506bc.png', alt: 'Colleagues working on laptops at a shared table', title: 'A simpler start for new hires', tag: 'People & HR', extras: ['Onboarding', 'Workflow design'] },
@@ -172,72 +168,6 @@ function Eyebrow({ n, light = false }: { n: number; light?: boolean }) {
 }
 
 
-const serviceLinks = { ai: 'enterprise-ai', workflow: 'workflow', growth: 'growth' } as const
-// Back-of-card copy. Enterprise uses its Solutions page line, since its old copy repeated Professional Services Growth.
-const serviceBacks = {
-  ai: 'We help leadership teams move AI from pilots into daily operations, with clear owners and measures.',
-} as const
-
-// Saad's "What we do card" (Figma 288:2311): dark glass front with the Blaze icon, Blaze back with the icon in Cloud Dancer.
-// It turns over like a physical card: on hover with a mouse, or with the View details button on touch and keyboard.
-function ServiceCard({ service: [icon, title, description, kind], i }: {
-  service: (typeof services)[number]
-  i: number
-}) {
-  const [pinned, setPinned] = useState(false)
-  const [hovered, setHovered] = useState(false)
-  const flipped = pinned || hovered
-  const frontButton = useRef<HTMLButtonElement>(null)
-  const backButton = useRef<HTMLButtonElement>(null)
-  const moveFocus = useRef(false)
-  const detailsId = `service-details-${i + 1}`
-  const face = 'col-start-1 row-start-1 flex min-w-0 flex-col rounded-2xl border border-white/16 p-[clamp(20px,2.25vw,32px)] text-[#f0eee9] motion-safe:backface-hidden'
-  const heading = "font-[family-name:'Geist:Light'] text-[clamp(24px,2.5vw,30px)] leading-[1.15] font-light tracking-[-.01em] text-pretty"
-  const mark = (color: string) => <div aria-hidden="true" className="mb-auto flex justify-end pt-6">
-    <span className={`block h-[clamp(64px,6.5vw,93px)] w-[clamp(70px,7.1vw,102px)] mask-contain mask-right-top mask-no-repeat ${color}`} style={{ maskImage: `url(${asset(icon)})` }} />
-  </div>
-  const toggle = () => {
-    moveFocus.current = true
-    setPinned((value) => !value)
-  }
-  useEffect(() => {
-    if (!moveFocus.current) return
-    moveFocus.current = false
-    const button = pinned ? backButton.current : frontButton.current
-    button?.focus({ preventScroll: true })
-  }, [pinned])
-
-  return <article
-    id={`service-${i + 1}`}
-    data-reveal
-    style={delay(i * 95)}
-    className="group/card relative grid min-w-0 perspective-[1400px] focus-within:z-10"
-    onPointerEnter={({ pointerType }) => { if (pointerType === 'mouse') setHovered(true) }}
-    onPointerLeave={({ pointerType }) => { if (pointerType === 'mouse') { setHovered(false); setPinned(false) } }}
-    onKeyDown={(event) => { if (event.key === 'Escape' && pinned) { event.stopPropagation(); toggle() } }}
-  >
-    <div className={`grid min-h-[405px] rounded-2xl shadow-[0_14px_38px_#0005] motion-safe:transform-3d motion-safe:transition-[transform,box-shadow] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.2,.85,.25,1.08)] lg:min-h-[440px] ${flipped ? 'shadow-[0_28px_60px_-12px_#eb5b2759] motion-safe:[transform:translateY(-6px)_rotateY(180deg)]' : 'motion-safe:[transform:rotateY(0deg)]'}`}>
-      <div
-        inert={flipped}
-        className={`${face} relative isolate gap-5 bg-white/[.055] bg-[linear-gradient(148.5deg,#fff2_7.735%,transparent_41.547%,transparent_66.9%,#fff1_92.265%)] shadow-[inset_0_1px_0_#fff4,inset_0_-1px_0_#fff1] backdrop-blur-[24px] ${flipped ? 'motion-reduce:invisible' : ''}`}
-      >
-        {mark('bg-[#eb5b27]')}
-        <h3 className={`${heading} ${kind === 'workflow' ? '' : 'max-w-[297px]'}`}>{title}</h3>
-        <button ref={frontButton} type="button" aria-label={`View details about ${title}`} aria-expanded={flipped} aria-controls={detailsId} onClick={toggle} className="tertiary-fill -mt-3 inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-base font-normal text-ember"><span data-cta-label>View details</span></button>
-      </div>
-      <div id={detailsId} inert={!flipped} className={`${face} gap-5 bg-[#eb5b27] shadow-[inset_0_1px_0_#fff5] motion-safe:rotate-y-180 ${!flipped ? 'motion-reduce:invisible' : ''}`}>
-        {mark('bg-[#f0eee9]')}
-        <h3 className={heading}>{title}</h3>
-        <p className="font-[family-name:var(--regular)] text-base leading-[1.35] font-normal">{kind in serviceBacks ? serviceBacks[kind as keyof typeof serviceBacks] : description}</p>
-        <div className="-my-2 flex flex-wrap items-center gap-x-6">
-          <a href={`#/solutions/${serviceLinks[kind]}`} className="tertiary-fill inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-sm font-normal text-[#f0eee9]"><span data-cta-label>Explore the service</span></a>
-          <button ref={backButton} type="button" aria-label={`Back to ${title} overview`} aria-expanded={flipped} aria-controls={detailsId} onClick={toggle} className="tertiary-fill inline-flex min-h-11 w-fit items-center font-[family-name:var(--regular)] text-sm font-normal text-[#242424] [@media(hover:hover)]:hidden"><span data-cta-label>Back</span></button>
-        </div>
-      </div>
-    </div>
-  </article>
-}
-
 const vennDiscs = [
   { left: 11.11, top: 4.17, labelX: 27, labelY: 27, title: 'People & organisations', label: ['People &', 'organisations'], detail: 'Help teams adopt new ways of working while keeping human judgement where it matters.' },
   { left: 37.04, top: 4.17, labelX: 75, labelY: 27, title: 'Business operations', label: ['Business', 'operations'], detail: 'Simplify handoffs, clarify who owns each step and remove repetitive work.' },
@@ -316,68 +246,34 @@ function HumanValueCards() {
 }
 
 
-function CodeCard({ enable = false }: { enable?: boolean }) {
-  const lines = enable ? ['✓  roles mapped to new workflow', '✓  adoption plan drafted', '→  rollout in 3 phases'] : ['✓  14 manual handoffs mapped', '✓  3 duplicate systems found', '→  blueprint ready for review']
-  const command = enable ? 'people' : 'workflow'
-  const call = enable ? '.enable( "ops-team" )' : '.diagnose( "finance-ops" )'
-  const lineMotion = [
-    'motion-safe:animate-[type-first_14s_linear_var(--delay)_infinite_both]',
-    'motion-safe:animate-[type-second_14s_linear_var(--delay)_infinite_both]',
-    'motion-safe:animate-[type-third_14s_linear_var(--delay)_infinite_both]',
-    'motion-safe:animate-[type-fourth_14s_linear_var(--delay)_infinite_both]',
-  ]
-  return <div style={delay(enable ? 1200 : 600)} className={`${mono} pointer-events-none absolute z-[2] grid gap-2.5 rounded-[14px] border border-white/16 bg-[#fff]/[.035] px-5 py-[18px] text-[13px] text-white shadow-[0_20px_30px_#0004,inset_0_1px_#fff3] backdrop-blur-[3px] group-data-[background-paused=true]/site:[animation-play-state:running,paused] ${enable
-    ? 'top-[16%] right-[4.7%] hidden w-[270px] px-[18px] py-4 text-[12px] [--drift-x:0px] [--drift-y:-12px] motion-safe:animate-[rise_900ms_var(--ease-reveal)_350ms_both,gradient-drift_5s_ease-in-out_calc(var(--delay)+1s)_infinite_alternate] lg:grid'
-    : 'bottom-[2%] left-0 w-[min(340px,100%)] motion-safe:animate-[rise_900ms_var(--ease-reveal)_350ms_both,code-float_5s_ease-in-out_calc(var(--delay)+1s)_infinite_alternate] sm:bottom-[10%] lg:bottom-auto lg:top-[67.8%] lg:left-[47.15%]'}`}>
-    <p style={{ '--chars': command.length + call.length } as CSSProperties} className={`w-fit ${lineMotion[0]} ${stopLoop}`}>{enable ? command : <span className="text-ember">{command}</span>}{call}</p>
-    {lines.map((line, i) => <p key={line} style={{ '--chars': [...line].length } as CSSProperties} className={`w-fit whitespace-pre-wrap font-[family-name:var(--mono-light)] font-light ${lineMotion[i + 1]} ${stopLoop}`}>{line}</p>)}
-    {!enable && <div aria-hidden="true" className="h-[3px] overflow-hidden rounded bg-white/10"><div className={`h-full w-[72%] rounded bg-linear-to-r from-[#eb5b27] to-[#eb5b27] [--chars:30] ${lineMotion[3]} ${stopLoop}`} /></div>}
-  </div>
-}
-
-function Hero() {
-  return <section id="home" className="relative isolate overflow-clip bg-black">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <Art name="cbcc710fdd04a918.svg" className="absolute top-0 left-1/2 w-[max(1350px,115%)] -translate-x-[52%] lg:w-[max(1657px,115%)]" />
-      <div className={`absolute inset-0 [--drift-duration:19s] [--drift-delay:-7s] [--drift-x:max(-13vw,-140px)] [--drift-y:62px] ${gradientDrift}`}>
-        <Art name="0044a7e9a7459b1f.svg" className="absolute top-[57%] left-[77%] w-[min(72vw,784px)] -translate-1/2" />
-      </div>
-    </div>
-    <div className={`${container} min-h-[830px] pt-[clamp(142px,15.97vw,230px)] pb-[350px] lg:h-[900px] lg:pb-0`}>
-      <div aria-hidden="true" className="pointer-events-none absolute right-[-6%] bottom-[22px] w-[min(84vw,580px)] scale-95 lg:top-[9.2%] lg:right-[-2%] lg:bottom-auto lg:w-[51%]">
-        <div className="motion-safe:animate-[object-in_1300ms_var(--ease-reveal)_100ms_both]">
-          <Suspense fallback={<Art name="747e784af33c3003.png" className="w-full" />}><HeroObject src={asset('747e784af33c3003.png')} mask={asset('hero-object/glass-mask.png')} /></Suspense>
-        </div>
-      </div>
-      <CodeCard enable />
-      <div className="pointer-events-none absolute inset-x-[clamp(24px,5.56vw,80px)] bottom-6 z-[2] h-[160px] lg:inset-0 lg:h-auto"><CodeCard /></div>
-      <div className="relative z-[3] max-w-[790px] text-white">
-        <Selection drag className="absolute top-[min(13.19vw,190px)] left-[min(31.94vw,460px)] z-[1] hidden lg:block" stagger={3200} cycle={11}>Human by design</Selection>
-        <h1 className="grid gap-0">
-          <span className="text-[clamp(25px,3.62vw,52px)] leading-[1.05] tracking-[-.01em] motion-safe:animate-[rise_820ms_var(--ease-reveal)_80ms_both]">Turn AI ambition into</span>
-          <span className={`${italic} text-[clamp(51px,6.67vw,96px)] leading-[.92] tracking-[-.02em] motion-safe:animate-[rise_980ms_var(--ease-reveal)_190ms_both]`}>practical business<br className="hidden sm:block" /> progress.</span>
-        </h1>
-        <p className="mt-8 max-w-[500px] text-[20px] leading-[30px] text-sand motion-safe:animate-[rise_820ms_var(--ease-reveal)_365ms_both]">People, operations and intelligent technology, brought together to rethink how work gets done.</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2 motion-safe:animate-[rise_820ms_var(--ease-reveal)_480ms_both]"><Link primary href="#contact">Start a conversation</Link><a href="#services" className={`${textLink} tertiary-fill`}><span data-cta-label>Explore what we do</span></a></div>
-      </div>
-    </div>
-  </section>
-}
-
 function Section({ n, children, className = '' }: { n: number; children: ReactNode; className?: string }) {
   return <section id={sections[n - 1][0]} className={`relative isolate overflow-clip ${className}`}><div className={`${container} ${padding}`}>{children}</div></section>
 }
 
 
+// Lines blend against whatever is behind them (dark on light sections, light on dark ones). The Sunset Blaze marker sits
+// in its own layer so the blend never shifts its colour. VideoHero sets --rail-in so the rail joins after the film folds.
+const railBox = 'fixed top-1/2 right-1 z-30 hidden h-[clamp(396px,58vh,520px)] w-11 -translate-y-1/2 opacity-[var(--rail-in,1)] [@media(min-width:1100px)_and_(min-height:480px)]:block'
+
 function Rail({ active }: { active: number }) {
-  return <nav aria-label="Page sections" className="fixed top-1/2 right-1 z-30 hidden h-[clamp(396px,58vh,520px)] w-11 -translate-y-1/2 text-white mix-blend-difference [@media(min-width:1100px)_and_(min-height:480px)]:block">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-2 w-px bg-current opacity-45" />
-    <span aria-hidden="true" className="pointer-events-none absolute top-0 right-2 h-[11.111%] w-[2px] bg-current motion-safe:transition-transform motion-safe:duration-500" style={{ transform: `translateY(${active * 100}%)` }} />
-    {sections.map(([id, label], i) => <a href={`#${id}`} key={id} title={label} aria-label={`${index(i + 1)}. ${label}`} aria-current={active === i ? 'location' : undefined} className="group relative flex h-[11.111%] min-h-11 items-start justify-end rounded-md pr-2">
-      <span aria-hidden="true" className={`mt-0.5 h-px bg-current opacity-75 group-hover:w-3 group-hover:opacity-100 group-focus-visible:w-3 group-focus-visible:opacity-100 ${i % 3 === 0 ? 'w-2' : 'w-1'}`} />
-      {active === i && <span aria-hidden="true" className={`${mono} absolute top-1 left-1 text-xs`}>{index(i + 1)}</span>}
-    </a>)}
-  </nav>
+  const step = 100 / sections.length
+  const last = sections.length - 1
+  return <>
+    <nav aria-label="Page sections" className={`${railBox} text-white mix-blend-difference`}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3 w-px bg-current opacity-80" />
+      <span aria-hidden="true" className="pointer-events-none absolute right-3 bottom-0 h-px w-2 bg-current" />
+      {active !== last && <span aria-hidden="true" className={`${mono} pointer-events-none absolute right-[26px] bottom-0 text-[10px] leading-none`}>{index(last + 1)}</span>}
+      {sections.map(([id, label], i) => <a href={`#${id}`} key={id} title={label} aria-label={`${index(i + 1)}. ${label}`} aria-current={active === i ? 'location' : undefined} style={{ height: `${step}%` }} className="group relative flex items-start justify-end rounded-md pr-2">
+        <span aria-hidden="true" className={`h-px bg-current opacity-80 group-hover:w-4 group-hover:opacity-100 group-focus-visible:w-4 group-focus-visible:opacity-100 ${i % 3 === 0 ? 'w-2' : 'w-1'} mr-1`} />
+      </a>)}
+    </nav>
+    <div aria-hidden="true" className={`${railBox} pointer-events-none text-[#eb5b27]`}>
+      <div className="absolute inset-x-0 top-0 motion-safe:transition-transform motion-safe:duration-500" style={{ height: `${step}%`, transform: `translateY(${active * 100}%)` }}>
+        <span className="absolute inset-y-0 right-3 w-[2px] bg-current" />
+        <span className={`${mono} absolute top-1.5 right-[26px] text-[10px] leading-none`}>{index(active + 1)}</span>
+      </div>
+    </div>
+  </>
 }
 
 const footerLinks = [
@@ -503,8 +399,8 @@ export default function App() {
 
   return <div className="group/site bg-carbon text-chalk" data-background-paused={backgroundPaused}>
     <PointerAndScroll />
-    <a href="#challenge" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
-    <SiteNav logo={asset('1f25ea150df77674.svg')} ctaArrow={primaryArrow} onSoon={soon} />
+    <a href="#human" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
+    <SiteNav logo={asset('1f25ea150df77674.svg')} onSoon={soon} />
     {page === 'home' && <Rail active={active} />}
     {page === 'about' && <AboutPage closing={closing} />}
     {page === 'solutions' && <SolutionsPage part={partOf(hash)} />}
@@ -517,26 +413,19 @@ export default function App() {
     {page === 'privacy' && <PrivacyPage />}
     {page === 'missing' && <NotFoundPage />}
     {page === 'home' && <main>
-      <Hero />
+      <VideoHero paused={backgroundPaused} />
+
+      <ClientLogos />
+
+      <HumanByDesign />
 
       <SharedBelief />
 
       <Challenge />
 
-      <Section n={4}>
-        <SectionHeading title={<>We put AI to work.<br />Where it matters most.</>} href="#solutions" label="Explore our solutions" />
-        <div id="solutions" className="relative grid gap-[27px] md:grid-cols-3">
-          <div aria-hidden="true" className="pointer-events-none absolute -inset-y-16 inset-x-0 bg-[radial-gradient(ellipse_at_40%_82%,#a73c1e28,transparent_66%)]" />
-          {services.map((service, i) => <ServiceCard key={service[1]} service={service} i={i} />)}
-        </div>
-      </Section>
+      <WhoStack id="who" />
 
-      <Section n={5} className="bg-carbon">
-        <SectionHeading approach title="Three steps to real progress." href="#work" label="Discover our approach" />
-        <Approach />
-      </Section>
-
-      <HumanByDesign />
+      <ApproachScroll id="approach" />
 
       <Section n={7}>
         <CaseStudies onRead={show} />
@@ -559,7 +448,7 @@ export default function App() {
             try { await navigator.clipboard.writeText(value); setCopyStatus('Draft copied.') }
             catch { draft.current?.select(); setCopyStatus('Copy unavailable. Your draft is selected so you can copy it manually.') }
           }}>Copy draft</button><p role="status" className="text-sm text-sand">{copyStatus}</p></div>
-        </> : services.some(([, title]) => title === detail.title) && <a className={`${textLink} tertiary-fill text-ember`} href="#contact" onClick={() => dialog.current?.close()}><span data-cta-label>Discuss your priority workflow</span></a>}
+        </> : null}
       </div>
     </dialog>
   </div>
