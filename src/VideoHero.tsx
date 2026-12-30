@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import LiquidGradient from './LiquidGradient'
+import LogomarkLines from './LogomarkLines'
 import { asset, italic, medium } from './ui'
 
 // Home hero (Saad's hero1 and hero2 frames), pinned and driven by scroll.
@@ -176,10 +177,11 @@ export default function VideoHero({ paused }: { paused: boolean }) {
 
   const minHeight: CSSProperties = { minHeight: 600 }
   return <section id="home" ref={section} aria-labelledby="hero-title" className="relative bg-[#f0eee9] text-[#242424]" style={{ height: reduced ? '100lvh' : '310lvh', minHeight: 600 }}>
-    <div ref={stage} className="sticky top-0 isolate h-lvh overflow-hidden" style={minHeight}>
+    <div ref={stage} className="sticky top-0 isolate h-lvh overflow-hidden [clip-path:inset(0)]" style={minHeight}>
       <div ref={safe} aria-hidden="true" className="pointer-events-none invisible absolute inset-x-0 top-0 h-svh" style={minHeight} />
       <LiquidGradient className="absolute inset-0" />
       <div ref={melt} aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-[#f0eee9] to-[#f0eee900] opacity-0" />
+      <LogomarkLines />
 
       <div ref={block} className="absolute">
         <svg ref={mark} aria-hidden="true" viewBox="41 41 66.5 66.5" className="mb-6 block size-7 origin-bottom-left fill-[#eb5b27]">

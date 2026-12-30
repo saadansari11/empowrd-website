@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import LogomarkLines from './LogomarkLines'
 
 // "Human by design": a pinned, full-viewport sequence driven by scroll.
 // 1. A small circular photo grows until it fills the screen and the headline appears.
@@ -217,7 +218,8 @@ export default function HumanByDesign() {
   }
 
   return <section id="human" ref={section} aria-labelledby="human-title" className="relative bg-[#f0eee9]" style={{ height: reduced ? '100svh' : '360svh', minHeight: 640 }}>
-    <div className="sticky top-0 h-svh min-h-[640px] overflow-hidden">
+    <div className="sticky top-0 h-svh min-h-[640px] overflow-hidden [clip-path:inset(0)]">
+      <LogomarkLines />
       <div ref={photo} className="absolute top-0 left-0 overflow-hidden bg-[#242424] will-change-transform">
         <img src={asset('4c456a6477133f8d.png')} alt="Two people looking up between canyon walls" className="size-full object-cover" />
         <div ref={shade} aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-black/55 via-black/10 to-transparent" />
