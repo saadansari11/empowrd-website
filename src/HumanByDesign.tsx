@@ -228,7 +228,7 @@ export default function HumanByDesign() {
       </div>
 
       <div ref={deck} onFocus={revealCards} className="absolute inset-0">
-        <a ref={action} href="#/resources/human-by-design-in-practice" className="ghost-stroke absolute top-0 left-0 inline-flex items-center rounded-xl px-[18px] font-[family-name:var(--medium)] text-sm font-medium whitespace-nowrap text-[#242424] transition-colors duration-300 [--stroke-ends:#eb5b27] [--stroke-glint:#242424] hover:bg-[#eb5b27]/10" style={{ height: buttonHeight }}>Discover Human by Design</a>
+        <a ref={action} href="#/about" className="ghost-stroke absolute top-0 left-0 inline-flex items-center rounded-xl px-[18px] font-[family-name:var(--medium)] text-sm font-medium whitespace-nowrap text-[#242424] transition-colors duration-300 [--stroke-ends:#eb5b27] [--stroke-glint:#242424] hover:bg-[#eb5b27]/10" style={{ height: buttonHeight }}>Discover Human by Design</a>
         {values.map(({ title, detail }, i) => {
           const shown = active === i
           return <div key={title} ref={(node) => { cards.current[i] = node }}
