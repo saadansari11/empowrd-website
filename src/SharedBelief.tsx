@@ -3,9 +3,8 @@ import type { CSSProperties, ReactNode } from 'react'
 import { Art, ghost, primaryArrow } from './ui'
 
 // "Smart systems, shared belief." The About Empowrd section.
-// On desktop the section pins full screen: photos of people at work and three small widgets
-// (people, operations, AI systems) fly in from the edges and settle around the headline as you scroll,
-// then the line about what Empowrd does comes through. Brand colours only. Mobile shows a simple stack.
+// On desktop the section pins full screen: the text appears first, then photos of people at work and three small
+// widgets (people, operations, AI systems) fly in from the edges and settle around it as you scroll. Brand colours only. Mobile shows a simple stack.
 
 const asset = (name: string) => `/assets/${name}`
 const mono = 'font-[family-name:var(--mono)] font-normal'
@@ -84,14 +83,6 @@ function content(id: string) {
   }
 }
 
-// The Empowrd logomark (from Saad's Figma, node 422:34250), drawn in currentColor.
-function Mark({ className = '', style, tracked = false }: { className?: string; style?: CSSProperties; tracked?: boolean }) {
-  return <svg data-mark={tracked ? '' : undefined} aria-hidden="true" viewBox="41 41 66.5 66.5" fill="currentColor" className={className} style={style}>
-    <path d="M107.322 41.5564V107.127H106.246L105.734 106.608L88.5169 89.3545V89.4123L83.639 84.5343V107.329H82.5638L82.1669 106.947L64.8343 89.6143L59.9492 84.7364L41.1445 65.8884V41.5564H59.9492V83.7694L62.2222 86.0424C63.1891 87.0021 64.8343 86.3238 64.8343 84.96V64.7772L83.639 83.5674L85.912 85.8404C86.8717 86.8001 88.5169 86.1218 88.5169 84.758V41.5564H107.322Z" />
-    <circle cx="74.2373" cy="52.1493" r="10.997" />
-  </svg>
-}
-
 const heading = <>Smart systems,<br /><span className={`${italic} text-[#eb5b27]`}>shared belief.</span></>
 const body = 'We bring people and organisations, business operations and AI systems together to make businesses more capable.'
 const cta = <a href="#/about" className={`${ghost} w-fit`}>Learn more <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
@@ -104,10 +95,7 @@ export default function SharedBelief() {
     if (!el) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const items = [...el.querySelectorAll<HTMLElement>('[data-piece]')]
-    const copy = el.querySelector<HTMLElement>('[data-copy]')
-    const title = el.querySelector<HTMLElement>('[data-title]')
-    const intro = el.querySelector<HTMLElement>('[data-intro]')
-    const mark = el.querySelector<SVGElement>('[data-mark]')
+    const text = el.querySelector<HTMLElement>('[data-text]')
     let frame = 0
     const ease = (t: number) => 1 - Math.pow(1 - t, 3)
     const clamp = (t: number) => Math.min(1, Math.max(0, t))
@@ -116,24 +104,9 @@ export default function SharedBelief() {
       const box = el.getBoundingClientRect()
       const travel = box.height - window.innerHeight
       const p = reduce.matches ? 1 : clamp(travel > 0 ? -box.top / travel : 1)
-      // Opening (Saad, client review 2026-12-22): a dark screen with "About empowrd". As you scroll the heading
-      // rolls down and shrinks, then fades as the board below comes in.
-      // The words and the logomark slide right together as one group while the words fade.
-      // Only then does the mark travel on to the centre above the headline, shrink and turn Cloud Dancer.
-      const t = clamp(p / .12)
-      const slide = 420 * ease(t)
-      if (intro) {
-        intro.style.translate = `${u(slide)} 0`
-        intro.style.opacity = String(1 - t)
-      }
-      if (mark) {
-        const m = ease(clamp((p - .12) / .2))
-        const mix = (from: number, to: number) => Math.round(from + (to - from) * m)
-        mark.style.translate = `${u(slide + (315 - 420) * m)} ${u(87 * m)}`
-        mark.style.scale = String(1 - .41 * m)
-        mark.style.color = `rgb(${mix(235, 240)} ${mix(91, 238)} ${mix(39, 233)})`
-      }
-      const q = clamp((p - .12) / .88)
+      // The text comes up as the section scrolls in and holds alone for a moment, then the pieces gather around it.
+      const enter = reduce.matches ? 1 : ease(clamp((1 - box.top / window.innerHeight - .3) / .6))
+      const q = clamp((p - .1) / .9)
       items.forEach((item, i) => {
         const piece = pieces[i]
         const t = ease(clamp((q - i * .05) / .55))
@@ -143,14 +116,9 @@ export default function SharedBelief() {
         item.style.scale = String(.82 + .18 * t)
         item.style.opacity = String(clamp(t * 1.6))
       })
-      if (title) {
-        title.style.scale = String(.9 + .1 * ease(clamp(q / .5)))
-        title.style.opacity = String(clamp((p - .12) / .2))
-      }
-      if (copy) {
-        const c = ease(clamp((q - .62) / .25))
-        copy.style.opacity = String(c)
-        copy.style.translate = `0 ${((1 - c) * 24).toFixed(1)}px`
+      if (text) {
+        text.style.opacity = String(enter)
+        text.style.translate = `0 ${((1 - enter) * 40).toFixed(1)}px`
       }
     }
     const queue = () => { if (!frame) frame = requestAnimationFrame(update) }
@@ -168,14 +136,12 @@ export default function SharedBelief() {
 
   return <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-clip bg-[#171615] text-[#f0eee9]">
     {/* Desktop: pinned board */}
-    <div ref={wrap} className="hidden h-[340svh] [container-type:inline-size] motion-reduce:h-auto lg:block">
+    <div ref={wrap} className="hidden h-[300svh] [container-type:inline-size] motion-reduce:h-auto lg:block">
       <div className="sticky top-0 flex h-svh items-center [--u:min(calc(100cqw/1440),calc(100svh/900))] motion-reduce:static">
         <div className="relative mx-auto" style={{ width: u(1440), height: u(900) } as CSSProperties}>
-          <p data-intro aria-hidden="true" className="absolute font-light tracking-[-.02em] text-[#f0eee9] motion-reduce:hidden" style={{ left: u(95), top: u(81), fontSize: u(96), lineHeight: 1.08 }}>About<br />empowrd</p>
-          <Mark tracked className="absolute origin-top-left text-[#eb5b27]" style={{ left: u(385), top: u(107), width: u(66), height: u(66) }} />
-          <div className="absolute inset-0 grid place-content-center justify-items-center text-center">
-            <h2 id="about-heading" data-title className="leading-[.95] font-light tracking-[-.035em]" style={{ fontSize: u(104) }}>{heading}</h2>
-            <div data-copy className="grid justify-items-center" style={{ marginTop: u(28), gap: 28 }}>
+          <div data-text className="absolute inset-0 grid place-content-center justify-items-center text-center">
+            <h2 id="about-heading" className="leading-[.95] font-light tracking-[-.035em]" style={{ fontSize: u(104) }}>{heading}</h2>
+            <div className="grid justify-items-center" style={{ marginTop: u(28), gap: 28 }}>
               <p className="text-[#f0eee9]/75 whitespace-nowrap" style={{ fontSize: u(20), lineHeight: 1.45 }}>We bring people and organisations, business operations and<br />AI systems together to make businesses more capable.</p>
               {cta}
             </div>
@@ -185,8 +151,7 @@ export default function SharedBelief() {
         </div>
       </div>
     </div>
-    {/* Mobile and tablet: the opening heading, then a simple stack */}
-    <div className="mx-auto w-full max-w-[1440px] px-[clamp(24px,5.56vw,80px)] pt-[clamp(76px,8.9vw,128px)] lg:hidden"><p data-reveal className="relative w-fit text-[clamp(56px,14vw,96px)] leading-[1.08] font-light tracking-[-.02em]">About<br />empowrd<Mark className="absolute top-[.18em] left-[3.2em] w-[.68em] text-[#eb5b27]" /></p></div>
+    {/* Mobile and tablet: a simple stack */}
     <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-[clamp(24px,5.56vw,80px)] py-[clamp(76px,8.9vw,128px)] [--u:1px] lg:hidden">
       <div data-reveal className="grid gap-5">
         <h2 className="text-[clamp(52px,12vw,96px)] leading-[.95] font-light tracking-[-.035em]">{heading}</h2>
