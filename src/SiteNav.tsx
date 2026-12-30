@@ -32,7 +32,7 @@ const items: Item[] = [
 const chevron = <svg aria-hidden="true" viewBox="0 0 10 6" className="h-1.5 w-2.5 shrink-0 opacity-60 transition-transform duration-300 group-aria-expanded:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
 const tagClass = 'ml-1.5 grid h-5 min-w-5 place-items-center rounded-md bg-[#eb5b27]/18 px-1.5 font-[family-name:var(--mono)] text-[11px] leading-none text-[#eb5b27]'
 
-export default function SiteNav({ onSoon, ctaArrow, logo }: { onSoon: (label: string) => void; ctaArrow: string; logo: string }) {
+export default function SiteNav({ onSoon, logo }: { onSoon: (label: string) => void; logo: string }) {
   const [open, setOpen] = useState<string | null>(null) // desktop menu
   const [sheet, setSheet] = useState(false) // mobile sheet
   const [group, setGroup] = useState<string | null>(null) // mobile submenu
@@ -91,7 +91,7 @@ export default function SiteNav({ onSoon, ctaArrow, logo }: { onSoon: (label: st
                 </a>}
             </li>)}
           </ul>
-          <a href="#/contact" onClick={close} onMouseEnter={() => enter(null)} className="group hidden min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 whitespace-nowrap transition-colors hover:bg-white/16 xl:ml-3 xl:flex">Start a conversation <span aria-hidden="true" className={`text-[#eb5b27] ${ctaArrow}`}>↗</span></a>
+          <a href="#/contact" onClick={close} onMouseEnter={() => enter(null)} className="group hidden min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 whitespace-nowrap transition-colors hover:bg-white/16 xl:ml-3 xl:flex">Start a conversation</a>
 
           <button ref={toggle} type="button" aria-expanded={sheet} aria-controls="mobile-menu" onClick={() => setSheet(!sheet)} className="min-h-11 rounded-xl bg-white/10 px-4 xl:hidden">{sheet ? 'Close' : 'Menu'} <span aria-hidden="true">{sheet ? '×' : '≡'}</span></button>
         </div>
@@ -133,7 +133,7 @@ export default function SiteNav({ onSoon, ctaArrow, logo }: { onSoon: (label: st
               </ul>}
             </div>
             : <a key={item.label} href={item.href || '#'} aria-current={item.current ? 'page' : undefined} onClick={go(item.label, item.href ?? '')} className={`${linkBase} ${item.current ? 'bg-white/8' : ''}`}>{item.label}{item.tag && <span className={tagClass}>{item.tag}</span>}</a>)}
-          <a href="#/contact" onClick={close} className="group mt-1 flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 hover:bg-white/16">Start a conversation <span aria-hidden="true" className={`text-[#eb5b27] ${ctaArrow}`}>↗</span></a>
+          <a href="#/contact" onClick={close} className="group mt-1 flex min-h-11 items-center gap-3 rounded-xl bg-white/8 px-4 hover:bg-white/16">Start a conversation</a>
         </div>
       </nav>
     </header>

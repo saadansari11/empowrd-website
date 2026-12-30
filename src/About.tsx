@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { Art, SectionHeading, Selection, asset, container, delay, display, ghost, glassCard, italic, padding, primaryArrow, textLink } from './ui'
+import { SectionHeading, Selection, asset, container, delay, display, ghost, glassCard, italic, padding, textLink } from './ui'
 import BeliefOrbit from './BeliefOrbit'
 import ValuesCarousel from './ValuesCarousel'
 import FoundersReveal from './FoundersReveal'
@@ -115,7 +115,7 @@ function Careers() {
         <h2 className={`${light} ${display} text-[#f0eee9]`}>Want to build this <span className={`${italic} text-[#eb5b27]`}>with us?</span></h2>
         <p className="text-lg leading-[1.5] text-[#f0eee9]/70">We look for people who care about how work feels, not only how it runs.</p>
       </div>
-      <a href="#/careers" data-reveal className={ghost}>See open roles <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
+      <a href="#/careers" data-reveal className={ghost}>See open roles</a>
     </div>
   </section>
 }

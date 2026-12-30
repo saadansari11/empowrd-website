@@ -26,7 +26,7 @@ function Hub() {
             <h2 className="text-[clamp(26px,2.8vw,40px)] leading-[1.08] tracking-[-.02em]">{c.title}</h2>
             <p className="-mt-2 text-sm text-[#eb5b27]">{c.client} · {c.sector}</p>
             <p className={`text-base leading-relaxed lg:text-lg ${muted}`}>{c.story}</p>
-            <div className="mt-auto grid gap-6 pt-4"><Metrics items={c.metrics} /><span className="text-[#eb5b27]">Read the case study <span aria-hidden="true">→</span></span></div>
+            <div className="mt-auto grid gap-6 pt-4"><Metrics items={c.metrics} /><span className="text-[#eb5b27]">Read the case study</span></div>
           </div>
         </a>)}
       </div>

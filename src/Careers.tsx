@@ -64,7 +64,7 @@ export default function CareersPage() {
           <a href="#/contact" className="group grid items-center gap-2 py-7 md:grid-cols-[1.6fr_1fr_1fr_1fr_auto] md:gap-6">
             <h3 className="text-[clamp(20px,1.8vw,24px)] transition-colors group-hover:text-[#eb5b27]">{title}</h3>
             {[t, place, type].map((x) => <span key={x} className={`${mono} text-xs text-[#f0eee9]/55 uppercase`}>{x}</span>)}
-            <span className="text-[#eb5b27]">Apply <span aria-hidden="true">→</span></span>
+            <span className="text-[#eb5b27]">Apply</span>
           </a>
         </li>)}
       </ul>

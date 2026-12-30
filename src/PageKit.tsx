@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { pageIcons, type PageIcon } from './pageIcons'
-import { Art, Selection, asset, container, delay, ghost, glassCard, gradientDrift, glowingCta, italic, padding, primaryArrow, textLink } from './ui'
+import { Art, Selection, asset, container, delay, ghost, glassCard, gradientDrift, glowingCta, italic, padding, textLink } from './ui'
 
 // Shared building blocks for the inner pages, in the same language as Home and About:
 // dark sections with one Cloud Dancer section per page, glass cards, Gelasio italic accents,
@@ -33,7 +33,7 @@ export function PageHero({ top, accent, icon, aside, compact = false, full = fal
 }
 
 export function Primary({ href, children }: { href: string; children: ReactNode }) {
-  return <a href={href} className={`${glowingCta} rounded-xl`}>{children}<Art name="309911382fa3807c.svg" className={`w-[18px] ${primaryArrow}`} /></a>
+  return <a href={href} className={`${glowingCta} rounded-xl`}>{children}</a>
 }
 
 export function Tertiary({ href, children, dark = false, className = '' }: { href: string; children: ReactNode; dark?: boolean; className?: string }) {
@@ -41,7 +41,7 @@ export function Tertiary({ href, children, dark = false, className = '' }: { hre
 }
 
 export function Ghost({ href, children }: { href: string; children: ReactNode }) {
-  return <a href={href} className={ghost}>{children} <Art name="a5ee6cc14e604adc.svg" className={primaryArrow} /></a>
+  return <a href={href} className={ghost}>{children}</a>
 }
 
 export function Band({ id, tone = 'dark', children, className = '', tight = false }: { id?: string; tone?: 'dark' | 'light'; children: ReactNode; className?: string; tight?: boolean }) {

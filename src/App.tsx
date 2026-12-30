@@ -18,7 +18,7 @@ import CareersPage from './Careers'
 import ContactPage from './Contact'
 import { NotFoundPage, PrivacyPage } from './Legal'
 import { Closing } from './PageKit'
-import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, primaryArrow, arrow, gradientDrift, stopLoop, textLink, index, delay, Art, Link, SectionHeading } from './ui'
+import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, gradientDrift, stopLoop, textLink, index, delay, Art, Link, SectionHeading } from './ui'
 
 const sections = [
   ['home', 'Home'], ['human', 'Human by Design'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
@@ -469,7 +469,7 @@ export default function App() {
   return <div className="group/site bg-carbon text-chalk" data-background-paused={backgroundPaused}>
     <PointerAndScroll />
     <a href="#human" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
-    <SiteNav logo={asset('1f25ea150df77674.svg')} ctaArrow={primaryArrow} onSoon={soon} />
+    <SiteNav logo={asset('1f25ea150df77674.svg')} onSoon={soon} />
     {page === 'home' && <Rail active={active} />}
     {page === 'about' && <AboutPage closing={closing} />}
     {page === 'solutions' && <SolutionsPage part={partOf(hash)} />}
