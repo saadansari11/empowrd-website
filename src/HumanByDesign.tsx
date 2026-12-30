@@ -1,143 +1,91 @@
 import { useEffect, useRef, useState } from 'react'
 import LogomarkLines from './LogomarkLines'
 
-// "Human by design": a pinned, full-viewport sequence driven by scroll.
-// 1. A small circular photo grows until it fills the screen and the headline appears.
-// 2. The photo shrinks into a pill below the headline as the page turns Cloud Dancer.
-// 3. The pill moves to the top right and the four value cards rise in below.
-// With reduced motion the section shows the final state without pinning.
+// "Human by design": a pinned, full-viewport sequence driven by scroll (Saad's frames, 2026-12-30).
+// 1. A small circular photo grows until it fills the screen and the centred headline appears over it.
+// 2. The same photo draws in below the headline and parts into four windows as the page turns Cloud Dancer.
+// 3. The windows are the value cards: each shows its own slice of one unbroken picture, darkened for the text.
+// The picture is one layer cut by a single clip path, so it never jumps or reloads between the steps, and a card that
+// widens on hover uncovers more of it. With reduced motion the section shows the final state without pinning.
 
 const asset = (name: string) => `/assets/${name}`
 const italic = 'font-[family-name:var(--serif)] font-normal italic'
 
 const values = [
-  { title: 'Judgement', clip: 'judgment', detail: 'AI brings the insight, so your people can make sharper, faster calls.' },
-  { title: 'Creativity', clip: 'creativity', detail: 'Less time on tasks means more time for the conversations that build trust.' },
-  { title: 'Relationships', clip: 'relationships', detail: 'Time back to listen, collaborate and build trust with colleagues and clients.' },
-  { title: 'Meaningful contribution', clip: 'meaningful-contribution', detail: 'AI that lifts every role, so people see the difference their work makes.' },
+  { title: 'Judgement', detail: 'AI brings the insight, so your people can make sharper, faster calls.' },
+  { title: 'Creativity', detail: 'Less time on tasks means more time for the conversations that build trust.' },
+  { title: 'Relationships', detail: 'Time back to listen, collaborate and build trust with colleagues and clients.' },
+  { title: 'Meaningful contribution', detail: 'AI that lifts every role, so people see the difference their work makes.' },
 ]
 
-type Box = { x: number; y: number; w: number; h: number; r: number }
-
-
-// Line drawings for the value cards (Saad: minimal, line and circle strokes only). Still by default; the open card's
-// drawing eases into a slow seamless loop and eases back to the still pose when it closes.
-const strokeAttrs = { fill: 'none', stroke: '#eb5b27', strokeWidth: 1.5, vectorEffect: 'non-scaling-stroke', strokeLinecap: 'round' } as const
-const focusAttrs = { ...strokeAttrs, stroke: '#f0eee9' } as const
-type Shape = { tag: 'path' | 'circle'; focus?: boolean; o?: number; at: (t: number, a: number) => Record<string, number | string> }
-const TAU = Math.PI * 2
-const sin = (t: number, period: number, phase = 0) => Math.sin(t / period * TAU + phase)
-const ring = (i: number) => (t: number, a: number) => {
-  // Rings drift outwards and fade at the edge, so the loop is seamless; a blends from the still rings.
-  const still = [34, 60, 86][i], f = ((t / 6 + i / 3) % 1), r = 14 + f * 76
-  return { r: still + (r - still) * a, 'stroke-opacity': ([1, .6, .3][i]) * (1 - a) + (Math.sin(f * Math.PI) * .9) * a }
-}
-const shapes: Record<string, Shape[]> = {
-  // Many inputs narrow to one clear call.
-  judgment: [
-    { tag: 'path', o: .9, at: (t, a) => { const y1 = 40 + 10 * a * sin(t, 5), y2 = 100 + 8 * a * sin(t, 5, 2.1), y3 = 160 + 10 * a * sin(t, 5, 4.2); return { d: `M30 ${y1}L150 100M30 ${y2}L150 100M30 ${y3}L150 100` } } },
-    { tag: 'circle', focus: true, at: (t, a) => ({ cx: 162, cy: 100, r: 12 + 2.5 * a * (sin(t, 5) * .5 + .5) }) },
-  ],
-  // Overlapping circles: ideas combining into something new.
-  creativity: [0, 1, 2].map((i): Shape => ({ tag: 'circle', at: (t, a) => {
-    const base = [-135, -45, 90][i] * Math.PI / 180, spin = a * t / 14 * TAU, d = 22.6 * (1 + .18 * a * sin(t, 6))
-    return { cx: 100 + Math.cos(base + spin) * d, cy: 94 + Math.sin(base + spin) * d, r: 40 }
-  } })).concat([{ tag: 'circle', focus: true, at: () => ({ cx: 100, cy: 94, r: 6 }) }]),
-  // Three people, connected.
-  relationships: (() => {
-    const node = (i: number, t: number, a: number) => { const b = [[50, 62], [150, 62], [100, 152]][i]; return [b[0] + 7 * a * sin(t, 7, i * 2.1), b[1] + 7 * a * sin(t, 7, i * 2.1 + 1.57)] }
-    const edge = (p: number[], q: number[]) => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy); return `M${p[0] + dx / l * 11} ${p[1] + dy / l * 11}L${q[0] - dx / l * 11} ${q[1] - dy / l * 11}` }
-    return [
-      { tag: 'path', o: .9, at: (t, a) => { const [p, q, r] = [0, 1, 2].map((i) => node(i, t, a)); return { d: edge(p, q) + edge(p, r) + edge(q, r) } } } as Shape,
-      ...[0, 1, 2].map((i): Shape => ({ tag: 'circle', focus: true, at: (t, a) => { const [cx, cy] = node(i, t, a); return { cx, cy, r: 11 } } })),
-    ]
-  })(),
-  // One contribution that ripples outwards.
-  'meaningful-contribution': [
-    { tag: 'circle', focus: true, at: () => ({ cx: 100, cy: 100, r: 8 }) },
-    ...[0, 1, 2].map((i): Shape => ({ tag: 'circle', at: (t, a) => ({ cx: 100, cy: 100, ...ring(i)(t, a) }) })),
-  ],
-}
-
-function Drawing({ kind, live, className }: { kind: string; live: boolean; className: string }) {
-  const svg = useRef<SVGSVGElement>(null)
-  const list = shapes[kind]
-  useEffect(() => {
-    const el = svg.current
-    if (!el) return
-    const nodes = [...el.children] as SVGElement[]
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    let amp = Number(el.dataset.amp ?? 0), t = Number(el.dataset.t ?? 0), last = performance.now(), frame = 0
-    const target = live && !reduce ? 1 : 0
-    const step = (now: number) => {
-      const dt = Math.min(.05, (now - last) / 1000)
-      last = now
-      amp += (target - amp) * Math.min(1, dt * 2.2) // eases in and out over about a second
-      if (Math.abs(target - amp) < .002) amp = target
-      if (amp > 0) t += dt
-      el.dataset.amp = String(amp)
-      el.dataset.t = String(t)
-      const a = amp * amp * (3 - 2 * amp)
-      list.forEach((shape, i) => { for (const [k, v] of Object.entries(shape.at(t, a))) nodes[i]?.setAttribute(k, String(v)) })
-      if (amp !== target || target) frame = requestAnimationFrame(step)
-    }
-    frame = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frame)
-  }, [live, list])
-  return <svg ref={svg} aria-hidden="true" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" className={className}>
-    {list.map((shape, i) => {
-      const Tag = shape.tag
-      return <Tag key={i} {...(shape.focus ? focusAttrs : strokeAttrs)} strokeOpacity={shape.o} {...(shape.at(0, 0) as object)} />
-    })}
-  </svg>
-}
+type Box = { x: number; y: number; w: number; h: number }
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const span = (p: number, from: number, to: number) => clamp((p - from) / (to - from))
 const ease = (t: number) => (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
-const mixBox = (a: Box, b: Box, t: number): Box => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t), r: mix(a.r, b.r, t) })
+const mixBox = (a: Box, b: Box, t: number): Box => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) })
 const mixColor = (a: number[], b: number[], t: number) => `rgb(${a.map((c, i) => Math.round(mix(c, b[i], t))).join(' ')})`
 
 const cloud = [240, 238, 233]
 const obsidian = [36, 36, 36]
 const blaze = [235, 91, 39]
+const photoRatio = 16 / 9
+const openWeight = 2.25 // the open card is this many times as wide as a closed one
 
-// Key frames in pixels, from the four Figma frames (1440 x 1034) scaled to the viewport.
+// Key frames in pixels, from the 1440-wide Figma frames scaled to the viewport.
 function layout(W: number, H: number, headingH: number) {
   const inner = Math.min(W, 1440)
   const pad = Math.min(80, Math.max(24, W * .0556))
-  const left = (W - inner) / 2 + pad
   const width = inner - pad * 2
   const wide = W >= 1024
-  const top = wide ? Math.max(H * .112, 112) : Math.max(H * .11, 96)
-  const below = top + headingH + (wide ? 70 : 24) // 70px from the headline to what sits under it (24px on mobile)
-  const bottom = wide ? Math.max(H * .062, 40) : 24
+  const top = wide ? Math.max(H * .116, 106) : Math.max(H * .11, 96)
+  const bottom = wide ? Math.max(H * .075, 32) : 24
   const dot = wide ? Math.min(185, H * .18) : Math.min(120, H * .15)
-  const start: Box = { x: (W - dot) / 2, y: Math.max(H * (wide ? .066 : .05), wide ? 120 : 100), w: dot, h: dot, r: dot / 2 }
-  const full: Box = { x: 0, y: 0, w: W, h: H, r: 0 }
-  const pillH = Math.min(wide ? H * .5 : H * .3, H - below - bottom)
-  const pill: Box = { x: left, y: below, w: width, h: pillH, r: pillH / 2 }
-  const cornerW = wide ? width * .412 : width
-  const cornerH = wide ? H * .207 : H * .15
-  const corner: Box = { x: left + width - cornerW, y: wide ? top : below, w: cornerW, h: cornerH, r: cornerH / 2 }
-  const cardsY = wide ? top + headingH + 28 : below + cornerH + 12 // Saad: tighter gap between the headline and the cards
-  const cards = { x: left, y: cardsY, w: width, h: H - cardsY - bottom }
-  return { start, full, pill, corner, cards, left, wide, top }
+  const start: Box = { x: (W - dot) / 2, y: Math.max(H * (wide ? .066 : .05), wide ? 120 : 100), w: dot, h: dot }
+  const full: Box = { x: 0, y: 0, w: W, h: H }
+  const deckY = top + headingH + (wide ? 28 : 24)
+  const deck: Box = { x: (W - width) / 2, y: deckY, w: width, h: H - deckY - bottom }
+  return { start, full, deck, wide, top, gap: wide ? 24 : 12 }
+}
+
+// Cuts a box into the four card windows: a row on wide screens, two by two on small ones.
+function cut(box: Box, weights: number[], gap: number, wide: boolean): Box[] {
+  if (!wide) {
+    // The top row is a little taller so both faces stay whole above the gap.
+    const w = (box.w - gap) / 2, top = (box.h - gap) * .585
+    return weights.map((_, i) => ({ x: box.x + (i % 2) * (w + gap), y: box.y + (i > 1 ? top + gap : 0), w, h: i > 1 ? box.h - gap - top : top }))
+  }
+  const unit = (box.w - gap * 3) / weights.reduce((a, b) => a + b, 0)
+  let x = box.x
+  return weights.map((weight) => {
+    const cell = { x, y: box.y, w: unit * weight, h: box.h }
+    x += cell.w + gap
+    return cell
+  })
+}
+
+const outline = ({ x, y, w, h }: Box, radius: number) => {
+  const r = Math.min(radius, w / 2, h / 2), n = (v: number) => v.toFixed(2), arc = `A${n(r)} ${n(r)} 0 0 1 `
+  return `M${n(x + r)} ${n(y)}H${n(x + w - r)}${arc}${n(x + w)} ${n(y + r)}V${n(y + h - r)}${arc}${n(x + w - r)} ${n(y + h)}H${n(x + r)}${arc}${n(x)} ${n(y + h - r)}V${n(y + r)}${arc}${n(x + r)} ${n(y)}Z`
 }
 
 export default function HumanByDesign() {
   const section = useRef<HTMLElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
   const photo = useRef<HTMLDivElement>(null)
+  const picture = useRef<HTMLImageElement>(null)
   const shade = useRef<HTMLDivElement>(null)
+  const dim = useRef<HTMLDivElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const lead = useRef<HTMLSpanElement>(null)
   const word = useRef<HTMLSpanElement>(null)
   const deck = useRef<HTMLDivElement>(null)
   const cards = useRef<(HTMLDivElement | null)[]>([])
+  const weights = useRef<number[]>(values.map((_, i) => (i ? 1 : openWeight)))
   const [active, setActive] = useState(0)
-  const [hovered, setHovered] = useState<number | null>(null)
-  const touch = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches
+  const activeNow = useRef(0)
+  const redraw = useRef(() => {})
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [wide, setWide] = useState(() => window.innerWidth >= 1024)
 
@@ -149,57 +97,78 @@ export default function HumanByDesign() {
   }, [])
 
   useEffect(() => {
-    let frame = 0
-    const draw = () => {
+    let frame = 0, last = 0
+    const draw = (now: number) => {
       frame = 0
-      const el = section.current
-      if (!el) return
-      const W = el.clientWidth
-      const H = window.innerHeight
+      const el = section.current, view = stage.current, ph = photo.current, img = picture.current
+      if (!el || !view || !ph || !img) return
+      const W = view.clientWidth
+      const H = view.clientHeight
       const L = layout(W, H, heading.current?.offsetHeight ?? 0)
       setWide(L.wide)
       const scrollable = el.offsetHeight - H
       const p = reduced || scrollable <= 0 ? 1 : clamp(-el.getBoundingClientRect().top / scrollable)
 
-      const grow = ease(span(p, 0, .28))
-      const shrink = ease(span(p, .38, .62))
-      const move = ease(span(p, .66, .86))
-      const box = p < .38 ? mixBox(L.start, L.full, grow) : p < .66 ? mixBox(L.full, L.pill, shrink) : mixBox(L.pill, L.corner, move)
+      // Card widths ease towards the open card, so hovering slides the windows across the picture.
+      const dt = last ? Math.min(.05, (now - last) / 1000) : 0
+      let moving = false
+      weights.current = weights.current.map((weight, i) => {
+        const goal = i === activeNow.current ? openWeight : 1
+        const next = reduced ? goal : mix(goal, weight, Math.exp(-dt * 8))
+        if (Math.abs(goal - next) < .002) return goal
+        moving = true
+        return next
+      })
 
-      const ph = photo.current
-      if (ph) {
-        ph.style.transform = `translate3d(${box.x}px, ${box.y}px, 0)`
-        ph.style.width = `${box.w}px`
-        ph.style.height = `${box.h}px`
-        ph.style.borderRadius = `${box.r}px`
-      }
-      if (shade.current) shade.current.style.opacity = String(span(p, .12, .28) * (1 - shrink))
+      const grow = ease(span(p, 0, .28))
+      const settle = ease(span(p, .4, .76))
+      const part = ease(span(p, .46, .78))
+      const box = p < .4 ? mixBox(L.start, L.full, grow) : mixBox(L.full, L.deck, settle)
+      const cells = cut(box, weights.current, L.gap * part, L.wide)
+      ph.style.clipPath = `path("${part > 0 ? cells.map((cell) => outline(cell, 12 * part)).join('') : outline(box, p < .4 ? L.start.w / 2 * (1 - grow) : 12 * settle)}")`
+
+      // The picture always covers the box it is drawn into; in the deck it sits a little lower to keep the faces in view.
+      const base = Math.max(W, H * photoRatio)
+      const cover = Math.max(box.w, box.h * photoRatio)
+      img.style.width = `${base}px`
+      img.style.height = `${base / photoRatio}px`
+      img.style.transform = `translate3d(${box.x + (box.w - cover) / 2}px, ${box.y + (box.h - cover / photoRatio) * mix(.5, .62, settle)}px, 0) scale(${cover / base})`
+      if (shade.current) shade.current.style.opacity = String(span(p, .12, .28) * (1 - settle))
+      if (dim.current) dim.current.style.opacity = String(part)
+
       if (heading.current) {
-        heading.current.style.left = `${L.left}px`
         heading.current.style.top = `${L.top}px`
         heading.current.style.opacity = String(span(p, .16, .3))
-        heading.current.style.transform = `translateY(${(1 - span(p, .16, .3)) * 24}px)`
+        heading.current.style.transform = `translate(-50%, ${(1 - span(p, .16, .3)) * 24}px)`
       }
       // Each headline line stays light while the photo is behind it and darkens as the photo's top edge slides past it.
-      const tone = (line: HTMLElement) => p >= .66 ? 1 : clamp((box.y - (L.top + line.offsetTop)) / line.offsetHeight)
-      if (lead.current) lead.current.style.color = mixColor(cloud, obsidian, tone(lead.current))
-      if (word.current) word.current.style.color = mixColor(cloud, blaze, tone(word.current))
+      const tone = (line: HTMLElement) => clamp((box.y - (L.top + line.offsetTop)) / line.offsetHeight)
+      const over = p >= .4
+      if (lead.current) lead.current.style.color = mixColor(cloud, obsidian, over ? tone(lead.current) : 0)
+      if (word.current) word.current.style.color = mixColor(cloud, blaze, over ? tone(word.current) : 0)
+
       if (deck.current) {
-        deck.current.style.left = `${L.cards.x}px`
-        deck.current.style.top = `${L.cards.y}px`
-        deck.current.style.width = `${L.cards.w}px`
-        deck.current.style.height = `${L.cards.h}px`
-        deck.current.style.pointerEvents = p > .8 ? 'auto' : 'none'
+        deck.current.style.pointerEvents = p > .74 ? 'auto' : 'none'
+        // The description keeps the open card's width, so its lines never reflow while a card widens.
+        const open = L.wide ? (L.deck.w - L.gap * 3) / (openWeight + 3) * openWeight : (L.deck.w - L.gap) / 2
+        deck.current.style.setProperty('--open', `${open}px`)
       }
       cards.current.forEach((card, i) => {
         if (!card) return
-        const t = ease(span(p, .72 + i * .04, .86 + i * .04))
+        const cell = cells[i]
+        const t = ease(span(p, .64 + i * .035, .8 + i * .035))
+        card.style.transform = `translate3d(${cell.x}px, ${cell.y}px, 0)`
+        card.style.width = `${cell.w}px`
+        card.style.height = `${cell.h}px`
         card.style.opacity = String(t)
-        card.style.transform = `translateY(${(1 - t) * 60}px)`
       })
+      last = moving ? now : 0
+      if (moving) queue()
     }
     const queue = () => { if (!frame) frame = requestAnimationFrame(draw) }
-    draw()
+    redraw.current = queue
+    draw(0)
+    document.fonts?.ready.then(queue)
     window.addEventListener('scroll', queue, { passive: true })
     window.addEventListener('resize', queue)
     return () => {
@@ -208,6 +177,12 @@ export default function HumanByDesign() {
       window.removeEventListener('resize', queue)
     }
   }, [reduced])
+
+  const open = (i: number) => {
+    activeNow.current = i
+    setActive(i)
+    redraw.current()
+  }
 
   // A keyboard user tabbing into the cards jumps to the end of the sequence so the cards are visible.
   const revealCards = () => {
@@ -218,31 +193,29 @@ export default function HumanByDesign() {
   }
 
   return <section id="human" ref={section} aria-labelledby="human-title" className="relative bg-[#f0eee9]" style={{ height: reduced ? '100svh' : '360svh', minHeight: 640 }}>
-    <div className="sticky top-0 h-svh min-h-[640px] overflow-hidden [clip-path:inset(0)]">
+    <div ref={stage} className="sticky top-0 h-svh min-h-[640px] overflow-hidden [clip-path:inset(0)]">
       <LogomarkLines />
-      <div ref={photo} className="absolute top-0 left-0 overflow-hidden bg-[#242424] will-change-transform">
-        <img src={asset('4c456a6477133f8d.png')} alt="Two people looking up between canyon walls" className="size-full object-cover" />
-        <div ref={shade} aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-black/55 via-black/10 to-transparent" />
+      <div ref={photo} className="absolute inset-0 bg-[#242424]">
+        <img ref={picture} src={asset('4c456a6477133f8d.png')} alt="Two people looking up between canyon walls" className="absolute top-0 left-0 max-w-none origin-top-left will-change-transform" />
+        <div ref={shade} aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-black/60 via-black/15 to-transparent" />
+        <div ref={dim} aria-hidden="true" className="absolute inset-0 bg-[#0c0b0a]/62 opacity-0" />
       </div>
 
-      <h2 ref={heading} id="human-title" className="absolute grid max-w-[min(633px,calc(100%-48px))]">
-        <span ref={lead} className="text-[clamp(22px,2.72vw,39px)] leading-[1.1] tracking-[-.01em]">Technology should give people more room to be</span>
-        <span ref={word} className={`${italic} text-[clamp(64px,9.26vw,133px)] leading-[.95] tracking-[-.03em]`}>human.</span>
+      <h2 ref={heading} id="human-title" className="absolute left-1/2 grid w-max max-w-[calc(100%-48px)] justify-items-center text-center">
+        <span ref={lead} className="max-w-[11.2em] text-[clamp(22px,2.72vw,39px)] leading-[1.1] tracking-[-.01em]">Technology should give people more room to be</span>
+        <span ref={word} className={`${italic} text-[clamp(60px,6.7vw,96px)] leading-[1.02] tracking-[-.03em]`}>human.</span>
       </h2>
 
-      <div ref={deck} onFocus={revealCards} className={`absolute ${wide ? 'flex gap-3' : 'grid grid-cols-2 grid-rows-2 gap-3'}`}>
-        {values.map(({ title, clip, detail }, i) => {
-          const open = active === i
+      <div ref={deck} onFocus={revealCards} className="absolute inset-0">
+        {values.map(({ title, detail }, i) => {
+          const shown = active === i
           return <div key={title} ref={(node) => { cards.current[i] = node }}
-            className={`relative min-h-0 min-w-0 overflow-hidden rounded-xl bg-[#242424] text-[#f0eee9] motion-safe:transition-[flex-grow] motion-safe:duration-500 motion-safe:ease-[var(--ease-reveal)] ${wide ? (open ? 'grow-[2.25] basis-0' : 'grow basis-0') : ''}`}
-            onPointerEnter={(event) => { if (event.pointerType === 'mouse') { setActive(i); setHovered(i) } }}
-            onPointerLeave={(event) => { if (event.pointerType === 'mouse') setHovered(null) }}
+            className="absolute top-0 left-0 overflow-hidden rounded-xl text-[#f0eee9]"
+            onPointerEnter={(event) => { if (event.pointerType === 'mouse') open(i) }}
           >
-            <Drawing kind={clip} live={hovered === i || (touch && open)} className={`pointer-events-none absolute inset-x-[12%] top-[26%] h-[52%] w-[76%] transition-opacity duration-300 ${!wide && open ? 'opacity-15' : ''}`} />
-            <button type="button" aria-expanded={open} aria-controls={`human-value-${i}`} onClick={() => setActive(i)}
-              className="relative flex size-full flex-col justify-between gap-3 p-[clamp(14px,1.8vw,26px)] text-left outline-offset-[-4px]">
-              <span className={`leading-[1.15] tracking-[-.01em] motion-safe:transition-[font-size] motion-safe:duration-500 ${wide && open ? 'text-[clamp(26px,2.8vw,40px)]' : 'text-[clamp(17px,1.95vw,28px)]'}`}>{title}</span>
-              <span id={`human-value-${i}`} className={`max-w-[330px] text-[clamp(13px,1.1vw,16px)] leading-snug text-[#f0eee9]/85 motion-safe:transition-opacity motion-safe:duration-300 ${open ? 'opacity-100 motion-safe:delay-200' : 'opacity-0'}`}>{detail}</span>
+            <button type="button" aria-expanded={shown} aria-controls={`human-value-${i}`} onClick={() => open(i)} className="absolute inset-0 text-left outline-offset-[-4px]">
+              <span className={`absolute inset-x-0 top-0 p-[clamp(14px,1.8vw,26px)] leading-[1.15] tracking-[-.01em] motion-safe:transition-[font-size] motion-safe:duration-500 ${wide && shown ? 'text-[clamp(26px,2.8vw,40px)]' : 'text-[clamp(17px,1.95vw,28px)]'}`}>{title}</span>
+              <span id={`human-value-${i}`} aria-hidden={!shown} className={`absolute bottom-0 left-0 w-[min(var(--open),380px)] p-[clamp(14px,1.8vw,26px)] text-[clamp(13px,1.1vw,16px)] leading-snug motion-safe:transition-opacity motion-safe:duration-300 ${shown ? 'opacity-100 motion-safe:delay-200' : 'opacity-0'}`}>{detail}</span>
             </button>
           </div>
         })}
