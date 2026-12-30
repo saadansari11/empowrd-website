@@ -89,13 +89,21 @@ const cta = <a href="#/about" className={`${ghost} w-fit`}>Learn more</a>
 
 export default function SharedBelief() {
   const wrap = useRef<HTMLDivElement>(null)
+  const stack = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = wrap.current
     if (!el) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const items = [...el.querySelectorAll<HTMLElement>('[data-piece]')]
-    const text = el.querySelector<HTMLElement>('[data-text]')
+    const title = el.querySelector<HTMLElement>('#about-heading')
+    const below = el.querySelector<HTMLElement>('[data-below]')
+    const steps = [...el.querySelectorAll<HTMLElement>('[data-step]')]
+    const stacked = [...(stack.current?.querySelectorAll<HTMLElement>('[data-step]') ?? [])]
+    const show = (node: HTMLElement, t: number, rise: number) => {
+      node.style.opacity = String(t)
+      node.style.translate = `0 ${((1 - t) * rise).toFixed(1)}px`
+    }
     let frame = 0
     const ease = (t: number) => 1 - Math.pow(1 - t, 3)
     const clamp = (t: number) => Math.min(1, Math.max(0, t))
@@ -104,9 +112,10 @@ export default function SharedBelief() {
       const box = el.getBoundingClientRect()
       const travel = box.height - window.innerHeight
       const p = reduce.matches ? 1 : clamp(travel > 0 ? -box.top / travel : 1)
-      // The text comes up as the section scrolls in and holds alone for a moment, then the pieces gather around it.
+      // The headline comes up alone in the middle of the screen. Scrolling lifts it and brings in the line, then the
+      // button (Saad, 2026-12-30). They hold for a moment, then the pieces gather around them.
       const enter = reduce.matches ? 1 : ease(clamp((1 - box.top / window.innerHeight - .3) / .6))
-      const q = clamp((p - .1) / .9)
+      const q = clamp((p - .4) / .6)
       items.forEach((item, i) => {
         const piece = pieces[i]
         const t = ease(clamp((q - i * .05) / .55))
@@ -116,10 +125,17 @@ export default function SharedBelief() {
         item.style.scale = String(.82 + .18 * t)
         item.style.opacity = String(clamp(t * 1.6))
       })
-      if (text) {
-        text.style.opacity = String(enter)
-        text.style.translate = `0 ${((1 - enter) * 40).toFixed(1)}px`
+      const lift = reduce.matches ? 1 : 1 - Math.pow(1 - clamp((p - .06) / .22), 3)
+      if (title && below) {
+        title.style.opacity = String(enter)
+        title.style.translate = `0 ${((1 - enter) * 40 + (1 - lift) * (below.offsetTop + below.offsetHeight - title.offsetTop - title.offsetHeight) / 2).toFixed(1)}px`
       }
+      steps.forEach((step, i) => show(step, reduce.matches ? 1 : ease(clamp((p - .09 - i * .06) / .13)), 36))
+      // On small screens nothing is pinned, so each step follows its own place on the screen.
+      stacked.forEach((step) => {
+        const top = step.parentElement!.getBoundingClientRect().top / window.innerHeight
+        show(step, reduce.matches || step.contains(document.activeElement) ? 1 : ease(clamp((.92 - top) / .24)), 28)
+      })
     }
     const queue = () => { if (!frame) frame = requestAnimationFrame(update) }
     window.addEventListener('scroll', queue, { passive: true })
@@ -134,16 +150,24 @@ export default function SharedBelief() {
     }
   }, [])
 
+  // A keyboard user tabbing to the button jumps to the point where it is fully in view.
+  const revealAction = () => {
+    const el = wrap.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const target = el.getBoundingClientRect().top + window.scrollY + (el.offsetHeight - window.innerHeight) * .38
+    if (window.scrollY < target - 4) window.scrollTo({ top: target, behavior: 'instant' })
+  }
+
   return <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-clip bg-[#171615] text-[#f0eee9]">
     {/* Desktop: pinned board */}
-    <div ref={wrap} className="hidden h-[300svh] [container-type:inline-size] motion-reduce:h-auto lg:block">
+    <div ref={wrap} className="hidden h-[380svh] [container-type:inline-size] motion-reduce:h-auto lg:block">
       <div className="sticky top-0 flex h-svh items-center [--u:min(calc(100cqw/1440),calc(100svh/900))] motion-reduce:static">
         <div className="relative mx-auto" style={{ width: u(1440), height: u(900) } as CSSProperties}>
-          <div data-text className="absolute inset-0 grid place-content-center justify-items-center text-center">
+          <div className="absolute inset-0 grid place-content-center justify-items-center text-center">
             <h2 id="about-heading" className="leading-[.95] font-light tracking-[-.035em]" style={{ fontSize: u(104) }}>{heading}</h2>
-            <div className="grid justify-items-center" style={{ marginTop: u(28), gap: 28 }}>
-              <p className="text-[#f0eee9]/75 whitespace-nowrap" style={{ fontSize: u(20), lineHeight: 1.45 }}>We bring people and organisations, business operations and<br />AI systems together to make businesses more capable.</p>
-              {cta}
+            <div data-below className="grid justify-items-center" style={{ marginTop: u(28), gap: 28 }}>
+              <p data-step className="text-[#f0eee9]/75 whitespace-nowrap" style={{ fontSize: u(20), lineHeight: 1.45 }}>We bring people and organisations, business operations and<br />AI systems together to make businesses more capable.</p>
+              <div data-step onFocus={revealAction}>{cta}</div>
             </div>
           </div>
           {pieces.map((piece) => <div key={piece.id} data-piece className="absolute overflow-hidden rounded-[22px] shadow-[0_24px_60px_#0000008c]"
@@ -153,10 +177,10 @@ export default function SharedBelief() {
     </div>
     {/* Mobile and tablet: a simple stack */}
     <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-[clamp(24px,5.56vw,80px)] py-[clamp(76px,8.9vw,128px)] [--u:1px] lg:hidden">
-      <div data-reveal className="grid gap-5">
-        <h2 className="text-[clamp(52px,12vw,96px)] leading-[.95] font-light tracking-[-.035em]">{heading}</h2>
-        <p className="max-w-[520px] text-lg leading-relaxed text-[#f0eee9]/75">{body}</p>
-        <div className="mt-2">{cta}</div>
+      <div ref={stack} className="grid gap-5">
+        <h2 data-reveal className="text-[clamp(52px,12vw,96px)] leading-[.95] font-light tracking-[-.035em]">{heading}</h2>
+        <div><p data-step className="max-w-[520px] text-lg leading-relaxed text-[#f0eee9]/75">{body}</p></div>
+        <div className="mt-2"><div data-step onFocus={(event) => { event.currentTarget.style.opacity = '1' }}>{cta}</div></div>
       </div>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         {['photo-desk', 'photo-team', 'people', 'operations', 'ai', 'photo-lead'].map((id, i) => {

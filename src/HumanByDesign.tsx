@@ -46,8 +46,8 @@ function layout(W: number, H: number) {
   const small = wide ? .73 : .86 // headline size at the end, relative to the start
   const full: Box = { x: 0, y: 0, w: W, h: H }
   const headEnd = top + font * lineHeight * 2 * small
-  // The button sits top right, level with the first line; small screens have no room there, so it goes under the headline.
-  const action = wide ? { x: (W + width) / 2, y: top + (font * lineHeight * small - buttonHeight) / 2 } : { x: (W - width) / 2, y: headEnd + 14 }
+  // The button sits on the right, level with the second line, just above the cards; small screens have no room there, so it goes under the headline.
+  const action = wide ? { x: (W + width) / 2, y: top + font * lineHeight * small * 1.5 - buttonHeight / 2 } : { x: (W - width) / 2, y: headEnd + 14 }
   const deckY = wide ? headEnd + 28 : action.y + buttonHeight + 18
   const deck: Box = { x: (W - width) / 2, y: deckY, w: width, h: H - deckY - bottom }
   return { full, deck, action, wide, top, font, small, gap: wide ? 24 : 12 }
@@ -228,7 +228,7 @@ export default function HumanByDesign() {
       </div>
 
       <div ref={deck} onFocus={revealCards} className="absolute inset-0">
-        <a ref={action} href="#/about" className="ghost-stroke absolute top-0 left-0 inline-flex items-center rounded-xl px-[18px] font-[family-name:var(--medium)] text-sm font-medium whitespace-nowrap text-[#242424] transition-colors duration-300 [--stroke-ends:#eb5b27] [--stroke-glint:#242424] hover:bg-[#eb5b27]/10" style={{ height: buttonHeight }}>Discover Human by Design</a>
+        <a ref={action} href="#/about" className="ghost-stroke absolute top-0 left-0 inline-flex items-center rounded-xl px-[18px] font-[family-name:var(--medium)] text-sm font-medium whitespace-nowrap text-[#242424] transition-colors duration-300 [--stroke-ends:#eb5b27] [--stroke-glint:#242424] bg-[#f0eee9] hover:bg-[color-mix(in_srgb,#eb5b27_10%,#f0eee9)]" style={{ height: buttonHeight }}>Discover Human by Design</a>
         {values.map(({ title, detail }, i) => {
           const shown = active === i
           return <div key={title} ref={(node) => { cards.current[i] = node }}
