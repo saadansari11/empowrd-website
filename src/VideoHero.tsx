@@ -32,6 +32,7 @@ export default function VideoHero({ paused }: { paused: boolean }) {
   const film = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const melt = useRef<HTMLDivElement>(null)
+  const foot = useRef<HTMLDivElement>(null)
   const shade = useRef<HTMLDivElement>(null)
   const block = useRef<HTMLDivElement>(null)
   const mark = useRef<SVGSVGElement>(null)
@@ -143,6 +144,8 @@ export default function VideoHero({ paused }: { paused: boolean }) {
         action.current.style.pointerEvents = t > .5 ? 'auto' : 'none'
       }
 
+      // The bottom edge clears just before the hero lets go, because the client logos follow on plain Cloud Dancer.
+      if (foot.current) foot.current.style.opacity = String(span(p, .84, .98))
       // Leaving the hero, the gradient melts into Cloud Dancer so the next section follows without a seam.
       if (melt.current) melt.current.style.opacity = String(clamp((-host.getBoundingClientRect().top - travel) / (full * .22)))
 
@@ -181,6 +184,7 @@ export default function VideoHero({ paused }: { paused: boolean }) {
       <div ref={safe} aria-hidden="true" className="pointer-events-none invisible absolute inset-x-0 top-0 h-svh" style={minHeight} />
       <LiquidGradient className="absolute inset-0" />
       <div ref={melt} aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-[#f0eee9] to-[#f0eee900] opacity-0" />
+      <div ref={foot} aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-[#f0eee9] to-[#f0eee900] opacity-0" />
       <LogomarkLines />
 
       <div ref={block} className="absolute">

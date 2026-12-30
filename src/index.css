@@ -425,3 +425,21 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
     .steps-text[data-state='past'] :is(h3, p) { transform: translateY(-26px); }
   }
 }
+
+/* Client logos below the hero (ClientLogos.tsx): two identical rows slide left by exactly one row, then repeat. */
+@layer components {
+  .logos { padding-block: clamp(20px, 3svh, 36px) clamp(36px, 6svh, 64px); font-size: clamp(19px, 1.67vw, 26px); line-height: 1.2; mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+  .logos-track { display: flex; width: max-content; }
+  .logos-row { display: flex; flex: none; align-items: center; justify-content: space-around; min-width: 100vw; opacity: .72; }
+  .logos-row > li { padding-inline: clamp(24px, 3.2vw, 52px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .logos-track { animation: logos 60s linear infinite; }
+    .logos:hover .logos-track, [data-background-paused='true'] .logos-track { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logos-track, .logos-row { width: 100%; }
+    .logos { mask-image: none; }
+    .logos-row { flex-wrap: wrap; justify-content: center; row-gap: 24px; }
+  }
+}
+@keyframes logos { to { transform: translateX(-50%); } }

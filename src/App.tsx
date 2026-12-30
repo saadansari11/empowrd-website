@@ -5,6 +5,7 @@ import HumanByDesign from './HumanByDesign'
 import { CaseStudies } from './HomeSections'
 import Challenge from './Challenge'
 import ApproachScroll from './ApproachScroll'
+import ClientLogos from './ClientLogos'
 import SiteNav from './SiteNav'
 import SharedBelief from './SharedBelief'
 import Testimonials from './Testimonials'
@@ -413,6 +414,8 @@ export default function App() {
     {page === 'missing' && <NotFoundPage />}
     {page === 'home' && <main>
       <VideoHero paused={backgroundPaused} />
+
+      <ClientLogos />
 
       <HumanByDesign />
 
