@@ -494,3 +494,15 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
     .closing-row { width: auto; margin-top: 28px; }
   }
 }
+
+/* Practical Guides & Masterclasses panel on Insights: Cloud Dancer with a soft Blaze tint fading in (Saad: subtle). */
+.guides-panel {
+  --tint-soft: color-mix(in srgb, #eb5b27 7%, #f0eee9);
+  --tint: color-mix(in srgb, #eb5b27 19%, #f0eee9);
+  background: linear-gradient(100deg, #f0eee9 0%, #f0eee9 18%, var(--tint-soft) 52%, var(--tint) 100%);
+}
+@media (max-width: 1279px) {
+  .guides-panel { background: linear-gradient(170deg, #f0eee9 0%, #f0eee9 22%, var(--tint-soft) 55%, var(--tint) 100%); }
+}
+.guides-swipe { scrollbar-width: none; }
+.guides-swipe::-webkit-scrollbar { display: none; }
