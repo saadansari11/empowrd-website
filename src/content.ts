@@ -126,3 +126,12 @@ export const jobs: [title: string, team: string, place: string, type: string][] 
   ['Change & Adoption Lead', 'Consulting', 'London or remote', 'Full time'],
   ['Operations Coordinator', 'Operations', 'Remote', 'Part time'],
 ]
+
+// Company details in the footer. Null means not confirmed by the client yet, and the footer leaves it out.
+export const company: { email: string | null; place: { name: string; zone: string } | null; registration: string | null; line: string; linkedin: string } = {
+  email: 'info@empowrd.com',
+  place: null, // For example { name: 'City, Country', zone: 'Europe/London' }. The zone sets the local time.
+  registration: null, // Company name, registration number and registered address. Replaces the line below.
+  line: 'Business growth and implementation partner combining operations, workflow redesign, and custom AI.',
+  linkedin: 'https://www.linkedin.com/company/empowrd/',
+}

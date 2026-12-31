@@ -4,6 +4,7 @@ import VideoHero from './VideoHero'
 import HumanByDesign from './HumanByDesign'
 import { CaseStudies } from './HomeSections'
 import Challenge from './Challenge'
+import Footer from './Footer'
 import ApproachScroll from './ApproachScroll'
 import ClientLogos from './ClientLogos'
 import SiteNav from './SiteNav'
@@ -274,35 +275,6 @@ function Rail({ active }: { active: number }) {
       </div>
     </div>
   </>
-}
-
-const footerLinks = [
-  ['Solutions', '#/solutions'],
-  ['Who We Help', '#/who-we-help'],
-  ['Our Approach', '#/process'],
-  ['Our Work', '#/cases'],
-  ['Insights', '#/resources'],
-  ['About Us', '#/about'],
-  ['Careers', '#/careers'],
-  ['Contact', '#/contact'],
-  ['LinkedIn', 'https://www.linkedin.com/company/empowrd/'],
-] as const
-
-function Footer({ show, backgroundPaused, onBackgroundToggle }: { show: (title: string, copy: string) => void; backgroundPaused: boolean; onBackgroundToggle: () => void }) {
-  return <footer className="border-t border-white/12 bg-black">
-    <div className={`${container} flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4 text-sm text-sand`}>
-      <div className="flex flex-wrap items-center gap-x-5">
-        <a href="#home" className="inline-flex min-h-11 items-center" aria-label="Empowrd home"><img src={asset('13cb2b0098dd5db6.svg')} alt="" className="h-auto w-[112px]" onError={(e) => { e.currentTarget.replaceWith('Empowrd') }} /></a>
-        <p>© {new Date().getFullYear()} Empowrd</p>
-      </div>
-      <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-4 sm:gap-x-5">
-        {footerLinks.map(([label, href]) => <a href={href} key={label} className="inline-flex min-h-11 items-center hover:text-white">{label}</a>)}
-        <a href="#/privacy" className="inline-flex min-h-11 items-center hover:text-white">Privacy</a>
-        <button type="button" className="min-h-11 hover:text-white" onClick={() => show('Cookies', 'This preview does not set application cookies.')}>Cookies</button>
-        <button type="button" className="hidden min-h-11 hover:text-white motion-safe:inline-block" onClick={onBackgroundToggle}>{backgroundPaused ? 'Resume animations' : 'Pause animations'}</button>
-      </nav>
-    </div>
-  </footer>
 }
 
 // Hash routes: #/<page> or #/<page>/<part>. Any other hash is a section on the current page (Home by default).
