@@ -495,12 +495,14 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
   }
 }
 
-/* Practical Guides & Masterclasses panel on Insights: deep Blaze under the text, opening to a pale Blaze tint. */
+/* Practical Guides & Masterclasses panel on Insights: Cloud Dancer with a soft Blaze tint fading in (Saad: subtle). */
 .guides-panel {
-  background: linear-gradient(98deg, color-mix(in srgb, #eb5b27 42%, #242424) 0%, color-mix(in srgb, #eb5b27 72%, #242424) 24%, #eb5b27 52%, color-mix(in srgb, #eb5b27 42%, #f0eee9) 100%);
+  --tint-soft: color-mix(in srgb, #eb5b27 7%, #f0eee9);
+  --tint: color-mix(in srgb, #eb5b27 19%, #f0eee9);
+  background: linear-gradient(100deg, #f0eee9 0%, #f0eee9 18%, var(--tint-soft) 52%, var(--tint) 100%);
 }
 @media (max-width: 1279px) {
-  .guides-panel { background: linear-gradient(168deg, color-mix(in srgb, #eb5b27 42%, #242424) 0%, color-mix(in srgb, #eb5b27 72%, #242424) 34%, #eb5b27 62%, color-mix(in srgb, #eb5b27 42%, #f0eee9) 100%); }
+  .guides-panel { background: linear-gradient(170deg, #f0eee9 0%, #f0eee9 22%, var(--tint-soft) 55%, var(--tint) 100%); }
 }
 .guides-swipe { scrollbar-width: none; }
 .guides-swipe::-webkit-scrollbar { display: none; }
