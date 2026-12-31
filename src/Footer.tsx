@@ -7,11 +7,11 @@ import { company } from './content'
 // to top right, with city and local time under it. The email, registration and city are not known yet: add them to `company` in content.ts and they show.
 const pages = [
   ['Solutions', '#/solutions'],
-  ['Who We Help', '#/who-we-help'],
-  ['Our Approach', '#/process'],
-  ['Our Work', '#/cases'],
+  ['Built for', '#/who-we-help'],
+  ['Approach', '#/process'],
+  ['Work', '#/cases'],
   ['Insights', '#/resources'],
-  ['About Us', '#/about'],
+  ['About', '#/about'],
   ['Careers', '#/careers'],
   ['Contact', '#/contact'],
 ] as const
