@@ -20,7 +20,7 @@ import ResourcesPage from './Resources'
 import CareersPage from './Careers'
 import ContactPage from './Contact'
 import { NotFoundPage, PrivacyPage } from './Legal'
-import { BlueprintClosing } from './PageKit'
+import { Closing } from './PageKit'
 import WhoStack from './WhoStack'
 import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, gradientDrift, stopLoop, textLink, index, delay, Art, Link } from './ui'
 
@@ -304,7 +304,8 @@ export default function App() {
     dialog.current?.showModal()
   }
   const soon = (label: string) => label === 'Careers' ? show('Careers', 'Current openings are not listed in this preview.') : show(label, 'This page is coming next. It is not part of this preview yet.')
-  const closing = <BlueprintClosing />
+  // About keeps its original copy, closing included, until Saad moves it to V2 (2026-12-31).
+  const closing = <Closing top="What could your business do with" accent="more capacity?" sub="Let's understand what's holding you back and explore what could change." primary={['Start a conversation', '#/contact']} secondary={['Explore what we do', '#/solutions']} />
 
   // Simple hash routes: #/about (optionally #/about/<part>) is the About page; any other hash is a Home section.
   useEffect(() => {

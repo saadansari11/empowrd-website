@@ -7,10 +7,10 @@ import { container, italic } from './ui'
 // shrink into small dots that leave the stack for a thin orbit around a Blaze disc with the logomark, keep
 // circling slowly like a solar system, and the closing statement eases in.
 const items = [
-  { label: 'People', line: 'Every business has its own way of working.', angle: -53, side: 0, stack: [38, -80, 8] },
-  { label: 'Processes', line: 'Its people, processes, decisions, and relationships shape how things get done.', angle: -165, side: 1, stack: [-37, -24, -3] },
-  { label: 'Decisions', line: 'Technology should fit the work,', angle: 5, side: 0, stack: [67, 32, 8] },
-  { label: 'Relationships', line: 'not force people to work around it.', angle: 94, side: 1, stack: [-56, 77, 0] },
+  { label: 'People', line: 'Without a clear process, good people spend their day chasing answers.', angle: -53, side: 0, stack: [38, -80, 8] },
+  { label: 'Processes', line: 'Without a clear workflow, every handoff adds another wait.', angle: -165, side: 1, stack: [-37, -24, -3] },
+  { label: 'Problems', line: 'Small problems get patched, then come back bigger.', angle: 5, side: 0, stack: [67, 32, 8] },
+  { label: 'Challenges', line: 'New challenges land on teams that are already stretched.', angle: 94, side: 1, stack: [-56, 77, 0] },
 ]
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -73,7 +73,7 @@ export default function BeliefOrbit() {
         // Orbit labels sit on the outer side of the ring so they never cross it or leave the screen.
         const side = clamp(.5 - Math.cos(a) * 3)
         const font = phone ? 16 : 24
-        labels[i].style.cssText = `left:${x}px;top:${y}px;font-size:${font}px;transform:translate(calc(${-100 * side}% + ${(1 - 2 * side) * (size / 2 + 12)}px),calc(-50% + ${Math.sin(a) * Math.max(0, 1 - Math.abs(Math.cos(a)) * 2.5) * font * 1.1}px));opacity:${ease(clamp((fin - .55) / .35))}`
+        labels[i].style.cssText = `left:${x}px;top:${y}px;font-size:${font}px;transform:translate(calc(${-100 * side}% + ${(1 - 2 * side) * (size / 2 + 12)}px),-50%);opacity:${ease(clamp((fin - .55) / .35))}`
       })
       // Entries build a stack under the heading: the newest at full strength, earlier ones dimmed above it.
       // On phones only the newest line stays; earlier ones fold away to leave room for the orbit.
@@ -106,14 +106,14 @@ export default function BeliefOrbit() {
     <div className="top-0 grid h-svh min-h-[620px] overflow-clip motion-safe:sticky">
       <div className={`${container} grid grid-rows-[auto_1fr] gap-6 pt-[clamp(112px,16vh,150px)] pb-[clamp(40px,7vh,96px)] lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-x-10`}>
         <div className="relative flex flex-col lg:row-span-2">
-          <h2 className={statement}>Start with the people. Understand the work<span data-comma className="opacity-0">.</span></h2>
+          <h2 className={statement}>We identify what's holding your business back<span data-comma className="opacity-0">,</span></h2>
           <div className="relative mt-[clamp(16px,2.8vh,25px)] flex flex-1 flex-col">
           <ol className="grid content-start gap-[clamp(10px,1.8vh,16px)]">
             {items.map(it => <li key={it.label} data-line className="grid opacity-0 motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out">
               <span className="grid overflow-hidden motion-safe:transition-[grid-template-rows] motion-safe:duration-500"><span className={`${light} min-h-0 max-w-[472px] text-[clamp(17px,1.4vw,20px)] leading-[1.5] text-[#242424]/72`}>{it.line}</span></span>
             </li>)}
           </ol>
-          <p data-closing className={`${statement} max-w-[560px] opacity-0 max-lg:absolute max-lg:inset-x-0 max-lg:top-0 lg:mt-auto lg:pt-8 lg:pb-[clamp(0px,5vh,48px)]`}>Then bring in <span className={`${italic} text-[#eb5b27] whitespace-nowrap`}>the technology.</span></p>
+          <p data-closing className={`${statement} max-w-[560px] opacity-0 max-lg:absolute max-lg:inset-x-0 max-lg:top-0 lg:mt-auto lg:pt-8 lg:pb-[clamp(0px,5vh,48px)]`}>Then design <span className={`${italic} text-[#eb5b27]`}>intelligent systems</span> around the way your people actually work.</p>
           </div>
         </div>
         <div data-diagram className="relative min-h-[260px] lg:col-start-2 lg:row-span-2 lg:row-start-1">

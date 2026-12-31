@@ -9,6 +9,13 @@ export const values = [
   { title: 'Adoption built into delivery', body: 'We make adoption part of implementation.', icon: 'adoption' as const },
   { title: 'Auditable proof', body: 'We focus on verified outcomes.', icon: 'measured' as const },
 ]
+// The About page keeps its original values until Saad moves it to the V2 copy above (2026-12-31).
+const aboutValues: typeof values = [
+  { title: 'Workflow first', body: 'Design around how the work really happens, not around the tool.', icon: 'workflow' },
+  { title: 'Human judgement', body: 'Keep people in charge wherever experience and care matter.', icon: 'human' },
+  { title: 'Adoption built in', body: 'Plan for how teams will change from the first conversation.', icon: 'adoption' },
+  { title: 'Measured outcomes', body: 'Agree what success looks like, then measure it in the work.', icon: 'measured' },
+]
 type Kind = 'workflow' | 'human' | 'adoption' | 'measured'
 const parts: Record<Kind, string[]> = {
   workflow: ['M8 8H40L28 20H8Z', 'M56 8V40L44 28V8Z', 'M56 56H24L36 44H56Z', 'M8 56V24L20 36V56Z', 'M32 24L40 32L32 40L24 32Z'],
@@ -72,7 +79,7 @@ function ValueCard({ v, copy }: { v: typeof values[number]; copy: boolean }) {
   return <li aria-hidden={copy} onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(true) }} onPointerLeave={e => { if (e.pointerType === 'mouse') setActive(false) }}
     onClick={e => { if ((e.nativeEvent as PointerEvent).pointerType !== 'mouse') setActive(a => !a) }}
     className="grid h-[clamp(320px,26.4vw,380px)] w-[clamp(264px,21.5vw,310px)] grid-rows-[auto_1fr_3lh] justify-items-center rounded-2xl border border-[#f0eee9]/8 bg-[#f0eee9]/[.04] px-[clamp(20px,2vw,28px)] pt-[clamp(28px,2.6vw,36px)] pb-[clamp(24px,2.2vw,32px)] text-center leading-[1.45] text-[#f0eee9] motion-safe:transition-colors motion-safe:duration-500 hover:border-[#f0eee9]/16 hover:bg-[#f0eee9]/[.06]">
-    <h3 className="font-[family-name:var(--regular)] text-[clamp(18px,1.35vw,20px)] leading-[1.2] tracking-[-.01em] whitespace-nowrap">{v.title}</h3>
+    <h3 className="font-[family-name:var(--regular)] text-[clamp(20px,1.6vw,23px)] leading-[1.2] tracking-[-.01em] whitespace-nowrap">{v.title}</h3>
     <ValueIcon kind={v.icon} active={active} />
     <p className="max-w-[240px] self-start text-[15px] text-[#f0eee9]/64">{v.body}</p>
   </li>
@@ -117,10 +124,10 @@ export default function ValuesCarousel() {
       window.removeEventListener('pointercancel', up)
     }
   }, [])
-  return <div ref={track} className="touch-pan-y overflow-hidden select-none" aria-roledescription="carousel" aria-label="Human by Design principles"
+  return <div ref={track} className="touch-pan-y overflow-hidden select-none" aria-roledescription="carousel" aria-label="What we hold to"
     onPointerEnter={e => { if (e.pointerType === 'mouse') hover.current = true }} onPointerLeave={() => { hover.current = false }}>
     <ul ref={row} className="flex w-max gap-[clamp(16px,1.67vw,24px)] px-[clamp(24px,5.56vw,80px)] will-change-transform">
-      {Array.from({ length: sets }, (_, s) => values.map(v => <ValueCard key={`${s}-${v.title}`} v={v} copy={s > 0} />))}
+      {Array.from({ length: sets }, (_, s) => aboutValues.map(v => <ValueCard key={`${s}-${v.title}`} v={v} copy={s > 0} />))}
     </ul>
   </div>
 }
