@@ -3,11 +3,18 @@ import { useEffect, useRef, useState } from 'react'
 // "What we hold to" (Saad's reference, 2026-12-22): a slow endless carousel of value cards. It eases to a stop on hover
 // and can be dragged or swiped. Every card shares one layout so titles, icons and lines line up from card to card.
 // Icons are original 64-grid shapes with 45 degree cuts, drawn in the family of the Empowrd logomark.
-const values = [
-  { title: 'Workflow first', body: 'Design around how the work really happens, not around the tool.', icon: 'workflow' as const },
-  { title: 'Human judgement', body: 'Keep people in charge wherever experience and care matter.', icon: 'human' as const },
-  { title: 'Adoption built in', body: 'Plan for how teams will change from the first conversation.', icon: 'adoption' as const },
-  { title: 'Measured outcomes', body: 'Agree what success looks like, then measure it in the work.', icon: 'measured' as const },
+export const values = [
+  { title: 'Workflow-native design', body: 'We design around real work.', icon: 'workflow' as const },
+  { title: 'Human judgment preserved', body: 'We preserve human judgment where it matters.', icon: 'human' as const },
+  { title: 'Adoption built into delivery', body: 'We make adoption part of implementation.', icon: 'adoption' as const },
+  { title: 'Auditable proof', body: 'We focus on verified outcomes.', icon: 'measured' as const },
+]
+// The About page keeps its original values until Saad moves it to the V2 copy above (2026-12-31).
+const aboutValues: typeof values = [
+  { title: 'Workflow first', body: 'Design around how the work really happens, not around the tool.', icon: 'workflow' },
+  { title: 'Human judgement', body: 'Keep people in charge wherever experience and care matter.', icon: 'human' },
+  { title: 'Adoption built in', body: 'Plan for how teams will change from the first conversation.', icon: 'adoption' },
+  { title: 'Measured outcomes', body: 'Agree what success looks like, then measure it in the work.', icon: 'measured' },
 ]
 type Kind = 'workflow' | 'human' | 'adoption' | 'measured'
 const parts: Record<Kind, string[]> = {
@@ -38,7 +45,7 @@ function pose(kind: Kind, p: number): [string, number][] {
 }
 
 // Still by default. While active it loops; when it stops being active it finishes the current turn and rests.
-function ValueIcon({ kind, active }: { kind: Kind; active: boolean }) {
+export function ValueIcon({ kind, active }: { kind: Kind; active: boolean }) {
   const refs = useRef<(SVGPathElement | null)[]>([])
   const on = useRef(active)
   const run = useRef(0)
@@ -60,7 +67,7 @@ function ValueIcon({ kind, active }: { kind: Kind; active: boolean }) {
   }, [active, kind])
   useEffect(() => () => cancelAnimationFrame(run.current), [])
   return <svg viewBox="0 0 64 64" aria-hidden="true" className={`size-[clamp(80px,6.67vw,96px)] self-center fill-[#eb5b27] ${kind === 'adoption' ? 'overflow-hidden' : 'overflow-visible'}`}>
-    {parts[kind].map((d, k) => <path key={k} ref={el => { refs.current[k] = el }} d={d} transform-origin={kind === 'measured' ? '30 34' : undefined} style={kind === 'adoption' && k === 3 ? { opacity: 0 } : undefined} />)}
+    {parts[kind].map((d, k) => <path key={k} ref={el => { refs.current[k] = el }} d={d} style={{ transformOrigin: kind === 'measured' ? '30px 34px' : undefined, opacity: kind === 'adoption' && k === 3 ? 0 : undefined }} />)}
   </svg>
 }
 
@@ -120,7 +127,7 @@ export default function ValuesCarousel() {
   return <div ref={track} className="touch-pan-y overflow-hidden select-none" aria-roledescription="carousel" aria-label="What we hold to"
     onPointerEnter={e => { if (e.pointerType === 'mouse') hover.current = true }} onPointerLeave={() => { hover.current = false }}>
     <ul ref={row} className="flex w-max gap-[clamp(16px,1.67vw,24px)] px-[clamp(24px,5.56vw,80px)] will-change-transform">
-      {Array.from({ length: sets }, (_, s) => values.map(v => <ValueCard key={`${s}-${v.title}`} v={v} copy={s > 0} />))}
+      {Array.from({ length: sets }, (_, s) => aboutValues.map(v => <ValueCard key={`${s}-${v.title}`} v={v} copy={s > 0} />))}
     </ul>
   </div>
 }

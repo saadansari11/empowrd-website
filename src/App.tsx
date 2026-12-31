@@ -4,6 +4,8 @@ import VideoHero from './VideoHero'
 import HumanByDesign from './HumanByDesign'
 import { CaseStudies } from './HomeSections'
 import Challenge from './Challenge'
+import Footer from './Footer'
+import Closing from './Closing'
 import ApproachScroll from './ApproachScroll'
 import ClientLogos from './ClientLogos'
 import SiteNav from './SiteNav'
@@ -18,14 +20,13 @@ import ResourcesPage from './Resources'
 import CareersPage from './Careers'
 import ContactPage from './Contact'
 import { NotFoundPage, PrivacyPage } from './Legal'
-import { Closing } from './PageKit'
 import WhoStack from './WhoStack'
 import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, gradientDrift, stopLoop, textLink, index, delay, Art, Link } from './ui'
 
 const sections = [
   ['home', 'Home'], ['human', 'Human by Design'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
   ['who', 'Who we help'], ['approach', 'Our approach'],
-  ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'Start a conversation'],
+  ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'What’s holding you back?'],
 ]
 const cases = [
   { image: 'our-work-team.png', alt: 'Empowrd colleagues gathered around an outdoor table with laptops', title: 'Rethinking month-end close', tag: 'Finance operations', extras: ['Enterprise AI', 'Reconciliation'], objectPosition: '44% center' },
@@ -276,33 +277,6 @@ function Rail({ active }: { active: number }) {
   </>
 }
 
-const footerLinks = [
-  ['Solutions', '#/solutions'],
-  ['Cases', '#/cases'],
-  ['Resources', '#/resources'],
-  ['About', '#/about'],
-  ['Careers', '#/careers'],
-  ['Contact', '#/contact'],
-  ['LinkedIn', 'https://www.linkedin.com/company/empowrd/'],
-] as const
-
-function Footer({ show, backgroundPaused, onBackgroundToggle }: { show: (title: string, copy: string) => void; backgroundPaused: boolean; onBackgroundToggle: () => void }) {
-  return <footer className="border-t border-white/12 bg-black">
-    <div className={`${container} flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-4 text-sm text-sand`}>
-      <div className="flex flex-wrap items-center gap-x-5">
-        <a href="#home" className="inline-flex min-h-11 items-center" aria-label="Empowrd home"><img src={asset('13cb2b0098dd5db6.svg')} alt="" className="h-auto w-[112px]" onError={(e) => { e.currentTarget.replaceWith('Empowrd') }} /></a>
-        <p>© {new Date().getFullYear()} Empowrd</p>
-      </div>
-      <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-4 sm:gap-x-5">
-        {footerLinks.map(([label, href]) => <a href={href} key={label} className="inline-flex min-h-11 items-center hover:text-white">{label}</a>)}
-        <a href="#/privacy" className="inline-flex min-h-11 items-center hover:text-white">Privacy</a>
-        <button type="button" className="min-h-11 hover:text-white" onClick={() => show('Cookies', 'This preview does not set application cookies.')}>Cookies</button>
-        <button type="button" className="hidden min-h-11 hover:text-white motion-safe:inline-block" onClick={onBackgroundToggle}>{backgroundPaused ? 'Resume animations' : 'Pause animations'}</button>
-      </nav>
-    </div>
-  </footer>
-}
-
 // Hash routes: #/<page> or #/<page>/<part>. Any other hash is a section on the current page (Home by default).
 const pages = ['about', 'solutions', 'who-we-help', 'process', 'cases', 'resources', 'careers', 'contact', 'privacy']
 const routeOf = (hash: string) => {
@@ -329,14 +303,13 @@ export default function App() {
     dialog.current?.showModal()
   }
   const soon = (label: string) => label === 'Careers' ? show('Careers', 'Current openings are not listed in this preview.') : show(label, 'This page is coming next. It is not part of this preview yet.')
-  const closing = <Closing top="What could your business do with" accent="more capacity?" sub="Let's understand what's holding you back and explore what could change." primary={['Start a conversation', '#/contact']} secondary={['Explore what we do', '#/solutions']} />
 
   // Simple hash routes: #/about (optionally #/about/<part>) is the About page; any other hash is a Home section.
   useEffect(() => {
     const onHash = () => {
       const next = window.location.hash
       setHash(next)
-      // A plain section link stays on the current page when that page has the section (the closing #contact is on both).
+      // A plain section link stays on the current page when that page has the section (the closing #contact is on most).
       if (next.startsWith('#/') || !next || !document.getElementById(next.slice(1))) setPage(routeOf(next))
     }
     window.addEventListener('hashchange', onHash)
@@ -402,7 +375,7 @@ export default function App() {
     <a href="#human" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
     <SiteNav logo={asset('1f25ea150df77674.svg')} onSoon={soon} />
     {page === 'home' && <Rail active={active} />}
-    {page === 'about' && <AboutPage closing={closing} />}
+    {page === 'about' && <AboutPage closing={<Closing />} />}
     {page === 'solutions' && <SolutionsPage part={partOf(hash)} />}
     {page === 'who-we-help' && <WhoWeHelpPage />}
     {page === 'process' && <ProcessPage />}
@@ -433,7 +406,7 @@ export default function App() {
 
       <Testimonials />
 
-      {closing}
+      <Closing />
     </main>}
     <Footer show={show} backgroundPaused={backgroundPaused} onBackgroundToggle={() => setBackgroundPaused((paused) => !paused)} />
     <dialog ref={dialog} aria-labelledby="dialog-title" onClose={() => opener.current?.focus()} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close() }} className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(540px,calc(100%-2rem))] overflow-y-auto rounded-2xl border border-white/16 bg-carbon p-0 text-chalk backdrop:bg-black/75 open:motion-safe:animate-[rise_260ms_var(--ease-reveal)_both]">

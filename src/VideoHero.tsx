@@ -101,7 +101,7 @@ export default function VideoHero({ paused }: { paused: boolean }) {
         to = { x: W - left - w - W * .0465, y: H - bottom - h, w, h, r: h / 2 }
       } else {
         const room = textTop - 96 - 32
-        const w = Math.min(W - left * 2, Math.max(120, room) * 1.763), h = w / 1.763
+        const w = Math.min(W - left * 2, Math.max(96, room) * 1.763), h = w / 1.763
         to = { x: left, y: textTop - 32 - h, w, h, r: h / 2 }
       }
 
@@ -199,7 +199,8 @@ export default function VideoHero({ paused }: { paused: boolean }) {
           <span>{description.slice(-2).join('\u00a0')}</span>
         </p>
         <div ref={action} className="mt-4">
-          <a href="#/contact" onFocus={revealAction} className={`hero-cta ${medium} inline-flex min-h-11 items-center rounded px-[18px] text-[15px] text-white`}>Discuss your priority workflow</a>
+          <a href="#/contact" onFocus={revealAction} className={`hero-cta ${medium} inline-flex min-h-11 items-center rounded px-[18px] text-[15px] text-white`}>Book a Diagnostic Blueprint</a>
+          <p className="mt-3 text-[13px] leading-[1.5] text-[#242424]/70 sm:text-sm"><span className="whitespace-nowrap">$2,500 / £2,000 one-off diagnostic</span><span className="max-sm:hidden"> • </span><br className="sm:hidden" /><span className="whitespace-nowrap">Credited in full toward month one</span></p>
         </div>
       </div>
 

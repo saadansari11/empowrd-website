@@ -1,28 +1,30 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { heroMarkPath } from './About'
-import { asset, container, ghost, medium } from './ui'
+import { asset, container, ghost } from './ui'
 
-// "Who we help" (Saad's frames, Figma 543:13936 and 543:13993, 2026-12-30): two full-screen panels that stack.
-// Enterprise Leaders holds the screen, then Professional Services Firms slides up over it while the first one steps back.
+// "Who we help" (first panel from Saad's frame of 2026-12-31, second one in the same layout, words from the V2 copy): two
+// full-screen panels that stack. Consultancies hold the screen, then Enterprise slides up over them while the first steps back.
 // Each panel's words, photo, line and keywords ease in once the panel has mostly arrived, and reset after it has left below.
 // With reduced motion the panels simply follow one another with everything in place.
 
 const panels = [
   {
-    id: 'enterprise', action: 'For enterprise leaders', title: ['Enterprise', 'Leaders'],
-    copy: ['Move beyond experimentation and make AI useful across the organisation.', 'Connect strategy, workflow redesign, workforce enablement and implementation to measurable business priorities.'],
+    id: 'firms', action: 'Explore Consultancy Solutions', title: ['Founder-Led HR & Professional', 'Services Consultancies'],
+    copy: [<>For firm owners billing <strong>$200k</strong>+ whose growth is constrained by how work gets delivered.</>, 'Hand off delivery grunt work, get your life back, and build predictable revenue.'],
     image: 'who/enterprise.webp', alt: 'Two colleagues in tailored suits leaning back against a canyon wall',
-    words: [['Strategy', 'Vision', 'Priorities', 'Investment', 'Governance', 'Alignment'], ['Workflows', 'Operations', 'Processes', 'Decisions'], ['People', 'Leadership', 'Skills', 'Culture']],
-    mark: { x: 596, y: -141 },
-  },
-  {
-    id: 'firms', action: 'For professional services firms', title: ['Professional', 'Services Firms'],
-    copy: ['Build capacity without compromising expertise, quality or client relationships.', 'Create systems and workflows that help the business grow without everything depending on the founder.'],
-    image: 'who/firms.webp', alt: 'The same two colleagues sitting side by side on a mossy rock',
-    words: [['Expertise', 'Knowledge', 'Advisory', 'Judgement'], ['Clients', 'Relationships', 'Proposals', 'Onboarding', 'Service'], ['Projects', 'Research', 'Reporting', 'Collaboration']],
+    words: [['Strategy', 'Vision', 'Priorities'], ['Workflows', 'Operations', 'Processes'], ['People', 'Leadership', 'Skills']],
     mark: { x: 383, y: -100 },
   },
+  {
+    id: 'enterprise', action: 'Explore Enterprise Enablement', title: ['Mid-Size\u00a0& Enterprise Employers'],
+    copy: [<>For HR, IT, and operational leaders managing <span className="whitespace-nowrap"><strong>250</strong> to <strong>5,000</strong></span> staff.</>, 'Train staff to use AI safely on real work with auditable metrics.'],
+    image: 'who/firms.webp', alt: 'The same two colleagues sitting side by side on a mossy rock',
+    // Taken from the enterprise pages of the V2 copy.
+    words: [['Readiness', 'Governance', 'Privacy'], ['Training', 'Enablement', 'Adoption'], ['Guardrails', 'Champions', 'Metrics']],
+    mark: { x: 596, y: -141 },
+  },
 ]
+const headline = <>Two <em>tailored</em> pathways</>
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 
@@ -80,7 +82,9 @@ export default function WhoStack({ id }: { id: string }) {
     window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY + each * i + (i ? 2 : 0), behavior: 'instant' })
   }
 
-  return <section id={id} aria-label="Who we help" className="who-stack relative bg-[#171615] text-[#f0eee9]">
+  return <section id={id} aria-label="Who we help" className="who-stack relative isolate bg-[#171615] text-[#f0eee9]">
+    {/* One headline for both panels: it holds still on top while the second panel slides in beneath it (Saad, 2026-12-31). */}
+    <div data-shown={shown[0]} className="who-over"><div className="who-top"><div className={`${container} who-grid`}><h2 className="who-headline who-rise">{headline}</h2></div></div></div>
     {panels.map((panel, i) => <div key={panel.id} className="contents">
       <div className="who-panel">
         <article ref={(node) => { cards.current[i] = node }} aria-labelledby={`${id}-${panel.id}-title`} data-shown={shown[i]} className={`who-card relative h-full overflow-hidden bg-[#242424] ${i ? 'border-t border-[#f0eee9]/14' : ''}`}>
@@ -88,14 +92,13 @@ export default function WhoStack({ id }: { id: string }) {
             <path d={heroMarkPath} strokeWidth="1" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className={`${container} who-grid h-full`}>
-            <header>
-              <p className={`who-label who-rise ${medium} uppercase`}>Who we help</p>
-              <h2 id={`${id}-${panel.id}-title`} className="who-title">
-                {panel.title.map((line, n) => <span key={line} className="who-line block overflow-hidden"><span className="block" style={{ '--i': n } as CSSProperties}>{line}{n ? '' : ' '}</span></span>)}
-              </h2>
-            </header>
+            {/* Keeps the headline's place free in the panel. */}
+            <p aria-hidden="true" className="who-headline who-space">{headline}</p>
+            <h3 id={`${id}-${panel.id}-title`} className="who-title">
+              {panel.title.map((line, n) => <span key={line} className="who-line block overflow-hidden"><span className="block" style={{ '--i': n + 1 } as CSSProperties}>{line}{n ? '' : ' '}</span></span>)}
+            </h3>
             <div className="who-body">
-              <div className="who-copy">{panel.copy.map((line, n) => <p key={line} className="who-rise" style={{ '--i': n + 2 } as CSSProperties}>{line}</p>)}</div>
+              <div className="who-copy">{panel.copy.map((line, n) => <p key={n} className="who-rise" style={{ '--i': n + 2 } as CSSProperties}>{line}</p>)}</div>
               <div className="who-photo"><img src={asset(panel.image)} alt={panel.alt} width={1200} height={675} className="size-full object-cover" /></div>
               <div aria-hidden="true" className="who-rule h-px bg-[#f0eee9]/60" />
               <div className="who-words grid grid-cols-3">

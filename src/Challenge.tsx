@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { container, display, italic } from './ui'
 
-// "More tech. Same complexity." The headline stays top left while a column of lines scrolls through one
+// "More tech. Same complexity." The headline stays centred at the top while a column of lines scrolls through one
 // focus point. The line in focus is sharp; the rest fade and blur the further they are from it.
 // In the last two lines "Tools" and "count." turn from plain Geist into Gelasio italic in Sunset Blaze.
 type Line = { before?: string; word?: string; after?: string }
@@ -63,7 +63,9 @@ export default function Challenge() {
       col.style.translate = still ? '' : `0 ${-(f + .5) * step}px`
       rows.forEach((row, i) => {
         const d = Math.abs(i - f)
-        row.style.opacity = still ? '' : String(Math.max(.14, 1 - d * .72) - Math.min(d, 4) * .02)
+        // Lines that have passed clear away before they reach the centred headline above them.
+        const clear = i < f ? clamp(3.5 - d) : 1
+        row.style.opacity = still ? '' : String((Math.max(.14, 1 - d * .72) - Math.min(d, 4) * .02) * clear)
         row.style.filter = still || d < .02 ? '' : `blur(${Math.min(d * 2.4, 7).toFixed(2)}px)`
         const m = morphs[i]
         if (!m) return
@@ -102,7 +104,7 @@ export default function Challenge() {
     <section id="challenge" ref={wrap} className="relative bg-[#f0eee9] text-[#242424] motion-safe:h-[420svh]">
       <div className="relative h-svh overflow-hidden motion-safe:sticky motion-safe:top-0 motion-reduce:h-auto motion-reduce:py-[clamp(76px,8.9vw,128px)]">
         <div className={`${container} pt-[clamp(96px,11svh,120px)] motion-reduce:pt-0`}>
-          <h2 className={`${display} font-light`}>More tech.<br />Same complexity.</h2>
+          <h2 className={`${display} text-center font-light`}>More tech.<br />Same complexity.</h2>
         </div>
         <div className="motion-safe:absolute motion-safe:inset-x-0 motion-safe:top-[56%] motion-reduce:mt-12">
           <div ref={column} className="grid justify-items-center text-center will-change-[translate]" style={{ fontSize: 'clamp(18px, min(5.1vw, 4.2svh), 34px)' }}>

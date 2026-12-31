@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Art, delay, mono } from './ui'
-import { Band, Closing, IconCards, PageHero, Primary, Tertiary, Title, light, muted } from './PageKit'
+import Closing from './Closing'
+import { Band, IconCards, PageHero, Title, light, muted } from './PageKit'
 import { icon, jobs } from './content'
 
 // Careers (#/careers). Roles and benefits are samples until Empowrd confirms them.
@@ -33,8 +34,7 @@ export default function CareersPage() {
   const [team, setTeam] = useState('All teams')
   const list = jobs.filter(([, t]) => team === 'All teams' || t === team)
   return <main>
-    <PageHero icon="about" top="Do the most" accent="human work." sub="Join a small team helping organisations use AI to free people for the work that needs them." label="Built together"
-      actions={<><Primary href="#careers-roles">See open roles</Primary><Tertiary href="#/about">About Empowrd</Tertiary></>} />
+    <PageHero icon="about" top="Help shape a better" accent="way of working." />
 
     <Band id="careers-values" tone="light">
       <Title tone="light" title="How we work." line="Small team. High trust. Real problems." />
@@ -77,6 +77,6 @@ export default function CareersPage() {
       <IconCards items={hiring} columns="sm:grid-cols-2 xl:grid-cols-4" />
     </Band>
 
-    <Closing top="Ready to do your" accent="best work?" sub="Tell us what work excites you." primary={['See open roles', '#careers-roles']} secondary={['Send a note', '#/contact']} labels={['Human by design', 'People at the centre']} />
+    <Closing />
   </main>
 }

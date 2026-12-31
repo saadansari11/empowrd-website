@@ -10,6 +10,8 @@
 @font-face { font-family: 'Geist Mono:Regular'; src: url('/fonts/Geist_Mono-Regular.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Geist Mono:Medium'; src: url('/fonts/Geist_Mono-Medium.woff2') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Gelasio:Italic'; src: url('/fonts/Gelasio-Italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Gelasio:Medium Italic'; src: url('/fonts/Gelasio-MediumItalic.woff2') format('woff2'); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Gelasio:SemiBold'; src: url('/fonts/Gelasio-SemiBold.woff2') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Gelasio:Regular'; src: url('/fonts/Gelasio-Regular.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Noto Sans Math:Regular'; src: url('https://static.figma.com/font/NotoSansMath-Regular_1') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Noto Sans Symbols2:Regular'; src: url('https://static.figma.com/font/NotoSansSymbols2-Regular_5') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
@@ -317,7 +319,7 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
 @keyframes hero-cta-drift { to { background-position: 60% 50%; } }
 [data-background-paused='true'] .hero-cta { animation-play-state: paused; }
 
-/* Who we help (WhoStack.tsx): two pinned panels. --u is one pixel of Saad's 1440 frame, scaled so the content always fits
+/* Who we help (WhoStack.tsx): two pinned panels. --u is one pixel of Saad's 1440 layout, larger on tablets, scaled so the content always fits
    under the navigation on short and wide screens. */
 @layer components {
   .who-stack {
@@ -325,30 +327,39 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
     font-weight: 400;
     --panel: max(100svh, 580px);
     --hold: 65svh;
-    --u: clamp(.62px, min(calc(100vw / 1440), calc((100svh - 150px) / 625)), 1.12px);
+    --u: clamp(.62px, min(calc(100vw / 1440), calc((100svh - 160px) / 673)), 1px);
   }
   .who-panel { position: sticky; top: min(0px, calc(100svh - var(--panel))); height: var(--panel); }
+  /* As tall as a panel, so it locks and lets go together with them. */
+  .who-over { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+  .who-top { position: sticky; top: min(0px, calc(100svh - var(--panel))); height: var(--panel); }
+  .who-space { visibility: hidden; }
   .who-card { transform-origin: 50% 40%; will-change: transform; }
   .who-hold { height: var(--hold); }
   .who-mark { top: calc(var(--my) * var(--u)); left: calc(var(--mx) * 100vw / 1440); width: calc(1629 * var(--u)); }
-  .who-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; padding-top: calc(100px + 14 * var(--u)); }
-  .who-label { font-size: max(12px, calc(14 * var(--u))); line-height: 1.3; }
-  .who-title { margin: calc(6 * var(--u)) 0 0 -.05em; font-size: calc(72 * var(--u)); line-height: 1.08; letter-spacing: -.02em; white-space: nowrap; }
+  .who-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; padding-top: 116px; }
+  .who-headline { grid-area: 1 / 1 / auto / span 2; margin-bottom: calc(88 * var(--u)); font-size: calc(56 * var(--u)); line-height: 1.08; letter-spacing: -.02em; }
+  .who-headline em { font-family: var(--serif); font-style: italic; }
+  .who-title { grid-area: 2 / 1; font-size: calc(36 * var(--u)); line-height: 1.08; letter-spacing: -.02em; white-space: nowrap; }
   .who-line { padding: 0 .1em .16em .02em; margin-bottom: -.16em; }
-  .who-body { grid-area: 1 / 2 / span 2; padding-top: calc(32 * var(--u)); }
-  .who-action { margin-top: calc(36 * var(--u)); }
-  .who-copy { max-width: calc(612 * var(--u)); font-size: max(17px, calc(28 * var(--u))); line-height: 1.22; letter-spacing: -.01em; }
-  .who-photo { overflow: hidden; margin-top: calc(31 * var(--u)); width: calc(294 * var(--u)); aspect-ratio: 16 / 9; }
+  .who-body { grid-area: 2 / 2 / span 2; }
+  .who-action { grid-area: 3 / 1; margin-top: calc(24 * var(--u)); }
+  .who-copy { max-width: calc(612 * var(--u)); font-size: max(17px, calc(24 * var(--u))); line-height: 1.5; letter-spacing: -.005em; }
+  .who-copy p + p { margin-top: 1.5em; }
+  .who-copy strong { font-family: 'Gelasio:SemiBold', Georgia, serif; font-size: 1.1em; font-weight: 600; line-height: 0; }
+  .who-photo { overflow: hidden; margin-top: calc(46 * var(--u)); width: calc(294 * var(--u)); aspect-ratio: 16 / 9; }
   .who-rule { margin-top: calc(45 * var(--u)); transform-origin: 0 50%; }
-  .who-words { margin-top: calc(24 * var(--u)); max-width: calc(510 * var(--u)); font-size: max(13px, calc(16 * var(--u))); line-height: 1.31; letter-spacing: -.01em; color: rgb(240 238 233 / .58); }
+  .who-words { margin-top: calc(26 * var(--u)); max-width: calc(510 * var(--u)); font-size: max(13px, calc(16 * var(--u))); line-height: 1.31; letter-spacing: -.01em; color: rgb(240 238 233 / .58); }
 
   @media (max-width: 1023px) {
     .who-stack { --u: 1px; }
     .who-mark { width: 1100px; left: calc(var(--mx) * .1px); }
     .who-grid { display: flex; flex-direction: column; padding-top: 96px; padding-bottom: 28px; }
-    .who-title { margin-top: 6px; font-size: clamp(32px, min(9.4vw, 6.4svh), 64px); }
+    .who-headline { margin-bottom: clamp(18px, 4svh, 48px); font-size: clamp(28px, min(8.4vw, 5.6svh), 60px); }
+    .who-title { font-size: clamp(20px, min(6.2vw, 4svh), 38px); }
     .who-body { display: flex; min-height: 0; flex: 0 1 auto; flex-direction: column; padding-top: clamp(12px, 2.4svh, 28px); }
-    .who-copy { max-width: 640px; font-size: clamp(15px, min(4.7vw, 2.25svh), 26px); line-height: 1.32; }
+    .who-copy { max-width: 640px; font-size: clamp(15px, min(4.7vw, 2.25svh), 24px); line-height: 1.38; }
+    .who-copy p + p { margin-top: .7em; }
     /* The photo takes whatever height is left and keeps its shape. */
     .who-photo { flex: 0 1 auto; min-height: 0; width: auto; max-width: min(100%, 560px); max-height: 315px; margin-top: clamp(14px, 2.4svh, 28px); align-self: flex-start; }
     .who-rule { flex: none; margin-top: clamp(14px, 2.6svh, 32px); }
@@ -356,9 +367,12 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
     .who-words { flex: none; margin-top: 14px; max-width: 560px; width: 100%; font-size: clamp(13px, 1.75svh, 17px); }
   }
 
+  @media (max-width: 639px) { .who-title { white-space: normal; } }
+
   @media (prefers-reduced-motion: reduce) {
     .who-stack { --hold: 0px; }
-    .who-panel { position: relative; top: 0; }
+    .who-panel, .who-top { position: relative; top: 0; }
+    .contents ~ .contents .who-space { display: none; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -379,43 +393,61 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
   }
 }
 
-/* Our approach on Home (ApproachScroll.tsx): pinned, three steps on scroll. --u is one pixel of Saad's 1440 frame,
+/* Our approach on Home (ApproachScroll.tsx): pinned, three steps on scroll. --u is one pixel of Saad's 1440 layout, larger on tablets,
    scaled so everything fits under the navigation. */
 @layer components {
-  .steps { height: 380svh; font-family: var(--regular); font-weight: 400; --u: clamp(.6px, min(calc(100vw / 1440), calc((100svh - 124px) / 730)), 1.12px); --ease: cubic-bezier(.2, .8, .2, 1); }
+  .steps { height: 380svh; font-family: var(--regular); font-weight: 400; --u: clamp(.6px, min(calc(100vw / 1440), calc((100svh - 140px) / 842)), 1px); --ease: cubic-bezier(.2, .8, .2, 1); }
   .steps-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .steps-grid { display: grid; height: 100%; padding-top: 100px; padding-bottom: calc(24px + 24 * var(--u)); grid-template-columns: 36% 1fr; grid-template-rows: auto minmax(0, 1fr) auto; }
-  .steps-label { grid-area: 1 / 1; font-size: max(12px, calc(14 * var(--u))); line-height: 1.3; }
-  .steps-names { grid-area: 2 / 1 / span 2; margin-top: calc(40 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(34 * var(--u)); }
-  .steps-name { display: block; text-align: left; font-family: 'Geist:Light'; font-weight: 300; font-size: calc(56 * var(--u)); line-height: 1.08; letter-spacing: -.02em; white-space: nowrap; opacity: .4; cursor: pointer; transition: opacity 600ms var(--ease); }
+  .steps-grid { display: grid; height: 100%; padding-top: 116px; padding-bottom: calc(24px + 24 * var(--u)); grid-template-columns: 48.3% 1fr; grid-template-rows: auto auto 1fr; }
+  .steps-title { grid-area: 1 / 1 / auto / span 2; font-family: 'Geist:Light'; font-weight: 300; font-size: calc(55 * var(--u)); line-height: 1.11; letter-spacing: -.02em; }
+  .steps-word { position: relative; display: inline-block; }
+  .steps-underline { position: absolute; inset: 0; color: transparent; text-decoration: underline #f0eee9 .035em; text-underline-offset: .12em; pointer-events: none; }
+  /* "workflows." is set in both styles on one spot, as wide as the wider one, so nothing moves when it turns. */
+  .steps-turn { display: inline-grid; justify-items: start; }
+  .steps-turn > * { grid-area: 1 / 1; }
+  .steps-turn > span { opacity: 0; transform-origin: 0 80%; }
+  .steps-turn > em { font-family: 'Gelasio:Medium Italic', Georgia, serif; font-style: italic; font-weight: 500; transform-origin: 0 80%; }
+  .steps-names { grid-area: 2 / 1 / span 2; margin-top: calc(128 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(41 * var(--u)); }
+  .steps-name { display: block; text-align: left; font-family: 'Geist:Light'; font-weight: 300; font-size: calc(47 * var(--u)); line-height: 1.12; letter-spacing: -.02em; white-space: nowrap; opacity: .2; cursor: pointer; transition: opacity 600ms var(--ease); }
   .steps-name:hover { opacity: .7; }
   .steps-name[aria-current] { opacity: 1; }
   .steps-name:focus-visible { outline: 2px solid #eb5b27; outline-offset: 6px; border-radius: 4px; }
   .steps-arrow { display: inline-block; width: .75em; margin: 0 .29em .02em .02em; vertical-align: -.02em; fill: none; stroke: currentColor; stroke-width: 3; }
-  .steps-line { grid-area: 2 / 2 / span 2; position: relative; width: 1px; margin-top: calc(32 * var(--u)); background: repeating-linear-gradient(rgb(240 238 233 / .2) 0 4px, transparent 4px 8px); }
+  .steps-line { grid-area: 2 / 2 / span 2; position: relative; width: 1px; margin-top: calc(73 * var(--u)); background: repeating-linear-gradient(rgb(240 238 233 / .2) 0 4px, transparent 4px 8px); }
   .steps-line > span { position: absolute; inset: 0; background: #f0eee9; transform: scaleY(0); transform-origin: 50% 0; }
-  .steps-widget { grid-area: 2 / 2; position: relative; justify-self: end; margin: calc(32 * var(--u)) calc(45 * var(--u)) calc(28 * var(--u)) 0; width: calc(563 * var(--u)); height: calc(450 * var(--u)); max-height: calc(100% - 60 * var(--u)); }
+  .steps-widget { grid-area: 2 / 2; position: relative; margin: calc(23 * var(--u)) 0 calc(41 * var(--u)) calc(53 * var(--u)); width: calc(563 * var(--u)); height: calc(450 * var(--u)); }
   .steps-swap { position: absolute; inset: 0; }
-  .steps-copy { grid-area: 3 / 2; display: grid; margin-left: calc(41 * var(--u)); font-size: max(16px, calc(24 * var(--u))); line-height: 1.5; }
-  .steps-text { grid-area: 1 / 1; max-width: 21.6em; }
+  .steps-copy { grid-area: 3 / 2; display: grid; align-content: start; margin-left: calc(53 * var(--u)); font-size: max(16px, calc(24 * var(--u))); line-height: 1.5; }
+  .steps-text { grid-area: 1 / 1; max-width: 24.2em; }
   .steps-text p { margin-top: .5em; color: rgb(240 238 233 / .6); }
   .steps-swap:not([data-state='on']), .steps-text:not([data-state='on']) :is(h3, p) { opacity: 0; }
 
   @media (width < 1024px) {
     .steps { --u: 1px; }
-    .steps-grid { padding-top: 98px; padding-bottom: clamp(20px, 4svh, 48px); grid-template-columns: 1px 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: clamp(18px, 4vw, 36px); }
-    .steps-label { grid-area: 1 / 1 / auto / span 2; }
-    .steps-names { grid-area: 2 / 2; margin-top: clamp(14px, 2.6svh, 28px); gap: clamp(4px, 1.1svh, 14px); }
-    .steps-name { padding-block: 2px; font-size: clamp(25px, min(7.6vw, 4.9svh), 52px); }
-    .steps-name br { display: none; }
-    .steps-line { grid-area: 2 / 1 / span 3; margin-top: clamp(14px, 2.6svh, 28px); }
-    .steps-widget { grid-area: 3 / 2; justify-self: stretch; width: auto; height: auto; max-height: none; max-width: 620px; margin: clamp(10px, 2.4svh, 32px) 0; }
+    .steps-grid { padding-top: 106px; padding-bottom: clamp(20px, 4svh, 48px); grid-template-columns: 1px 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: clamp(18px, 4vw, 36px); }
+    .steps-title { font-size: clamp(24px, min(7.4vw, 3.9svh), 44px); }
+    .steps-names { grid-area: 2 / 2; margin-top: clamp(16px, 3svh, 32px); gap: clamp(4px, 1.1svh, 14px); }
+    .steps-name { padding-block: 2px; font-size: clamp(20px, min(5.8vw, 3.5svh), 36px); }
+    .steps-line { grid-area: 2 / 1 / span 3; margin-top: clamp(16px, 3svh, 32px); }
+    .steps-widget { grid-area: 3 / 2; width: auto; height: auto; max-width: 563px; margin: clamp(10px, 2.4svh, 32px) 0; }
     .steps-copy { grid-area: 4 / 2; margin-left: 0; font-size: clamp(16px, min(4.5vw, 2.5svh), 22px); line-height: 1.42; }
     .steps-text p { margin-top: .35em; }
   }
 
+  @media (width < 640px) { .steps-title br { display: none; } }
+
   /* The outgoing words clear first, then the new ones arrive, so two sentences never sit on top of each other. */
   @media (prefers-reduced-motion: no-preference) {
+    /* Headline: the words come up, the underline draws from the left, then "workflows." turns into the serif. */
+    .steps-word { transition: opacity 700ms ease calc(var(--at) * 70ms), transform 900ms var(--ease) calc(var(--at) * 70ms), filter 700ms ease calc(var(--at) * 70ms); }
+    .steps-underline { clip-path: inset(-.2em 0 -.3em 0); transition: clip-path 800ms cubic-bezier(.65, 0, .35, 1) 1000ms; }
+    .steps-turn > * { transition: opacity 600ms ease 1700ms, transform 800ms var(--ease) 1700ms, filter 600ms ease 1700ms; }
+    .steps-turn > span { transform: skewX(-12deg); filter: blur(3px); }
+    [data-shown='false'] :is(.steps-word, .steps-underline, .steps-turn > *) { transition: none; }
+    [data-shown='false'] .steps-word { opacity: 0; transform: translateY(.5em); filter: blur(6px); }
+    [data-shown='false'] .steps-underline { clip-path: inset(-.2em 100% -.3em 0); }
+    [data-shown='false'] .steps-turn > span { opacity: 1; transform: none; filter: none; }
+    [data-shown='false'] .steps-turn > em { opacity: 0; transform: translateY(.06em) scale(.95); filter: blur(3px); }
     .steps-swap { transition: opacity 700ms ease 180ms, transform 900ms var(--ease) 180ms, filter 700ms ease 180ms; }
     .steps-swap:not([data-state='on']) { transform: scale(.97); filter: blur(8px); transition-duration: 380ms; transition-delay: 0ms; }
     .steps-text :is(h3, p) { transition: opacity 560ms ease 240ms, transform 800ms var(--ease) 240ms, filter 560ms ease 240ms; }
@@ -443,3 +475,22 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
   }
 }
 @keyframes logos { to { transform: translateX(-50%); } }
+
+/* Closing (Closing.tsx): --u is one pixel of Saad's 1440 layout, larger on tablets. */
+@layer components {
+  .closing-text { --u: min(calc(100vw / 1050), 1px); display: grid; place-content: center; min-height: min(calc(100svh - 134px), 900px); padding-block: calc(192 * var(--u)) calc(172 * var(--u)); }
+  .closing-mark { display: inline-block; width: .57em; height: .57em; margin-right: .25em; vertical-align: .07em; }
+  .closing-title { display: inline; font-family: var(--medium); font-weight: 500; font-size: calc(96 * var(--u)); line-height: .9; letter-spacing: -.03em; }
+  .closing-email { display: inline-block; margin-left: calc(11 * var(--u)); font-family: var(--medium); font-weight: 500; font-size: max(17px, calc(24 * var(--u))); line-height: 1.3; letter-spacing: -.03em; text-decoration: underline .05em; text-underline-offset: .14em; transition: color 200ms; }
+  .closing-email:hover { color: #eb5b27; }
+  .closing-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 8px; width: calc(500 * var(--u)); margin-top: calc(36 * var(--u)); }
+  .closing-copy { font-family: 'Geist:Light'; font-weight: 300; font-size: max(17px, calc(20 * var(--u))); line-height: 1.5; color: rgb(36 36 36 / .72); }
+
+  /* Phones: the words fill the width. */
+  @media (max-width: 767px) {
+    .closing-text { min-height: 0; padding-block: 128px 112px; }
+    .closing-title { font-size: min(17vw, 88px); }
+    .closing-email { margin-left: 0; font-size: min(4.2vw, 22px); }
+    .closing-row { width: auto; margin-top: 28px; }
+  }
+}
