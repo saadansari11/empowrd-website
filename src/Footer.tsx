@@ -3,7 +3,7 @@ import { asset, container } from './ui'
 import { company } from './content'
 
 // Site footer (Saad's reference of 2026-12-31, the bottom strip of xql.group, for layout only): page links on top, then a
-// slim strip between two lines. Contact, social and copyright sit left, legal links and company details in the middle, city
+// slim strip between two lines (Home shows only the strip, `slim`). Contact, social and copyright sit left, legal links and company details in the middle, city
 // and local time right. The email, registration and city are not known yet: add them to `company` in content.ts and they show.
 const pages = [
   ['Solutions', '#/solutions'],
@@ -28,18 +28,18 @@ function LocalTime({ zone }: { zone: string }) {
   return <time className="text-[#f0eee9]/60 tabular-nums">{time}</time>
 }
 
-export default function Footer({ show, backgroundPaused, onBackgroundToggle }: { show: (title: string, copy: string) => void; backgroundPaused: boolean; onBackgroundToggle: () => void }) {
+export default function Footer({ slim = false, show, backgroundPaused, onBackgroundToggle }: { slim?: boolean; show: (title: string, copy: string) => void; backgroundPaused: boolean; onBackgroundToggle: () => void }) {
   const { email, place, registration, line } = company
   const pause = <button type="button" className={`${link} hidden motion-safe:inline-flex`} onClick={onBackgroundToggle}>{backgroundPaused ? 'Resume animations' : 'Pause animations'}</button>
   return <footer className="bg-[#242424] text-[15px] leading-[1.5] text-[#f0eee9]/72">
     <div className={container}>
-      <div className="grid gap-x-8 gap-y-5 py-8 lg:grid-cols-[34%_1fr] lg:items-center lg:py-10">
+      {!slim && <div className="grid gap-x-8 gap-y-5 py-8 lg:grid-cols-[34%_1fr] lg:items-center lg:py-10">
         <a href="#home" className="inline-flex min-h-11 w-fit items-center" aria-label="Empowrd home"><img src={asset('13cb2b0098dd5db6.svg')} alt="" className="h-auto w-[128px]" onError={(e) => { e.currentTarget.replaceWith('Empowrd') }} /></a>
         <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 sm:grid-cols-4 xl:flex xl:justify-between xl:gap-x-4">
           {pages.map(([label, href]) => <a href={href} key={label} className={link}>{label}</a>)}
         </nav>
-      </div>
-      <div className="grid gap-x-8 gap-y-6 border-y border-[#f0eee9]/16 py-7 lg:grid-cols-[34%_1fr]">
+      </div>}
+      <div className={`grid gap-x-8 gap-y-6 lg:grid-cols-[34%_1fr] ${slim ? 'pt-8 pb-2' : 'border-y border-[#f0eee9]/16 py-7'}`}>
         <div>
           <div className="flex items-center gap-4">
             <a href={email ? `mailto:${email}` : '#/contact'} className={`${link} text-[18px] text-[#f0eee9] hover:text-[#eb5b27]`}>{email ?? 'Contact us'}</a>
