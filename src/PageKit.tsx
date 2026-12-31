@@ -55,7 +55,7 @@ export function Band({ id, tone = 'dark', children, className = '', tight = fals
 export function Title({ title, line, href, label, tone = 'dark' }: { title: ReactNode; line?: string; href?: string; label?: string; tone?: 'dark' | 'light' }) {
   return <header data-reveal className="relative mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 lg:mb-16">
     <div className="grid max-w-[760px] gap-4">
-      <h2 className={`${light} text-[clamp(36px,3.47vw,50px)] leading-[1.08] tracking-[-.02em]`}>{title}</h2>
+      <h2 className={`${light} text-[clamp(min(36px,9.2vw),3.47vw,50px)] leading-[1.08] tracking-[-.02em]`}>{title}</h2>
       {line && <p className={`text-lg leading-[1.5] ${tone === 'light' ? 'text-[#242424]/70' : muted}`}>{line}</p>}
     </div>
     {href && label && (tone === 'light'

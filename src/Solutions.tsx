@@ -1,7 +1,8 @@
 import { Art, delay } from './ui'
 import Closing from './Closing'
 import { Band, Lead, PageHero, Photo, Primary, Rows, Tertiary, Title, cardTitle, light, lightCard, muted } from './PageKit'
-import { audiences, cases, services, type Service } from './content'
+import { cases, services, type Service } from './content'
+import Pathways from './Pathways'
 import SolutionsBento from './SolutionsBento'
 
 // Solutions overview (#/solutions) and one detail template for each service (#/solutions/<slug>).
@@ -32,17 +33,8 @@ function Overview() {
     </Band>
 
     <Band id="solutions-audiences" tone="light">
-      <Title tone="light" title="Two tailored pathways for growing organizations." href="#/who-we-help" label="Who We Help" />
-      <div className="grid auto-rows-fr gap-6 md:grid-cols-2">
-        {[...audiences].reverse().map((a, i) => <a key={a.id} href={`#/who-we-help/${a.id}`} data-reveal style={delay(i * 90)} className={`${lightCard} group grid h-full grid-rows-[auto_1fr] overflow-hidden transition-colors hover:bg-[#242424]/[.06]`}>
-          <Photo src={a.photo} alt={a.alt} className="aspect-[16/9] rounded-none" />
-          <div className="flex flex-col gap-3 p-[clamp(22px,2.4vw,34px)]">
-            <h3 className={cardTitle}>{a.title}</h3>
-            <p className="text-base leading-[1.5] text-[#242424]/70">{a.line}</p>
-            <span className="mt-auto pt-2 text-[#eb5b27]">{a.short}</span>
-          </div>
-        </a>)}
-      </div>
+      <Title tone="light" title="Two tailored pathways for growing organizations." href="#/who-we-help" label="Built for" />
+      <Pathways />
     </Band>
 
     <Band id="solutions-approach" className="bg-carbon">
