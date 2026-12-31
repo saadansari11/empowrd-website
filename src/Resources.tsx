@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Art, delay, glassCard, italic, mono } from './ui'
 import Closing from './Closing'
 import { Band, Lead, PageHero, Photo, Title, cardTitle, light, lightCard, muted } from './PageKit'
+import GuidesPanel from './GuidesPanel'
 import { icon, resources, type Resource } from './content'
 
 // Resources hub (#/resources, #/resources/<articles|research|guides>) and an article template (#/resources/<slug>).
@@ -43,7 +44,6 @@ function Hub({ part }: { part?: string }) {
   const show = (kind: Resource['kind']) => filter === 'all' || kindOf[filter as keyof typeof kindOf] === kind
   const articles = resources.filter((r) => r.kind === 'Article')
   const reports = resources.filter((r) => r.kind === 'Report')
-  const guides = resources.filter((r) => r.kind === 'Guide')
   return <main>
     <PageHero icon="resources" top="Better questions lead to" accent="better ways of working." />
 
@@ -84,15 +84,7 @@ function Hub({ part }: { part?: string }) {
     </Band>}
 
     {show('Guide') && <Band id="resources-guides">
-      <Title title="Practical Guides & Masterclasses" line="Step-by-step guides for standardizing delivery and building prompt libraries." />
-      <ul className="border-t border-white/12">
-        {guides.map((r) => <li key={r.slug} data-reveal className="border-b border-white/12">
-          <a href={`#/resources/${r.slug}`} className="group grid items-center gap-3 py-7 md:grid-cols-[1fr_auto] md:gap-10">
-            <div className="grid gap-1.5"><h3 className="text-[clamp(20px,1.8vw,26px)] leading-snug transition-colors group-hover:text-[#eb5b27]">{r.title}</h3><p className={`${mono} text-xs text-[#f0eee9]/50`}>{r.meta}</p></div>
-            <span className="w-fit rounded-xl border border-[#eb5b27]/70 px-4 py-2.5 text-sm text-[#f0eee9] transition-colors group-hover:bg-[#eb5b27]">{r.meta.startsWith('Guide') ? 'Get the guide' : 'Register'}</span>
-          </a>
-        </li>)}
-      </ul>
+      <GuidesPanel only={filter === 'guides'} onShow={setFilter} />
       <p className={`${mono} mt-8 text-xs text-[#f0eee9]/45`}>Titles and sessions are samples for layout.</p>
     </Band>}
 
