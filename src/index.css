@@ -476,7 +476,7 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
 }
 @keyframes logos { to { transform: translateX(-50%); } }
 
-/* Home closing (HomeClosing.tsx): --u is one pixel of Saad's 1440 layout, larger on tablets. */
+/* Closing (Closing.tsx): --u is one pixel of Saad's 1440 layout, larger on tablets. */
 @layer components {
   .closing-text { --u: min(calc(100vw / 1050), 1px); display: grid; place-content: center; min-height: min(calc(100svh - 134px), 900px); padding-block: calc(192 * var(--u)) calc(172 * var(--u)); }
   .closing-mark { display: inline-block; width: .57em; height: .57em; margin-right: .25em; vertical-align: .07em; }

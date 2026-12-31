@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import LogomarkLines from './LogomarkLines'
 import { pageIcons, type PageIcon } from './pageIcons'
-import { Art, Selection, asset, container, delay, ghost, glassCard, gradientDrift, glowingCta, italic, padding, textLink } from './ui'
+import { Art, asset, container, delay, ghost, glassCard, glowingCta, italic, padding, textLink } from './ui'
 
 // Shared building blocks for the inner pages, in the same language as Home and About:
 // dark sections with one Cloud Dancer section per page, glass cards, Gelasio italic accents,
@@ -149,33 +149,5 @@ export function Rows({ title, items, tone = 'dark' }: { title: string; items: st
       </li>)}
     </ul>
   </div>
-}
-
-// The V2 closing message, used on Home and every page.
-export function BlueprintClosing({ secondary = ['Explore Solutions', '#/solutions'] }: { secondary?: [string, string] }) {
-  return <Closing top="What could your business do with" accent="more capacity?" sub={"Whether you're looking to scale a consultancy without working 60\u2060-\u2060hour weeks or enable an enterprise team, the starting point is understanding the work that needs to change."} primary={['Book Your Diagnostic Blueprint', '#/contact']} secondary={secondary} />
-}
-
-// The closing call to action with the moon gradient, shared by every page.
-export function Closing({ id = 'contact', top, accent, sub, primary, secondary, labels = ['Capacity', 'Practical progress'] }: {
-  id?: string; top: string; accent: string; sub: string; primary: [string, string]; secondary?: [string, string]; labels?: [string, string]
-}) {
-  return <section id={id} className="relative isolate overflow-clip bg-carbon shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <Art name="0d243d42451fbd52.svg" className={`absolute top-1/2 left-1/2 w-[max(158.6%,1650px)] -translate-x-[31.5%] -translate-y-[45%] [--drift-duration:24s] [--drift-x:-28px] [--drift-y:-22px] ${gradientDrift}`} />
-    </div>
-    <div className={`${container} ${padding}`}>
-      <div className="relative grid justify-items-center gap-10 text-center lg:py-12">
-        <h2 data-reveal className="grid text-white"><span className="text-[clamp(26px,3.62vw,52px)] leading-[1.05] tracking-[-.01em]">{top}</span><span className={`${italic} text-[clamp(56px,10.42vw,150px)] leading-[.95] tracking-[-.03em]`}>{accent}</span></h2>
-        <p data-reveal className="max-w-[620px] text-xl leading-normal text-sand">{sub}</p>
-        <div data-reveal className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
-          <Primary href={primary[1]}>{primary[0]}</Primary>
-          {secondary && <a href={secondary[1]} className={`${textLink} tertiary-fill`}><span data-cta-label>{secondary[0]}</span></a>}
-        </div>
-        <Selection drag className="absolute -top-8 left-[9%] hidden lg:block" stagger={190}>{labels[0]}</Selection>
-        <Selection drag className="absolute top-[63%] right-[8%] hidden lg:block" stagger={270}>{labels[1]}</Selection>
-      </div>
-    </div>
-  </section>
 }
 

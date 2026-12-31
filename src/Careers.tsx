@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Art, delay, mono } from './ui'
-import { Band, Closing, IconCards, PageHero, Title, light, muted } from './PageKit'
+import Closing from './Closing'
+import { Band, IconCards, PageHero, Title, light, muted } from './PageKit'
 import { icon, jobs } from './content'
 
 // Careers (#/careers). Roles and benefits are samples until Empowrd confirms them.
@@ -76,6 +77,6 @@ export default function CareersPage() {
       <IconCards items={hiring} columns="sm:grid-cols-2 xl:grid-cols-4" />
     </Band>
 
-    <Closing top="Ready to do your" accent="best work?" sub="Tell us what work excites you." primary={['See open roles', '#careers-roles']} secondary={['Send a note', '#/contact']} labels={['Human by design', 'People at the centre']} />
+    <Closing />
   </main>
 }

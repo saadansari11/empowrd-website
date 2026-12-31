@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Art, delay, glassCard, italic, mono } from './ui'
-import { Band, BlueprintClosing, Lead, PageHero, Photo, Title, cardTitle, light, lightCard, muted } from './PageKit'
+import Closing from './Closing'
+import { Band, Lead, PageHero, Photo, Title, cardTitle, light, lightCard, muted } from './PageKit'
 import { icon, resources, type Resource } from './content'
 
 // Resources hub (#/resources, #/resources/<articles|research|guides>) and an article template (#/resources/<slug>).
@@ -96,7 +97,7 @@ function Hub({ part }: { part?: string }) {
     </Band>}
 
     <Newsletter />
-    <BlueprintClosing secondary={['Explore Our Case Studies', '#/cases']} />
+    <Closing />
   </main>
 }
 
@@ -142,7 +143,7 @@ function Article({ r }: { r: Resource }) {
       <div className="grid auto-rows-fr gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{more.map((x, i) => <ArticleCard key={x.slug} r={x} i={i} />)}</div>
     </Band>
     <Newsletter />
-    <BlueprintClosing secondary={['Explore Our Case Studies', '#/cases']} />
+    <Closing />
   </main>
 }
 

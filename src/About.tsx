@@ -6,7 +6,7 @@ import FoundersReveal from './FoundersReveal'
 
 // About page (Saad, 2026-12-21). Same language as Home: dark sections, one Cloud Dancer section, glass cards,
 // Gelasio italic accents in Sunset Blaze. No eyebrows, no numbers on cards, every card in a row the same height.
-// A shorter hero with a single soft gradient. The closing section with the moon gradient is shared with Home.
+// A shorter hero with a single soft gradient. The closing section is shared with every page.
 
 const light = "font-[family-name:'Geist:Light'] font-light"
 const cardTitle = `${light} text-[clamp(24px,2.2vw,28px)] leading-[1.15] tracking-[-.01em]`

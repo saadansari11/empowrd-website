@@ -2,14 +2,14 @@ import { useEffect, useRef } from 'react'
 import { company } from './content'
 import { container, Link } from './ui'
 
-// Closing section on Home only (Saad's layout of 2026-12-31): plain Cloud Dancer, one centred block of words above
-// the footer. The other pages keep the dark closing in PageKit.tsx.
+// The closing section of every page (Saad's layout of 2026-12-31): plain Cloud Dancer, one centred block of words above
+// the footer. `rule` adds a hairline on top where the section before it is Cloud Dancer too.
 // The words scroll slower than the page, the headline slowest, and land in place once the section fills the screen. They follow with a
 // little lag, so wheel steps stay smooth. With reduced motion nothing moves.
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 
-export default function HomeClosing({ id }: { id: string }) {
+export default function Closing({ id = 'contact', rule = false, talk = '#/contact', onTalk }: { id?: string; rule?: boolean; talk?: string; onTalk?: () => void }) {
   const section = useRef<HTMLElement>(null)
   const words = useRef<(HTMLDivElement | null)[]>([])
 
@@ -47,6 +47,7 @@ export default function HomeClosing({ id }: { id: string }) {
   }, [])
 
   return <section ref={section} id={id} aria-labelledby={`${id}-title`} className="closing overflow-clip bg-[#f0eee9] text-[#242424]">
+    {rule && <div aria-hidden="true" className={container}><div className="border-t border-[#242424]/16" /></div>}
     <div className={`${container} closing-text`}>
       <div>
       <div ref={(node) => { words.current[0] = node }} className="whitespace-nowrap">
@@ -55,7 +56,7 @@ export default function HomeClosing({ id }: { id: string }) {
       </div>
       <div ref={(node) => { words.current[1] = node }} className="closing-row">
         <p className="closing-copy">Explore what’s holding you<br />back and what could change.</p>
-        <Link href="#/contact" primary>Let’s talk</Link>
+        <Link href={talk} onClick={onTalk} primary>Let’s talk</Link>
       </div>
       </div>
     </div>

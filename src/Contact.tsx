@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { glassCard, mono } from './ui'
-import { Band, Closing, IconCards, PageHero, Title } from './PageKit'
+import Closing from './Closing'
+import { Band, IconCards, PageHero, Title } from './PageKit'
 import { icon } from './content'
 
 // Contact (#/contact): enquiry form in the hero, a booking widget, and what happens next.
@@ -23,12 +24,12 @@ function Enquiry() {
   const [firm, setFirm] = useState(firmTypes[0])
   const [constraint, setConstraint] = useState(constraints[0])
   const [sent, setSent] = useState(false)
-  if (sent) return <div role="status" className={`${liquidGlass} grid gap-4 p-[clamp(24px,3vw,40px)] text-[#f0eee9]`}>
+  if (sent) return <div id="contact-form" role="status" className={`${liquidGlass} grid gap-4 p-[clamp(24px,3vw,40px)] text-[#f0eee9]`}>
     <h2 className="text-[28px] leading-tight">Thank you.</h2>
     <p className="text-lg text-[#f0eee9]/75">This preview does not send anything yet.</p>
     <button type="button" onClick={() => setSent(false)} className="w-fit text-[#eb5b27] underline decoration-dotted underline-offset-4">Back to the form</button>
   </div>
-  return <form onSubmit={(e) => { e.preventDefault(); setSent(true) }} className={`${liquidGlass} grid gap-4 p-[clamp(20px,2.6vw,36px)] text-[#f0eee9]`}>
+  return <form id="contact-form" onSubmit={(e) => { e.preventDefault(); setSent(true) }} className={`${liquidGlass} grid gap-4 p-[clamp(20px,2.6vw,36px)] text-[#f0eee9]`}>
     <h2 className="text-[clamp(24px,2vw,28px)] leading-tight">Diagnostic Intake Form</h2>
     <div className="grid gap-3 sm:grid-cols-2">
       <label className="grid content-start gap-1.5 text-sm text-[#f0eee9]/70">Full Name<input required autoComplete="name" className={field} /></label>
@@ -71,6 +72,13 @@ function Booking() {
   </div>
 }
 
+// The closing's button goes up to the form, also on a second press, and puts the cursor in it for mouse and keyboard users.
+const toForm = () => {
+  const form = document.getElementById('contact-form')
+  form?.scrollIntoView()
+  if (window.matchMedia('(pointer: fine)').matches) form?.querySelector('input')?.focus({ preventScroll: true })
+}
+
 export default function ContactPage() {
   return <main>
     <PageHero icon="contact" top="Take the first step toward" accent="reclaiming your time." aside={<Enquiry />} />
@@ -90,6 +98,6 @@ export default function ContactPage() {
       <IconCards items={[[icon('target'), 'Review', 'We will review your current operations.'], [icon('chat'), 'Map', 'We will map your delivery bottlenecks.'], [icon('check'), 'Roadmap', 'We will deliver an actionable 90-day roadmap.']]} />
     </Band>
 
-    <Closing top="Better questions lead to better" accent="ways of working." sub="Our insights explore the practical decisions, operational realities, and system designs shaping the relationship between people, work, and intelligent systems." primary={['Explore Insights', '#/resources']} secondary={['Explore Our Case Studies', '#/cases']} />
+    <Closing talk="#/contact/form" onTalk={toForm} />
   </main>
 }

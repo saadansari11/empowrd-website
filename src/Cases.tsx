@@ -1,5 +1,6 @@
 import { delay } from './ui'
-import { Band, BlueprintClosing, Lead, PageHero, Photo, light, muted } from './PageKit'
+import Closing from './Closing'
+import { Band, Lead, PageHero, Photo, light, muted } from './PageKit'
 import { cases, type CaseStudy } from './content'
 
 // Cases (#/cases) and one page per case study (#/cases/<slug>). Metrics sit top-aligned, like Home.
@@ -33,7 +34,7 @@ function Hub() {
       </div>
     </Band>
 
-    <BlueprintClosing />
+    <Closing />
   </main>
 }
 
@@ -78,7 +79,7 @@ function Detail({ c }: { c: CaseStudy }) {
       </a>
     </Band>
 
-    <BlueprintClosing />
+    <Closing />
   </main>
 }
 

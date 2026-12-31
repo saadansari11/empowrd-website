@@ -1,5 +1,6 @@
 import { delay } from './ui'
-import { Band, BlueprintClosing, Lead, PageHero, Photo, Primary, Tertiary, light, muted } from './PageKit'
+import Closing from './Closing'
+import { Band, Lead, PageHero, Photo, Primary, Tertiary, light, muted } from './PageKit'
 import { audiences, services } from './content'
 
 // Who We Help (#/who-we-help, #/who-we-help/<enterprise|firms>). Copy from the client's V2 document.
@@ -43,6 +44,6 @@ export default function WhoWeHelpPage() {
       </Band>
     })}
 
-    <BlueprintClosing secondary={['Explore Our Case Studies', '#/cases']} />
+    <Closing rule />
   </main>
 }

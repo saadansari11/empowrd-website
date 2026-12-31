@@ -1,5 +1,6 @@
 import { Art, delay } from './ui'
-import { Band, BlueprintClosing, Lead, PageHero, Photo, Primary, Rows, Tertiary, Title, cardTitle, light, lightCard, muted } from './PageKit'
+import Closing from './Closing'
+import { Band, Lead, PageHero, Photo, Primary, Rows, Tertiary, Title, cardTitle, light, lightCard, muted } from './PageKit'
 import { audiences, cases, services, type Service } from './content'
 import SolutionsBento from './SolutionsBento'
 
@@ -49,7 +50,7 @@ function Overview() {
       <SolutionsBento />
     </Band>
 
-    <BlueprintClosing secondary={['Explore Our Case Studies', '#/cases']} />
+    <Closing />
   </main>
 }
 
@@ -85,7 +86,7 @@ function Detail({ s }: { s: Service }) {
       </div>
     </Band>
 
-    <BlueprintClosing secondary={['Explore Our Approach', '#/process']} />
+    <Closing />
   </main>
 }
 

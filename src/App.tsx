@@ -5,7 +5,7 @@ import HumanByDesign from './HumanByDesign'
 import { CaseStudies } from './HomeSections'
 import Challenge from './Challenge'
 import Footer from './Footer'
-import HomeClosing from './HomeClosing'
+import Closing from './Closing'
 import ApproachScroll from './ApproachScroll'
 import ClientLogos from './ClientLogos'
 import SiteNav from './SiteNav'
@@ -20,7 +20,6 @@ import ResourcesPage from './Resources'
 import CareersPage from './Careers'
 import ContactPage from './Contact'
 import { NotFoundPage, PrivacyPage } from './Legal'
-import { Closing } from './PageKit'
 import WhoStack from './WhoStack'
 import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, gradientDrift, stopLoop, textLink, index, delay, Art, Link } from './ui'
 
@@ -304,15 +303,13 @@ export default function App() {
     dialog.current?.showModal()
   }
   const soon = (label: string) => label === 'Careers' ? show('Careers', 'Current openings are not listed in this preview.') : show(label, 'This page is coming next. It is not part of this preview yet.')
-  // About keeps its original copy, closing included, until Saad moves it to V2 (2026-12-31).
-  const closing = <Closing top="What could your business do with" accent="more capacity?" sub="Let's understand what's holding you back and explore what could change." primary={['Start a conversation', '#/contact']} secondary={['Explore what we do', '#/solutions']} />
 
   // Simple hash routes: #/about (optionally #/about/<part>) is the About page; any other hash is a Home section.
   useEffect(() => {
     const onHash = () => {
       const next = window.location.hash
       setHash(next)
-      // A plain section link stays on the current page when that page has the section (the closing #contact is on both).
+      // A plain section link stays on the current page when that page has the section (the closing #contact is on most).
       if (next.startsWith('#/') || !next || !document.getElementById(next.slice(1))) setPage(routeOf(next))
     }
     window.addEventListener('hashchange', onHash)
@@ -378,7 +375,7 @@ export default function App() {
     <a href="#human" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
     <SiteNav logo={asset('1f25ea150df77674.svg')} onSoon={soon} />
     {page === 'home' && <Rail active={active} />}
-    {page === 'about' && <AboutPage closing={closing} />}
+    {page === 'about' && <AboutPage closing={<Closing />} />}
     {page === 'solutions' && <SolutionsPage part={partOf(hash)} />}
     {page === 'who-we-help' && <WhoWeHelpPage />}
     {page === 'process' && <ProcessPage />}
@@ -409,7 +406,7 @@ export default function App() {
 
       <Testimonials />
 
-      <HomeClosing id="contact" />
+      <Closing />
     </main>}
     <Footer show={show} backgroundPaused={backgroundPaused} onBackgroundToggle={() => setBackgroundPaused((paused) => !paused)} />
     <dialog ref={dialog} aria-labelledby="dialog-title" onClose={() => opener.current?.focus()} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close() }} className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(540px,calc(100%-2rem))] overflow-y-auto rounded-2xl border border-white/16 bg-carbon p-0 text-chalk backdrop:bg-black/75 open:motion-safe:animate-[rise_260ms_var(--ease-reveal)_both]">

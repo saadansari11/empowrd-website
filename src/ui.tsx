@@ -26,8 +26,8 @@ export function Art({ name, className = '', style }: { name: string; className?:
   return <img src={asset(name)} alt="" draggable={false} className={`pointer-events-none max-w-none select-none ${className}`} style={style} onError={(e) => { e.currentTarget.hidden = true }} />
 }
 
-export function Link({ href, children, primary = false, accent = false }: { href: string; children: ReactNode; primary?: boolean; accent?: boolean }) {
-  return <a href={href} className={primary ? `${glowingCta} rounded-xl` : `${textLink} tertiary-fill ${accent ? 'text-ember' : ''}`}>{primary ? children : <span data-cta-label>{children}</span>}</a>
+export function Link({ href, children, primary = false, accent = false, onClick }: { href: string; onClick?: () => void; children: ReactNode; primary?: boolean; accent?: boolean }) {
+  return <a href={href} onClick={onClick} className={primary ? `${glowingCta} rounded-xl` : `${textLink} tertiary-fill ${accent ? 'text-ember' : ''}`}>{primary ? children : <span data-cta-label>{children}</span>}</a>
 }
 
 export function SectionHeading({ title, href, label, approach = false }: { title: ReactNode; href?: string; label?: string; approach?: boolean }) {

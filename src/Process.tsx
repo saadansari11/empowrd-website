@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { italic } from './ui'
-import { Band, BlueprintClosing, Lead, PageHero, Primary, light, muted } from './PageKit'
+import Closing from './Closing'
+import { Band, Lead, PageHero, Primary, light, muted } from './PageKit'
 import { Blueprint, Implement, Radar } from './Approach'
 import { ValueIcon, values } from './ValuesCarousel'
 
@@ -63,6 +64,6 @@ export default function ProcessPage() {
       <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">{values.map((v) => <Principle key={v.title} v={v} />)}</ul>
     </Band>
 
-    <BlueprintClosing secondary={['Explore Our Case Studies', '#/cases']} />
+    <Closing rule />
   </main>
 }
