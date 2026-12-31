@@ -9,7 +9,7 @@ import { asset, textLink } from './ui'
 // Founder bios (from the earlier founders section), shown on hover.
 const founders = [
   {
-    name: 'Zoe Walters', role: 'Co-founder, People & Organisations', photo: 'about/founder-zoe.jpg',
+    name: 'Zoë Walters', role: 'Co-founder, People & Organisations', photo: 'about/founder-zoe.jpg',
     bio: ['Nearly 30 years in HR, from coordinator to Chief People Officer, across sectors and organisations.', 'Understands workforce realities, organisational behaviour and the transition from corporate leadership to building an independent business.'],
   },
   {
@@ -22,7 +22,7 @@ type Box = { x: number; y: number; w: number; h: number }
 const PILL_W = 237
 const PANEL = { w: 1440, h: 529 }
 const people = [
-  { key: 'zoe', name: 'Zoe Walters', area: 'People & Organisations', small: { x: 6, y: 16, w: 119, h: 134 }, large: { x: 348, w: 328, aspect: 610 / 541 }, edge: 92, bioW: 300, shrink: .9 },
+  { key: 'zoe', name: 'Zoë Walters', area: 'People & Organisations', small: { x: 6, y: 16, w: 119, h: 134 }, large: { x: 348, w: 328, aspect: 610 / 541 }, edge: 92, bioW: 300, shrink: .9 },
   { key: 'aman', name: 'Aman Singh', area: 'Systems & Execution', small: { x: 98, y: 10, w: 134, h: 144.5 }, large: { x: 900, w: 362, aspect: 633 / 587 }, edge: 740, bioW: 236, shrink: .8 },
 ]
 
