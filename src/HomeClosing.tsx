@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 import { company } from './content'
 import { container, Link } from './ui'
 
-// Closing section on Home only (Saad's layout of 2026-12-31): plain Cloud Dancer, one centred block of words, straight into
-// the slim footer strip. The other pages keep the dark closing in PageKit.tsx.
-// The words scroll slower than the page, the headline slowest, and land in place at the very bottom. They follow with a
+// Closing section on Home only (Saad's layout of 2026-12-31): plain Cloud Dancer, one centred block of words above
+// the footer. The other pages keep the dark closing in PageKit.tsx.
+// The words scroll slower than the page, the headline slowest, and land in place once the section fills the screen. They follow with a
 // little lag, so wheel steps stay smooth. With reduced motion nothing moves.
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -22,11 +22,9 @@ export default function HomeClosing({ id }: { id: string }) {
       frame = 0
       const el = section.current
       if (!el) return
-      // 0 as the section enters from below, 1 at the end of the page (below it there is only the footer strip).
-      const page = document.documentElement
-      const below = page.scrollHeight - window.innerHeight - window.scrollY
-      const range = page.scrollHeight - (el.getBoundingClientRect().top + window.scrollY)
-      const goal = reduce.matches ? 1 : clamp(1 - below / range)
+      // 0 as the section enters from below, 1 once all of it is on screen, just before the footer arrives.
+      const { bottom, height } = el.getBoundingClientRect()
+      const goal = reduce.matches ? 1 : clamp(1 - (bottom - window.innerHeight) / height)
       at = at < 0 || reduce.matches ? goal : at + (goal - at) * (1 - Math.exp(-Math.min(now - last || 16, 50) / 90))
       if (Math.abs(goal - at) < .0005) at = goal
       last = now

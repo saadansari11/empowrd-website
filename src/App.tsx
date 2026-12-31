@@ -410,7 +410,7 @@ export default function App() {
 
       <HomeClosing id="contact" />
     </main>}
-    <Footer slim={page === 'home'} show={show} backgroundPaused={backgroundPaused} onBackgroundToggle={() => setBackgroundPaused((paused) => !paused)} />
+    <Footer show={show} backgroundPaused={backgroundPaused} onBackgroundToggle={() => setBackgroundPaused((paused) => !paused)} />
     <dialog ref={dialog} aria-labelledby="dialog-title" onClose={() => opener.current?.focus()} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close() }} className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(540px,calc(100%-2rem))] overflow-y-auto rounded-2xl border border-white/16 bg-carbon p-0 text-chalk backdrop:bg-black/75 open:motion-safe:animate-[rise_260ms_var(--ease-reveal)_both]">
       <div className="grid gap-5 p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4"><h2 id="dialog-title" className="text-[30px] leading-tight">{detail.title}</h2><button type="button" aria-label="Close dialog" autoFocus className="min-h-11 min-w-11 rounded bg-white/8 text-xl" onClick={() => dialog.current?.close()}>×</button></div>
