@@ -319,7 +319,7 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
 @keyframes hero-cta-drift { to { background-position: 60% 50%; } }
 [data-background-paused='true'] .hero-cta { animation-play-state: paused; }
 
-/* Who we help (WhoStack.tsx): two pinned panels. --u is one pixel of Saad's 1440 frame, scaled so the content always fits
+/* Who we help (WhoStack.tsx): two pinned panels. --u is one pixel of Saad's 1440 layout, larger on tablets, scaled so the content always fits
    under the navigation on short and wide screens. */
 @layer components {
   .who-stack {
@@ -393,7 +393,7 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
   }
 }
 
-/* Our approach on Home (ApproachScroll.tsx): pinned, three steps on scroll. --u is one pixel of Saad's 1440 frame,
+/* Our approach on Home (ApproachScroll.tsx): pinned, three steps on scroll. --u is one pixel of Saad's 1440 layout, larger on tablets,
    scaled so everything fits under the navigation. */
 @layer components {
   .steps { height: 380svh; font-family: var(--regular); font-weight: 400; --u: clamp(.6px, min(calc(100vw / 1440), calc((100svh - 140px) / 842)), 1px); --ease: cubic-bezier(.2, .8, .2, 1); }
@@ -476,11 +476,9 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
 }
 @keyframes logos { to { transform: translateX(-50%); } }
 
-/* Home closing (HomeClosing.tsx): --u is one pixel of Saad's 1440 frame. */
+/* Home closing (HomeClosing.tsx): --u is one pixel of Saad's 1440 layout, larger on tablets. */
 @layer components {
-  .closing { --u: min(calc(100vw / 1440), 1px); }
-  .closing-portrait { left: calc(50% + 154.6 * var(--u)); width: calc(485.5 * var(--u)); height: auto; }
-  .closing-text { --u: min(calc(100vw / 1050), 1px); padding-block: calc(186 * var(--u)) calc(196 * var(--u)); }
+  .closing-text { --u: min(calc(100vw / 1050), 1px); display: grid; place-content: center; min-height: min(calc(100svh - 127px), 900px); padding-block: calc(192 * var(--u)) calc(172 * var(--u)); }
   .closing-mark { display: inline-block; width: .57em; height: .57em; margin-right: .25em; vertical-align: .07em; }
   .closing-title { display: inline; font-family: var(--medium); font-weight: 500; font-size: calc(96 * var(--u)); line-height: .9; letter-spacing: -.03em; }
   .closing-email { display: inline-block; margin-left: calc(11 * var(--u)); font-family: var(--medium); font-weight: 500; font-size: max(17px, calc(24 * var(--u))); line-height: 1.3; letter-spacing: -.03em; text-decoration: underline .05em; text-underline-offset: .14em; transition: color 200ms; }
@@ -488,10 +486,9 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
   .closing-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 8px; width: calc(500 * var(--u)); margin-top: calc(36 * var(--u)); }
   .closing-copy { font-family: 'Geist:Light'; font-weight: 300; font-size: max(17px, calc(20 * var(--u))); line-height: 1.5; color: rgb(36 36 36 / .72); }
 
-  /* Phones: the portrait hangs on the right and the words sit under it. */
+  /* Phones: the words fill the width. */
   @media (max-width: 767px) {
-    .closing-portrait { left: auto; right: -4vw; width: min(78vw, 380px); }
-    .closing-text { padding-block: calc(min(78vw, 380px) * .855 + 44px) 72px; }
+    .closing-text { min-height: 0; padding-block: 128px 112px; }
     .closing-title { font-size: min(17vw, 88px); }
     .closing-email { margin-left: 0; font-size: min(4.2vw, 22px); }
     .closing-row { width: auto; margin-top: 28px; }
