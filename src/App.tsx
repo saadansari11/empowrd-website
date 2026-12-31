@@ -5,6 +5,7 @@ import HumanByDesign from './HumanByDesign'
 import { CaseStudies } from './HomeSections'
 import Challenge from './Challenge'
 import Footer from './Footer'
+import HomeClosing from './HomeClosing'
 import ApproachScroll from './ApproachScroll'
 import ClientLogos from './ClientLogos'
 import SiteNav from './SiteNav'
@@ -26,7 +27,7 @@ import { asset, container, padding, display, italic, mono, medium, grid, ctaBase
 const sections = [
   ['home', 'Home'], ['human', 'Human by Design'], ['about', 'About Empowrd'], ['challenge', 'The business challenge'],
   ['who', 'Who we help'], ['approach', 'Our approach'],
-  ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'Book your Diagnostic Blueprint'],
+  ['work', 'Our work'], ['reviews', 'In their words'], ['contact', 'What’s holding you back?'],
 ]
 const cases = [
   { image: 'our-work-team.png', alt: 'Empowrd colleagues gathered around an outdoor table with laptops', title: 'Rethinking month-end close', tag: 'Finance operations', extras: ['Enterprise AI', 'Reconciliation'], objectPosition: '44% center' },
@@ -407,7 +408,7 @@ export default function App() {
 
       <Testimonials />
 
-      {closing}
+      <HomeClosing id="contact" />
     </main>}
     <Footer show={show} backgroundPaused={backgroundPaused} onBackgroundToggle={() => setBackgroundPaused((paused) => !paused)} />
     <dialog ref={dialog} aria-labelledby="dialog-title" onClose={() => opener.current?.focus()} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close() }} className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[min(540px,calc(100%-2rem))] overflow-y-auto rounded-2xl border border-white/16 bg-carbon p-0 text-chalk backdrop:bg-black/75 open:motion-safe:animate-[rise_260ms_var(--ease-reveal)_both]">
