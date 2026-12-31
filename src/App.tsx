@@ -21,6 +21,8 @@ import CareersPage from './Careers'
 import ContactPage from './Contact'
 import { NotFoundPage, PrivacyPage } from './Legal'
 import WhoStack from './WhoStack'
+import PageTransition from './PageTransition'
+import { cases as caseStudies, resources, services } from './content'
 import { asset, container, padding, display, italic, mono, medium, grid, ctaBase, cta, glowingCta, gradientDrift, stopLoop, textLink, index, delay, Art, Link } from './ui'
 
 const sections = [
@@ -285,6 +287,13 @@ const routeOf = (hash: string) => {
 }
 const partOf = (hash: string) => hash.match(/^#\/[\w-]+\/([\w-]+)/)?.[1]
 
+// What counts as a page of its own: every route, plus each solution, case study and article.
+const detailPages = new Set([...services.map((s) => `solutions/${s.slug}`), ...caseStudies.map((c) => `cases/${c.slug}`), ...resources.map((r) => `resources/${r.slug}`)])
+const viewOf = (hash: string) => {
+  const route = `${routeOf(hash)}/${partOf(hash) ?? ''}`
+  return detailPages.has(route) ? route : routeOf(hash)
+}
+
 export default function App() {
   const [active, setActive] = useState(0)
   const [backgroundPaused, setBackgroundPaused] = useState(false)
@@ -305,21 +314,28 @@ export default function App() {
   const soon = (label: string) => label === 'Careers' ? show('Careers', 'Current openings are not listed in this preview.') : show(label, 'This page is coming next. It is not part of this preview yet.')
 
   // Simple hash routes: #/about (optionally #/about/<part>) is the About page; any other hash is a Home section.
+  // A plain section link stays on the current page when that page has the section (the closing #contact is on most).
+  const view = useRef(viewOf(hash))
+  const viewFor = (next: string) => next.startsWith('#/') || !next || !document.getElementById(next.slice(1)) ? viewOf(next) : view.current
+  const swapped = useRef(false)
+  const swap = (next: string) => {
+    const to = viewFor(next)
+    swapped.current = to !== view.current
+    view.current = to
+    setHash(next)
+    setPage(to.split('/')[0])
+  }
+  const first = useRef(true)
   useEffect(() => {
-    const onHash = () => {
-      const next = window.location.hash
-      setHash(next)
-      // A plain section link stays on the current page when that page has the section (the closing #contact is on most).
-      if (next.startsWith('#/') || !next || !document.getElementById(next.slice(1))) setPage(routeOf(next))
-    }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
-  }, [])
-  useEffect(() => {
+    const load = first.current
+    first.current = false
     const part = partOf(hash)
     const target = part ? document.getElementById(`${page}-${part}`) : hash && !hash.startsWith('#/') ? document.getElementById(hash.slice(1)) : null
-    if (target) requestAnimationFrame(() => target.scrollIntoView())
-    else if (hash.startsWith('#/')) window.scrollTo({ top: 0, behavior: 'instant' })
+    // A new page arrives already in place, under the sheet. Links within a page glide.
+    const behavior = swapped.current ? 'instant' : 'auto'
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior }))
+    else if (hash.startsWith('#/') || swapped.current) window.scrollTo({ top: 0, behavior: 'instant' })
+    else if (!hash && !load) window.scrollTo({ top: 0 })
   }, [hash, page])
 
   useEffect(() => {
@@ -374,6 +390,7 @@ export default function App() {
     <PointerAndScroll />
     <a href="#human" className="sr-only z-50 bg-carbon p-4 focus:not-sr-only focus:fixed focus:top-0 focus:left-0">Skip to content</a>
     <SiteNav logo={asset('1f25ea150df77674.svg')} onSoon={soon} />
+    <PageTransition viewOf={viewFor} onSwap={swap} />
     {page === 'home' && <Rail active={active} />}
     {page === 'about' && <AboutPage closing={<Closing />} />}
     {page === 'solutions' && <SolutionsPage part={partOf(hash)} />}
