@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Blueprint, Implement, Radar } from './Approach'
 import { container } from './ui'
 
@@ -16,11 +16,16 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v))
 // The line starts filling a little before the section locks and is full a little before it lets go.
 const lead = .3, tail = .25
 
+// One word of the headline. They come up one after another.
+const Rise = ({ at, children }: { at: number; children: ReactNode }) => <span className="steps-word" style={{ '--at': at } as CSSProperties}>{children}</span>
+
 export default function ApproachScroll({ id }: { id: string }) {
   const section = useRef<HTMLElement>(null)
   const fill = useRef<HTMLSpanElement>(null)
   const [active, setActive] = useState(0)
   const [visible, setVisible] = useState(false)
+  // The headline plays once the section is most of the way up, and resets when it has left below the screen.
+  const [shown, setShown] = useState(false)
   // Counts how often each step has opened, so its widget starts from the beginning every time.
   const [opened, setOpened] = useState([0, 0, 0])
 
@@ -41,6 +46,7 @@ export default function ApproachScroll({ id }: { id: string }) {
       seen = on
       setActive(next)
       setVisible(on)
+      setShown((now) => box.top < H * .45 || (now && box.top < H))
     }
     const queue = () => { if (!frame) frame = requestAnimationFrame(draw) }
     draw()
@@ -67,7 +73,13 @@ export default function ApproachScroll({ id }: { id: string }) {
   return <section ref={section} id={id} aria-labelledby={`${id}-title`} className="steps relative bg-carbon text-[#f0eee9]">
     <div className="steps-pin">
       <div className={`${container} steps-grid`}>
-        <h2 id={`${id}-title`} className="steps-title">From understanding the <u>challenge</u> <br />to transforming <em>workflows.</em></h2>
+        <h2 id={`${id}-title`} data-shown={shown} className="steps-title">
+          <Rise at={0}>From</Rise> <Rise at={1}>understanding</Rise> <Rise at={2}>the</Rise>{' '}
+          {/* The second copy only carries the underline, so the line can draw itself and still skip the "g". */}
+          <Rise at={3}>challenge<span aria-hidden="true" className="steps-underline">challenge</span></Rise>{' '}<br />
+          <Rise at={4}>to</Rise> <Rise at={5}>transforming</Rise>{' '}
+          <Rise at={6}><span className="steps-turn"><span>workflows.</span><em aria-hidden="true">workflows.</em></span></Rise>
+        </h2>
         <ol className="steps-names">
           {steps.map(({ name }, i) => <li key={name}>
             <button type="button" aria-current={i === active ? 'step' : undefined} onClick={() => go(i)} className="steps-name">
