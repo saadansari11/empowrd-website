@@ -51,6 +51,13 @@ export default function SiteNav({ onSoon, logo }: { onSoon: (label: string) => v
   const toTop = (href: string) => () => { close(); if (window.location.hash === href) window.scrollTo({ top: 0 }) }
   const go = (label: string, href: string) => (e: React.MouseEvent) => { if (!href) { e.preventDefault(); onSoon(label) } close() }
 
+  // The browser's back and forward buttons close an open menu too.
+  useEffect(() => {
+    const shut = () => { setOpen(null); setSheet(false); setGroup(null) }
+    window.addEventListener('popstate', shut)
+    return () => window.removeEventListener('popstate', shut)
+  }, [])
+
   // Measure the open menu so the bar can grow to exactly its height.
   useEffect(() => {
     const el = panel.current
