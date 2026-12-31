@@ -16,7 +16,7 @@ const panels = [
     mark: { x: 383, y: -100 },
   },
   {
-    id: 'enterprise', action: 'Explore Enterprise Enablement', title: ['Mid-Size & Enterprise', 'Employers'],
+    id: 'enterprise', action: 'Explore Enterprise Enablement', title: ['Mid-Size\u00a0& Enterprise Employers'],
     copy: [<>For HR, IT, and operational leaders managing <span className="whitespace-nowrap"><strong>250</strong> to <strong>5,000</strong></span> staff.</>, 'Train staff to use AI safely on real work with auditable metrics.'],
     image: 'who/firms.webp', alt: 'The same two colleagues sitting side by side on a mossy rock',
     // Taken from the enterprise pages of the V2 copy.
@@ -82,7 +82,9 @@ export default function WhoStack({ id }: { id: string }) {
     window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY + each * i + (i ? 2 : 0), behavior: 'instant' })
   }
 
-  return <section id={id} aria-label="Who we help" className="who-stack relative bg-[#171615] text-[#f0eee9]">
+  return <section id={id} aria-label="Who we help" className="who-stack relative isolate bg-[#171615] text-[#f0eee9]">
+    {/* One headline for both panels: it holds still on top while the second panel slides in beneath it (Saad, 2026-12-31). */}
+    <div data-shown={shown[0]} className="who-over"><div className="who-top"><div className={`${container} who-grid`}><h2 className="who-headline who-rise">{headline}</h2></div></div></div>
     {panels.map((panel, i) => <div key={panel.id} className="contents">
       <div className="who-panel">
         <article ref={(node) => { cards.current[i] = node }} aria-labelledby={`${id}-${panel.id}-title`} data-shown={shown[i]} className={`who-card relative h-full overflow-hidden bg-[#242424] ${i ? 'border-t border-[#f0eee9]/14' : ''}`}>
@@ -90,8 +92,8 @@ export default function WhoStack({ id }: { id: string }) {
             <path d={heroMarkPath} strokeWidth="1" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className={`${container} who-grid h-full`}>
-            {/* Both panels carry the section headline, so it stays put while the second slides over the first. Read out once. */}
-            {i ? <p aria-hidden="true" className="who-headline">{headline}</p> : <h2 className="who-headline who-rise">{headline}</h2>}
+            {/* Keeps the headline's place free in the panel. */}
+            <p aria-hidden="true" className="who-headline who-space">{headline}</p>
             <h3 id={`${id}-${panel.id}-title`} className="who-title">
               {panel.title.map((line, n) => <span key={line} className="who-line block overflow-hidden"><span className="block" style={{ '--i': n + 1 } as CSSProperties}>{line}{n ? '' : ' '}</span></span>)}
             </h3>

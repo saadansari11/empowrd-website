@@ -330,6 +330,10 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
     --u: clamp(.62px, min(calc(100vw / 1440), calc((100svh - 160px) / 673)), 1px);
   }
   .who-panel { position: sticky; top: min(0px, calc(100svh - var(--panel))); height: var(--panel); }
+  /* As tall as a panel, so it locks and lets go together with them. */
+  .who-over { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+  .who-top { position: sticky; top: min(0px, calc(100svh - var(--panel))); height: var(--panel); }
+  .who-space { visibility: hidden; }
   .who-card { transform-origin: 50% 40%; will-change: transform; }
   .who-hold { height: var(--hold); }
   .who-mark { top: calc(var(--my) * var(--u)); left: calc(var(--mx) * 100vw / 1440); width: calc(1629 * var(--u)); }
@@ -363,9 +367,12 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
     .who-words { flex: none; margin-top: 14px; max-width: 560px; width: 100%; font-size: clamp(13px, 1.75svh, 17px); }
   }
 
+  @media (max-width: 639px) { .who-title { white-space: normal; } }
+
   @media (prefers-reduced-motion: reduce) {
     .who-stack { --hold: 0px; }
-    .who-panel { position: relative; top: 0; }
+    .who-panel, .who-top { position: relative; top: 0; }
+    .contents ~ .contents .who-space { display: none; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
