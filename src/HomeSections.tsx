@@ -149,9 +149,9 @@ export function BeliefMosaic() {
   </div>
 }
 
-// Three of the V2 case studies; the full list is on Our Work.
-const images = ['0930871f79bf1f84.png', '119a4f29fd6f706e.png', '278472049914e7a6.png']
-const cases = allCases.slice(0, 3).map((item, i) => ({ ...item, image: images[i] }))
+// Three of the V2 case studies; the full list is on Our Work. No photos here (client, 2027-01-01): the title and
+// the measured figures carry the card.
+const cases = allCases.slice(0, 3)
 
 // Each case study fills the viewport under the nav and pins; the next one slides up and stacks over it,
 // while the one underneath settles back a little.
@@ -160,18 +160,17 @@ const stackStep = 14
 
 function CaseStudy({ item, index, onRead }: { item: (typeof cases)[number]; index: number; onRead: (title: string, copy: string) => void }) {
   return <div data-stack-card className="sticky" style={{ top: `calc(${stackTop} + ${index * stackStep}px)` }}>
-    <article style={{ height: `calc(100svh - ${stackTop} - ${(cases.length - 1) * stackStep + 24}px)` }} className="group relative flex max-h-[760px] min-h-[540px] origin-top flex-col overflow-hidden rounded-[28px] border border-white/12 bg-[#242424] shadow-[0_-24px_48px_#0006] [transform:scale(var(--settle,1))] lg:grid lg:min-h-[500px] lg:grid-cols-[1.37fr_1fr]">
-      <div className="relative isolate min-h-0 shrink-0 basis-[36%] overflow-hidden bg-carbon lg:basis-auto">
-        <Artwork name={item.image} className="absolute inset-0 -z-10 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.04]" />
-        <p className={`${mono} relative m-4 w-fit rounded-[10px] bg-carbon/90 px-4 py-2.5 text-sm sm:m-6`}>{item.client}</p>
+    <article style={{ height: `calc(100svh - ${stackTop} - ${(cases.length - 1) * stackStep + 24}px)` }} className="group relative flex max-h-[600px] min-h-[540px] lg:max-h-[640px] origin-top flex-col gap-6 overflow-hidden rounded-[28px] border border-white/12 bg-[#242424] p-[clamp(22px,3.9vw,56px)] shadow-[0_-24px_48px_#0006] [transform:scale(var(--settle,1))] lg:min-h-[500px]">
+      <p className={`${mono} text-sm text-ember`}>{item.client}</p>
+      <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+        <h3 className="max-w-[13em] text-[clamp(32px,5vw,72px)] leading-[1.03] tracking-[-.035em]">{item.title}</h3>
+        <div className="grid content-start gap-3 text-base leading-relaxed text-sand lg:pt-2 lg:text-lg"><p>{item.challenge}</p><p className="text-[#f0eee9]">{item.outcome}</p></div>
       </div>
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 p-[clamp(20px,3.4vw,48px)] lg:gap-6">
-        <h3 className="text-[clamp(26px,3.1vw,46px)] leading-[1.07] tracking-[-.03em] text-pretty">{item.title}</h3>
-        <div className="grid gap-3 text-base leading-relaxed text-sand lg:text-lg"><p>{item.challenge}</p><p className="text-[#f0eee9]">{item.outcome}</p></div>
-        <dl className={`mt-auto grid ${item.metrics.length > 2 ? 'grid-cols-3' : 'grid-cols-2'} gap-3 border-t border-white/15 pt-4 sm:gap-4 lg:pt-6`}>
-          {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse justify-end gap-2" key={label}><dt className="text-[12px] whitespace-nowrap text-sand sm:text-[13px] xl:text-sm">{label}</dt><dd className="text-[clamp(22px,2.5vw,36px)] leading-none">{value}</dd></div>)}
+      <div className="mt-auto flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-t border-white/15 pt-5 lg:pt-8">
+        <dl className="flex gap-x-[clamp(24px,6vw,88px)]">
+          {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse justify-end gap-2 lg:gap-3" key={label}><dt className="text-[13px] text-sand lg:text-base">{label}</dt><dd className="font-[family-name:'Geist:Light'] text-[clamp(38px,7.6vw,112px)] leading-none font-light tracking-[-.045em]">{value}</dd></div>)}
         </dl>
-        <a className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base text-ember" href={`#/cases/${item.slug}`}><span data-cta-label>Read the case study</span></a>
+        <a className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 text-base text-ember" href={`#/cases/${item.slug}`}><span data-cta-label>Read the case study</span></a>
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] bg-[#000] opacity-[var(--dim,0)]" />
     </article>
