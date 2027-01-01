@@ -38,7 +38,7 @@ function Overview() {
     </Band>
 
     <Band id="solutions-approach" className="bg-carbon">
-      <Title title="Start with the people. Understand the work. Then bring in the technology." href="#/process" label="Explore Our Approach" />
+      <Title title="People first. Then technology." href="#/process" label="Explore Our Approach" />
       <SolutionsBento />
     </Band>
 
