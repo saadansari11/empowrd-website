@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
+import CaseCard from './CaseCard'
 import { cases as allCases } from './content'
 
 const asset = (name: string) => `/assets/${name}`
@@ -149,9 +150,9 @@ export function BeliefMosaic() {
   </div>
 }
 
-// Three of the V2 case studies; the full list is on Our Work.
-const images = ['0930871f79bf1f84.png', '119a4f29fd6f706e.png', '278472049914e7a6.png']
-const cases = allCases.slice(0, 3).map((item, i) => ({ ...item, image: images[i] }))
+// Three of the V2 case studies; the full list is on Our Work. No photos here (client, 2027-01-01): the title leads
+// and a small animated drawing shows the result (CaseCard.tsx).
+const cases = allCases.slice(0, 3)
 
 // Each case study fills the viewport under the nav and pins; the next one slides up and stacks over it,
 // while the one underneath settles back a little.
@@ -160,19 +161,8 @@ const stackStep = 14
 
 function CaseStudy({ item, index, onRead }: { item: (typeof cases)[number]; index: number; onRead: (title: string, copy: string) => void }) {
   return <div data-stack-card className="sticky" style={{ top: `calc(${stackTop} + ${index * stackStep}px)` }}>
-    <article style={{ height: `calc(100svh - ${stackTop} - ${(cases.length - 1) * stackStep + 24}px)` }} className="group relative flex max-h-[760px] min-h-[540px] origin-top flex-col overflow-hidden rounded-[28px] border border-white/12 bg-[#242424] shadow-[0_-24px_48px_#0006] [transform:scale(var(--settle,1))] lg:grid lg:min-h-[500px] lg:grid-cols-[1.37fr_1fr]">
-      <div className="relative isolate min-h-0 shrink-0 basis-[36%] overflow-hidden bg-carbon lg:basis-auto">
-        <Artwork name={item.image} className="absolute inset-0 -z-10 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.04]" />
-        <p className={`${mono} relative m-4 w-fit rounded-[10px] bg-carbon/90 px-4 py-2.5 text-sm sm:m-6`}>{item.client}</p>
-      </div>
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 p-[clamp(20px,3.4vw,48px)] lg:gap-6">
-        <h3 className="text-[clamp(26px,3.1vw,46px)] leading-[1.07] tracking-[-.03em] text-pretty">{item.title}</h3>
-        <div className="grid gap-3 text-base leading-relaxed text-sand lg:text-lg"><p>{item.challenge}</p><p className="text-[#f0eee9]">{item.outcome}</p></div>
-        <dl className={`mt-auto grid ${item.metrics.length > 2 ? 'grid-cols-3' : 'grid-cols-2'} gap-3 border-t border-white/15 pt-4 sm:gap-4 lg:pt-6`}>
-          {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse justify-end gap-2" key={label}><dt className="text-[12px] whitespace-nowrap text-sand sm:text-[13px] xl:text-sm">{label}</dt><dd className="text-[clamp(22px,2.5vw,36px)] leading-none">{value}</dd></div>)}
-        </dl>
-        <a className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-base text-ember" href={`#/cases/${item.slug}`}><span data-cta-label>Read the case study</span></a>
-      </div>
+    <article style={{ height: `calc(100svh - ${stackTop} - ${(cases.length - 1) * stackStep + 24}px)` }} className="group relative max-h-[600px] min-h-[560px] origin-top overflow-hidden rounded-[28px] border border-white/12 bg-[#242424] shadow-[0_-24px_48px_#0006] [transform:scale(var(--settle,1))] lg:max-h-[640px] lg:min-h-[500px]">
+      <CaseCard item={item} action={<a className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 text-base text-ember" href={`#/cases/${item.slug}`}><span data-cta-label>Read the case study</span></a>} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] bg-[#000] opacity-[var(--dim,0)]" />
     </article>
   </div>
@@ -217,7 +207,7 @@ export function CaseStudies({ onRead }: { onRead: (title: string, copy: string) 
   return <>
     <header data-reveal className="mb-12 grid items-end gap-8 lg:mb-[72px] lg:grid-cols-[1fr_auto]">
       <h2 className="text-[clamp(47px,6.67vw,96px)] leading-none tracking-[-.03em]">The difference is in<br className="hidden xl:block" /> what changes.</h2>
-      <a href="#/cases" className="justify-self-start lg:mb-3 group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">Explore Our Case Studies</a>
+      <a href="#/cases" className="justify-self-start lg:mb-3 group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">Explore our work</a>
     </header>
     <div ref={stack} id="case-studies" className="grid gap-[12svh]">{cases.map((item, i) => <CaseStudy key={item.client} item={item} index={i} onRead={onRead} />)}</div>
   </>

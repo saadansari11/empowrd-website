@@ -1,7 +1,9 @@
-import { delay } from './ui'
+import { container, delay } from './ui'
 import Closing from './Closing'
-import { Band, Lead, PageHero, Photo, light, muted } from './PageKit'
-import { cases, type CaseStudy } from './content'
+import { Band, Lead, PageHero, Photo, Title, light, muted } from './PageKit'
+import CaseCard from './CaseCard'
+import IndustryCases from './IndustryCases'
+import { cases, industries, workMetrics, type CaseStudy } from './content'
 
 // Cases (#/cases) and one page per case study (#/cases/<slug>). Metrics sit top-aligned, like Home.
 
@@ -14,23 +16,38 @@ function Metrics({ items, large = false }: { items: [string, string][]; large?: 
   </dl>
 }
 
+// Headline figures under the hero's line, after Saad's reference (2027-01-01): thin dividers, unit a step quieter.
+function HeroMetrics() {
+  return <section aria-label="Measured results" className="bg-carbon text-[#f0eee9]">
+    <dl className={`${container} grid grid-cols-2 gap-y-10 pb-[clamp(40px,4.4vw,64px)] max-lg:pt-8 lg:grid-cols-4`}>
+      {workMetrics.map(({ value, unit, label }, i) => <div key={label} style={{ animationDelay: `${240 + i * 80}ms` }} className="flex flex-col-reverse justify-end gap-3 border-[#f0eee9]/12 pr-4 motion-safe:animate-[rise_820ms_var(--ease-reveal)_both] max-lg:even:border-l max-lg:even:pl-4 lg:pt-7 lg:pb-8 lg:not-first:border-l lg:not-first:pl-5">
+        <dt className={`max-w-[230px] text-[15px] leading-[1.4] lg:text-base ${muted}`}>{label}</dt>
+        <dd className={`${light} text-[clamp(40px,4.2vw,60px)] leading-none tracking-[-.04em]`}>{value}<span className="text-[#f0eee9]/55">{unit}</span></dd>
+      </div>)}
+    </dl>
+  </section>
+}
+
 function Hub() {
   return <main>
     <PageHero icon="cases" top="Proven results across real" accent="consultancies and organizations." />
+    <HeroMetrics />
 
     <Lead text="Every case study follows our strict evidence protocol: distinguishing measured time returned from modeled projections." />
 
-    <Band id="cases-list">
-      <div className="grid gap-8">
-        {cases.map((c, i) => <a key={c.slug} href={`#/cases/${c.slug}`} data-reveal style={delay(i * 60)} className="group grid overflow-hidden rounded-[28px] border border-white/12 bg-[#242424] transition-colors hover:border-white/25 lg:grid-cols-[1.25fr_1fr]">
-          <Photo src={c.image} alt={c.alt} className="aspect-[16/10] rounded-none lg:aspect-auto lg:min-h-[440px]" />
-          <div className="flex flex-col gap-5 p-[clamp(22px,3.4vw,48px)]">
-            <h2 className="text-[clamp(26px,2.8vw,40px)] leading-[1.08] tracking-[-.02em]">{c.title}</h2>
-            <p className="-mt-2 text-sm text-[#eb5b27]">{c.client}</p>
-            <p className={`text-base leading-relaxed lg:text-lg ${muted}`}>{c.challenge}</p>
-            <div className="mt-auto grid gap-6 pt-4"><Metrics items={c.metrics} /><span className="text-[#eb5b27]">Read the case study</span></div>
-          </div>
+    <Band id="cases-industries">
+      <Title title="Case studies by industry" />
+      <IndustryCases />
+    </Band>
+
+    <Band id="cases-list" className="[&>div]:pt-0">
+      <div className="grid gap-[clamp(64px,7vw,104px)]">
+        {industries.map((industry) => <section key={industry.slug} id={`cases-${industry.slug}`} aria-labelledby={`cases-${industry.slug}-title`} className="grid gap-8">
+        <h2 id={`cases-${industry.slug}-title`} data-reveal className={`${light} text-[clamp(36px,3.47vw,50px)] leading-[1.08] tracking-[-.02em]`}>{industry.name}</h2>
+        {industry.cases.map((c, i) => <a key={c.slug} href={`#/cases/${c.slug}`} data-reveal style={delay(i * 60)} className="group block rounded-[28px] border border-white/12 bg-[#242424] transition-colors hover:border-white/25 lg:min-h-[500px] lg:[&>div]:min-h-[500px]">
+          <CaseCard compact item={c} action={<span className="tertiary-fill inline-flex min-h-11 items-center text-base text-[#eb5b27]"><span data-cta-label>Read the case study</span></span>} />
         </a>)}
+        </section>)}
       </div>
     </Band>
 

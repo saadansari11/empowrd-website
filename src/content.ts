@@ -62,46 +62,62 @@ export const audiences = [
 
 // The five case studies from the V2 document. Photos are brand photos, not the clients.
 export type CaseStudy = {
-  slug: string; image: string; alt: string; client: string; title: string
+  slug: string; industry: string; image: string; alt: string; client: string; title: string
   metrics: [string, string][]; challenge: string; outcome: string
 }
 
 export const cases: CaseStudy[] = [
   {
-    slug: 'ahr', image: 'pages/group.jpg', alt: 'The Empowrd team together in branded shirts', client: 'AHR',
+    slug: 'ahr', industry: 'hr', image: 'pages/group.jpg', alt: 'The Empowrd team together in branded shirts', client: 'AHR',
     title: 'Handbook build cut from 30 hours to 9',
     challenge: 'A founder working 50+ hours a week, 30 hours per handbook, and 10+ inboxes.',
     outcome: 'Handbook build cut to 9 hours, 192 admin hours freed a year, and delivery capacity restored.',
     metrics: [['9h', 'Per handbook'], ['192h', 'Freed a year']],
   },
   {
-    slug: 'tghr', image: 'pages/sketch.jpg', alt: 'A colleague sketching out a workflow', client: 'TGHR',
+    slug: 'tghr', industry: 'hr', image: 'pages/sketch.jpg', alt: 'A colleague sketching out a workflow', client: 'TGHR',
     title: '614 manual hours a year, automated',
     challenge: '$52.8k a year wasted on ineffective marketing and bots.',
     outcome: 'Wasted $52.8k spend eliminated, and 614 hours a year of manual delivery automated across 10 systems.',
     metrics: [['614h', 'Automated a year'], ['$52.8k', 'Waste removed'], ['10', 'Systems']],
   },
   {
-    slug: 'enterprise-enablement', image: 'pages/desk.jpg', alt: 'Colleagues working on laptops at a shared table', client: 'Enterprise Enablement',
+    slug: 'enterprise-enablement', industry: 'enterprise', image: 'pages/desk.jpg', alt: 'Colleagues working on laptops at a shared table', client: 'Enterprise Enablement',
     title: '4.2 hours saved per user, every week',
     challenge: 'An enterprise team with low Copilot adoption and uncoordinated usage.',
     outcome: '250+ employees trained on daily tasks, with 4.2 hours per user per week saved and verified.',
     metrics: [['4.2h', 'Saved a week'], ['250+', 'People trained']],
   },
   {
-    slug: 'forge-point-hr', image: 'pages/cafe.jpg', alt: 'A consultant in headphones working on a laptop at a café', client: 'Forge Point HR',
+    slug: 'forge-point-hr', industry: 'hr', image: 'pages/cafe.jpg', alt: 'A consultant in headphones working on a laptop at a café', client: 'Forge Point HR',
     title: 'Handbook drafting down to 1 hour of review',
     challenge: 'Manual handbook and compliance audit delivery consuming founder weekend hours.',
     outcome: 'Handbook drafting reduced from 50 to 60 hours down to 1 hour of AI-assisted review.',
     metrics: [['50-60h', 'Before'], ['1h', 'After']],
   },
   {
-    slug: 'nsa', image: 'pages/street.jpg', alt: 'A colleague walking down a city street in an Empowrd jacket', client: 'NSA',
+    slug: 'nsa', industry: 'audit', image: 'pages/street.jpg', alt: 'A colleague walking down a city street in an Empowrd jacket', client: 'NSA',
     title: 'One CRM tracker and a steady flow of leads',
     challenge: '35 years of experience, 100% dependent on warm referrals, with scattered notes.',
     outcome: 'Single CRM tracker deployed, audits standardized, and steady lead generation.',
     metrics: [['1', 'CRM tracker deployed']],
   },
+]
+
+// Case studies by industry (Our Work). The V2 document has no industry names: these group the five cases by
+// what it says about them, so the names need the client's check. A new industry only needs a line here and cases that use it.
+export const industries = [
+  { slug: 'hr', name: 'HR consultancies', line: 'Handbooks, admin and manual delivery cut by hundreds of hours a year.' },
+  { slug: 'enterprise', name: 'Enterprise teams', line: '250+ employees trained, with 4.2 hours saved per person every week.' },
+  { slug: 'audit', name: 'Audit and compliance', line: 'Standardized audits, one CRM tracker and a steady flow of leads.' },
+].map((industry) => ({ ...industry, cases: cases.filter((c) => c.industry === industry.slug) }))
+
+// The row under the Our Work hero. Each figure is one client's measured result from the V2 document, never a sum.
+export const workMetrics: { value: string; unit: string; label: string }[] = [
+  { value: '614', unit: 'h', label: 'of manual work automated a year for one client' },
+  { value: '192', unit: 'h', label: 'of admin freed a year for one founder' },
+  { value: '4.2', unit: 'h', label: 'saved per person, every week' },
+  { value: '250', unit: '+', label: 'employees trained on daily tasks' },
 ]
 
 export type Resource = { slug: string; kind: 'Article' | 'Report' | 'Guide'; title: string; meta: string; image: string; line: string }
