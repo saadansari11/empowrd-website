@@ -12,6 +12,9 @@ export const grid = 'grid gap-6 md:grid-cols-3'
 export const ctaBase = `group inline-flex min-h-11 items-center justify-center gap-3 rounded px-6 py-3.5 text-base text-white ${medium}`
 export const cta = `${ctaBase} cta-flow bg-[#eb5b27] shadow-[inset_0_1px_#ffffff40,0_8px_16px_#eb5b273d] transition-[filter,box-shadow] hover:brightness-105 hover:shadow-[inset_0_1px_#ffffff40,0_10px_22px_#eb5b2766]`
 export const glowingCta = `${ctaBase} cta-flow bg-[#eb5b27] shadow-[inset_0_1px_0_#ffffff40,0_4px_18px_#eb5b2759] transition-[filter] hover:drop-shadow-[0_0_10px_#eb5b2780] focus-visible:drop-shadow-[0_0_10px_#eb5b2780] group-data-[background-paused=true]/site:[animation-play-state:paused]`
+// The Diagnostic Blueprint button is a step larger than every other button (client review, 2027-01-01).
+export const blueprintCta = 'Book a Diagnostic Blueprint'
+export const blueprintSize = 'min-h-14! px-7! text-[17px]! max-[359px]:px-5! max-[359px]:text-base!'
 // Buttons carry no arrows (Saad, 2026-12-30).
 export const gradientDrift = 'motion-safe:animate-[gradient-drift_var(--drift-duration)_ease-in-out_var(--drift-delay,0s)_infinite_alternate] group-data-[background-paused=true]/site:[animation-play-state:paused]'
 export const stopLoop = 'group-data-[background-paused=true]/site:animate-none'

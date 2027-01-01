@@ -32,7 +32,7 @@ export const services: Service[] = [
     line: 'Capacity and founder bottleneck relief.',
     hero: ['Hand over the work', 'without handing over your standard.'],
     body: "You've built a business around expertise and delivery quality. But as you grow, more operations depend on you: client work, proposals, approvals, and decisions all compete for limited hours. Empowrd builds systems to increase capacity while protecting your standard.",
-    help: ['Founder Bottleneck Extraction', 'Method Standardization & Prompt Libraries', 'Paid Diagnostic Blueprints ($2.5k / £2k)', 'Capacity Accelerator Implementation'],
+    help: ['Founder Bottleneck Extraction', 'Method Standardization & Prompt Libraries', 'Paid Diagnostic Blueprints', 'Capacity Accelerator Implementation'],
     cta: 'Book a Diagnostic Blueprint', photo: 'who/firms.webp', alt: 'Two colleagues sitting side by side on a mossy rock', caseSlug: 'ahr',
   },
 ]

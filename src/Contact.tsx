@@ -51,7 +51,7 @@ function Booking() {
   const [time, setTime] = useState('11:00')
   const [booked, setBooked] = useState(false)
   return <div className="rounded-2xl bg-[#242424] p-[clamp(18px,2.2vw,28px)] text-[#f0eee9] shadow-[0_24px_60px_#24242440]">
-    <p className={`${mono} mb-5 text-[11px] tracking-[.06em] text-[#eb5b27] uppercase`}>Diagnostic Blueprint · $2,500 / £2,000</p>
+    <p className={`${mono} mb-5 text-[11px] tracking-[.06em] text-[#eb5b27] uppercase`}>Diagnostic Blueprint</p>
     <div className="grid gap-6 md:grid-cols-[1fr_190px]">
       <div>
         <p className="mb-4 text-lg">January 2027</p>
@@ -87,7 +87,7 @@ export default function ContactPage() {
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-20">
         <div data-reveal className="grid gap-6">
           <h2 className="grid"><span className="font-[family-name:'Geist:Light'] text-[clamp(25px,2.8vw,40px)] leading-[1.05] font-light">Book your</span><span className="font-[family-name:var(--serif)] text-[clamp(44px,5vw,72px)] leading-[1] tracking-[-.02em] text-[#eb5b27] italic">Diagnostic Blueprint.</span></h2>
-          <p className="max-w-[420px] text-lg leading-[1.5] text-[#242424]/75">Book a paid Diagnostic Blueprint ($2,500 / £2,000). One-off diagnostic, credited in full toward month one.</p>
+          <p className="max-w-[420px] text-lg leading-[1.5] text-[#242424]/75">Book a paid Diagnostic Blueprint. We review your operations, map the bottlenecks and deliver a 90-day roadmap.</p>
         </div>
         <div data-reveal><Booking /></div>
       </div>

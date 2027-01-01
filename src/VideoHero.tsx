@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import LiquidGradient from './LiquidGradient'
 import LogomarkLines from './LogomarkLines'
-import { asset, italic, medium } from './ui'
+import { asset, blueprintCta, blueprintSize, italic, medium } from './ui'
 
 // Home hero (Saad's hero1 and hero2 frames), pinned and driven by scroll.
 // 1. The laser film fills the screen with the headline over it.
@@ -23,7 +23,7 @@ const filmRatio = 16 / 9
 
 const headline = <>Make AI work <span className={`${italic} text-[1.18em] leading-[0] tracking-[-.02em] text-[#eb5b27]`}>better</span><br />for the people doing the&nbsp;work.</>
 const headlineClass = 'font-[family-name:var(--regular)] font-normal text-[clamp(30px,25px+1.06vw,50px)] leading-[1.05] tracking-[-.02em]'
-const description = 'brings people, operations and intelligent technology together to help businesses turn AI ambition into practical business progress.'.split(' ')
+const description = 'turns AI ambition into practical progress for your people and operations.'.split(' ')
 
 export default function VideoHero({ paused }: { paused: boolean }) {
   const section = useRef<HTMLElement>(null)
@@ -199,8 +199,7 @@ export default function VideoHero({ paused }: { paused: boolean }) {
           <span>{description.slice(-2).join('\u00a0')}</span>
         </p>
         <div ref={action} className="mt-4">
-          <a href="#/contact" onFocus={revealAction} className={`hero-cta ${medium} inline-flex min-h-11 items-center rounded px-[18px] text-[15px] text-white`}>Book a Diagnostic Blueprint</a>
-          <p className="mt-3 text-[13px] leading-[1.5] text-[#242424]/70 sm:text-sm"><span className="whitespace-nowrap">$2,500 / £2,000 one-off diagnostic</span><span className="max-sm:hidden"> • </span><br className="sm:hidden" /><span className="whitespace-nowrap">Credited in full toward month one</span></p>
+          <a href="#/contact" onFocus={revealAction} className={`hero-cta ${medium} inline-flex items-center rounded ${blueprintSize} text-white`}>{blueprintCta}</a>
         </div>
       </div>
 

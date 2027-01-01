@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import LogomarkLines from './LogomarkLines'
 import { pageIcons, type PageIcon } from './pageIcons'
-import { Art, asset, container, delay, ghost, glassCard, glowingCta, italic, padding, textLink } from './ui'
+import { Art, asset, blueprintCta, blueprintSize, container, delay, ghost, glassCard, glowingCta, italic, padding, textLink } from './ui'
 
 // Shared building blocks for the inner pages, in the same language as Home and About:
 // dark sections with one Cloud Dancer section per page, glass cards, Gelasio italic accents,
@@ -34,7 +34,7 @@ export function PageHero({ top, accent, icon, aside, compact = false, full = fal
 }
 
 export function Primary({ href, children }: { href: string; children: ReactNode }) {
-  return <a href={href} className={`${glowingCta} rounded-xl`}>{children}</a>
+  return <a href={href} className={`${glowingCta} rounded-xl ${children === blueprintCta ? blueprintSize : ''}`}>{children}</a>
 }
 
 export function Tertiary({ href, children, dark = false, className = '' }: { href: string; children: ReactNode; dark?: boolean; className?: string }) {

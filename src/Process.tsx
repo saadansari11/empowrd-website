@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react'
-import { italic } from './ui'
+import { blueprintCta, italic } from './ui'
 import Closing from './Closing'
 import { Band, Lead, PageHero, Primary, light, muted } from './PageKit'
 import { Blueprint, Implement, Radar } from './Approach'
@@ -7,8 +7,8 @@ import { ValueIcon, values } from './ValuesCarousel'
 
 // Our Approach (#/process, #/process/<diagnose|blueprint|implement|human>). Copy from the client's V2 document.
 
-const steps: { id: string; name: string; title: string; body: string; price?: string; Widget: ComponentType }[] = [
-  { id: 'diagnose', name: 'Diagnose', title: 'Look under the hood before changing how you operate.', body: 'We analyze your operations, interview key delivery staff, map workflow friction, and deliver a 90-day execution roadmap with verified baseline numbers.', price: '$2,500 / £2,000', Widget: Radar },
+const steps: { id: string; name: string; title: string; body: string; book?: boolean; Widget: ComponentType }[] = [
+  { id: 'diagnose', name: 'Diagnose', title: 'Look under the hood before changing how you operate.', body: 'We analyze your operations, interview key delivery staff, map workflow friction, and deliver a 90-day execution roadmap with verified baseline numbers.', book: true, Widget: Radar },
   { id: 'blueprint', name: 'Blueprint & Build', title: 'Turn diagnostic insights into custom tools and standardized workflows.', body: "We translate the founder's delivery method into custom prompts, automated templates, and clear operational guidelines.", Widget: Blueprint },
   { id: 'implement', name: 'Implement & Evolve', title: 'Embed systems into daily work and track auditable time returned.', body: 'We train your team on their actual deliverables, monitor weekly adoption, and refine systems to ensure ongoing ROI.', Widget: Implement },
 ]
@@ -29,7 +29,7 @@ function Step({ step, flip }: { step: (typeof steps)[number]; flip: boolean }) {
       <h2 className={`${light} text-[clamp(40px,4.45vw,64px)] leading-[1.05] tracking-[-.025em]`}>{step.name}</h2>
       <p className={`${light} max-w-[540px] text-[clamp(22px,1.95vw,28px)] leading-[1.25] tracking-[-.01em]`}>{step.title}</p>
       <p className={`max-w-[540px] text-lg leading-[1.55] ${muted}`}>{step.body}</p>
-      {step.price && <div className="grid justify-items-start gap-4 pt-2"><Primary href="#/contact">Book a Diagnostic Blueprint</Primary><p className="text-base text-[#f0eee9]/60">{step.price} one-off diagnostic. Credited in full toward month one.</p></div>}
+      {step.book && <div className="pt-2"><Primary href="#/contact">{blueprintCta}</Primary></div>}
     </div>
     <div ref={panel} data-run={run} aria-hidden="true" className={`approach relative aspect-[400/320] w-full ${flip ? 'lg:-order-1' : ''}`}><Widget /></div>
   </article>
