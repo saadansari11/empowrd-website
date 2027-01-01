@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
+import CaseCard from './CaseCard'
 import { cases as allCases } from './content'
 
 const asset = (name: string) => `/assets/${name}`
@@ -149,8 +150,8 @@ export function BeliefMosaic() {
   </div>
 }
 
-// Three of the V2 case studies; the full list is on Our Work. No photos here (client, 2027-01-01): the title and
-// the measured figures carry the card.
+// Three of the V2 case studies; the full list is on Our Work. No photos here (client, 2027-01-01): the title leads
+// and a small animated drawing shows the result (CaseCard.tsx).
 const cases = allCases.slice(0, 3)
 
 // Each case study fills the viewport under the nav and pins; the next one slides up and stacks over it,
@@ -160,18 +161,8 @@ const stackStep = 14
 
 function CaseStudy({ item, index, onRead }: { item: (typeof cases)[number]; index: number; onRead: (title: string, copy: string) => void }) {
   return <div data-stack-card className="sticky" style={{ top: `calc(${stackTop} + ${index * stackStep}px)` }}>
-    <article style={{ height: `calc(100svh - ${stackTop} - ${(cases.length - 1) * stackStep + 24}px)` }} className="group relative flex max-h-[600px] min-h-[540px] lg:max-h-[640px] origin-top flex-col gap-6 overflow-hidden rounded-[28px] border border-white/12 bg-[#242424] p-[clamp(22px,3.9vw,56px)] shadow-[0_-24px_48px_#0006] [transform:scale(var(--settle,1))] lg:min-h-[500px]">
-      <p className={`${mono} text-sm text-ember`}>{item.client}</p>
-      <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-        <h3 className="max-w-[13em] text-[clamp(32px,5vw,72px)] leading-[1.03] tracking-[-.035em]">{item.title}</h3>
-        <div className="grid content-start gap-3 text-base leading-relaxed text-sand lg:pt-2 lg:text-lg"><p>{item.challenge}</p><p className="text-[#f0eee9]">{item.outcome}</p></div>
-      </div>
-      <div className="mt-auto flex flex-wrap items-end justify-between gap-x-12 gap-y-4 border-t border-white/15 pt-5 lg:pt-8">
-        <dl className="flex gap-x-[clamp(24px,6vw,88px)]">
-          {item.metrics.map(([value, label]) => <div className="flex flex-col-reverse justify-end gap-2 lg:gap-3" key={label}><dt className="text-[13px] text-sand lg:text-base">{label}</dt><dd className="font-[family-name:'Geist:Light'] text-[clamp(38px,7.6vw,112px)] leading-none font-light tracking-[-.045em]">{value}</dd></div>)}
-        </dl>
-        <a className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 text-base text-ember" href={`#/cases/${item.slug}`}><span data-cta-label>Read the case study</span></a>
-      </div>
+    <article style={{ height: `calc(100svh - ${stackTop} - ${(cases.length - 1) * stackStep + 24}px)` }} className="group relative max-h-[600px] min-h-[560px] origin-top overflow-hidden rounded-[28px] border border-white/12 bg-[#242424] shadow-[0_-24px_48px_#0006] [transform:scale(var(--settle,1))] lg:max-h-[640px] lg:min-h-[500px]">
+      <CaseCard item={item} action={<a className="tertiary-fill inline-flex min-h-11 shrink-0 items-center gap-2 text-base text-ember" href={`#/cases/${item.slug}`}><span data-cta-label>Read the case study</span></a>} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[28px] bg-[#000] opacity-[var(--dim,0)]" />
     </article>
   </div>

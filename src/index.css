@@ -506,3 +506,18 @@ html:has([class*='bg-[#eb5b27]']:hover) [data-orange-dot] > span { background-co
 }
 .guides-swipe { scrollbar-width: none; }
 .guides-swipe::-webkit-scrollbar { display: none; }
+
+/* Small drawings on the case study cards (CaseCard.tsx). Without animation each one shows its result: the "after". */
+.case-off { opacity: .13; }
+.case-settle { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .case-off { animation: case-off 8s ease-in-out infinite both; }
+  .case-on { animation: case-on 8s ease-in-out infinite both; }
+  .case-settle { animation: case-settle 8s cubic-bezier(.6, 0, .2, 1) infinite both; }
+  .case-feed { animation: case-feed 2.8s ease-in-out infinite both; }
+  .case-widget[data-run='false'] *, [data-background-paused='true'] .case-widget * { animation-play-state: paused; }
+}
+@keyframes case-off { 0%, 10% { opacity: .85 } 16%, 74% { opacity: .13 } 80%, 100% { opacity: .85 } }
+@keyframes case-on { 0%, 8% { opacity: 0 } 15%, 72% { opacity: 1 } 78%, 100% { opacity: 0 } }
+@keyframes case-settle { 0%, 12% { transform: var(--from) } 30%, 76% { transform: none } 92%, 100% { transform: var(--from) } }
+@keyframes case-feed { 0% { stroke-dashoffset: 18 } 70%, 100% { stroke-dashoffset: -100 } }

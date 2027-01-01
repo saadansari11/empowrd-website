@@ -1,6 +1,7 @@
 import { container, delay } from './ui'
 import Closing from './Closing'
 import { Band, Lead, PageHero, Photo, Title, light, muted } from './PageKit'
+import CaseCard from './CaseCard'
 import IndustryCases from './IndustryCases'
 import { cases, industries, workMetrics, type CaseStudy } from './content'
 
@@ -43,14 +44,8 @@ function Hub() {
       <div className="grid gap-[clamp(64px,7vw,104px)]">
         {industries.map((industry) => <section key={industry.slug} id={`cases-${industry.slug}`} aria-labelledby={`cases-${industry.slug}-title`} className="grid gap-8">
         <h2 id={`cases-${industry.slug}-title`} data-reveal className={`${light} text-[clamp(36px,3.47vw,50px)] leading-[1.08] tracking-[-.02em]`}>{industry.name}</h2>
-        {industry.cases.map((c, i) => <a key={c.slug} href={`#/cases/${c.slug}`} data-reveal style={delay(i * 60)} className="group grid overflow-hidden rounded-[28px] border border-white/12 bg-[#242424] transition-colors hover:border-white/25 lg:grid-cols-[1.25fr_1fr]">
-          <Photo src={c.image} alt={c.alt} className="aspect-[16/10] rounded-none lg:aspect-auto lg:min-h-[440px]" />
-          <div className="flex flex-col gap-5 p-[clamp(22px,3.4vw,48px)]">
-            <h3 className="text-[clamp(26px,2.8vw,40px)] leading-[1.08] tracking-[-.02em]">{c.title}</h3>
-            <p className="-mt-2 text-sm text-[#eb5b27]">{c.client}</p>
-            <p className={`text-base leading-relaxed lg:text-lg ${muted}`}>{c.challenge}</p>
-            <div className="mt-auto grid gap-6 pt-4"><Metrics items={c.metrics} /><span className="text-[#eb5b27]">Read the case study</span></div>
-          </div>
+        {industry.cases.map((c, i) => <a key={c.slug} href={`#/cases/${c.slug}`} data-reveal style={delay(i * 60)} className="group block rounded-[28px] border border-white/12 bg-[#242424] transition-colors hover:border-white/25 lg:min-h-[500px] lg:[&>div]:min-h-[500px]">
+          <CaseCard compact item={c} action={<span className="tertiary-fill inline-flex min-h-11 items-center text-base text-[#eb5b27]"><span data-cta-label>Read the case study</span></span>} />
         </a>)}
         </section>)}
       </div>
