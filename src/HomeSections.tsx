@@ -216,7 +216,7 @@ export function CaseStudies({ onRead }: { onRead: (title: string, copy: string) 
   return <>
     <header data-reveal className="mb-12 grid items-end gap-8 lg:mb-[72px] lg:grid-cols-[1fr_auto]">
       <h2 className="text-[clamp(47px,6.67vw,96px)] leading-none tracking-[-.03em]">The difference is in<br className="hidden xl:block" /> what changes.</h2>
-      <a href="#/cases" className="justify-self-start lg:mb-3 group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">Explore Our Case Studies</a>
+      <a href="#/cases" className="justify-self-start lg:mb-3 group ghost-stroke inline-flex min-h-11 items-center gap-3 rounded-xl bg-white/8 [--stroke-width:1px] px-[18px] text-sm text-white hover:bg-white/15">Explore our work</a>
     </header>
     <div ref={stack} id="case-studies" className="grid gap-[12svh]">{cases.map((item, i) => <CaseStudy key={item.client} item={item} index={i} onRead={onRead} />)}</div>
   </>
